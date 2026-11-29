@@ -1,4 +1,4 @@
-const CACHE_NAME = "hsv-player-guide-intern-v3";
+const CACHE_NAME = "hsv-player-guide-intern-v4";
 const APP_SHELL = ["/", "/manifest.webmanifest", "/pwa-icon-192.png", "/pwa-icon-512.png"];
 
 self.addEventListener("install", (event) => {
