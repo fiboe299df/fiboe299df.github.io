@@ -1,0 +1,3 @@
+# Interner HSV Spieler-Guide. Keine Indexierung, kein öffentliches Angebot.
+User-agent: *
+Disallow: /
