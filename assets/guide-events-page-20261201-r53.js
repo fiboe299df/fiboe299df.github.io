@@ -218,7 +218,7 @@ export default function HsevEventsPage({
   const [filters, setFilters] = r.useState(() => ({ ...HSEV_EMPTY_FILTERS }));
   const [view, setView] = r.useState('list');
   const [expanded, setExpanded] = r.useState(false);
-  const [themeChoice, setThemeChoice] = r.useState(hsevInitialTheme);
+  const [themeChoice] = r.useState('light');
   const [location, setLocation] = r.useState({ status: 'idle', position: null, message: '' });
   const filterDetails = r.useRef(null);
   const filterSummary = r.useRef(null);
@@ -435,17 +435,6 @@ export default function HsevEventsPage({
               hsevJsx('h1', { className: 'hsev-title', id: `${componentId}-title`, children: 'Events' })
             ]
           }),
-          hsevJsxs('label', {
-            className: 'hsev-theme', children: [
-              hsevJsx(HsevIcon, { name: 'screen', size: 15 }),
-              hsevJsx('span', { className: 'hsev-sr-only', children: 'Darstellung nur für den Eventbereich' }),
-              hsevJsx(HSVSelect, {
-                className: 'hsev-theme-select', value: themeChoice,
-                onChange: event => setThemeChoice(event.target.value),
-                children: selectOptions([['system', 'System'], ['light', 'Hell'], ['dark', 'Dunkel']])
-              })
-            ]
-          })
         ]
       }),
       hsevJsx(TopicDashboard, {
