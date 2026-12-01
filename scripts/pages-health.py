@@ -54,8 +54,9 @@ def live_health(base):
             status, final, headers, body = request(url, cors=cors)
             if status != 200:
                 raise ValueError(f"HTTP {status}")
-            if expected and expected not in headers.get("Content-Type", ""):
-                raise ValueError("Unexpected Content-Type: " + headers.get("Content-Type", ""))
+            content_type = next((value for key, value in headers.items() if key.lower() == "content-type"), "")
+            if expected and expected not in content_type:
+                raise ValueError("Unexpected Content-Type: " + content_type)
             if cors:
                 allow = next((v for k, v in headers.items() if k.lower() == "access-control-allow-origin"), "")
                 if allow not in ("*", SITE):
