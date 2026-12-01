@@ -1,6 +1,6 @@
 {
-  "release": "20261201-r61",
-  "serviceWorker": "v33",
+  "release": "20261201-r62",
+  "serviceWorker": "v34",
   "assets": {
     "guide-form-controls.js": "guide-form-controls-20261201-r60.js",
     "Cafes-dZ7G8YPa.js": "Cafes-dZ7G8YPa-20261201-r53.js",
@@ -50,7 +50,7 @@
     "hr-4BrNRqrl.js": "hr-4BrNRqrl-20261201-r53.js",
     "index-D37EO5Ka.js": "index-D37EO5Ka-20261201-r53.js",
     "index-DAZLcMxk.js": "index-DAZLcMxk-20261201-r60.js",
-    "index-Dn0eLxP1.css": "index-Dn0eLxP1-20261201-r60.css",
+    "index-Dn0eLxP1.css": "index-Dn0eLxP1-20261201-r61.css",
     "it-DQ75smmz.js": "it-DQ75smmz-20261201-r53.js",
     "ja--OJ1oSTB.js": "ja--OJ1oSTB-20261201-r53.js",
     "maplibre-gl-DmjOsv8O.js": "maplibre-gl-DmjOsv8O-20261201-r53.js",
