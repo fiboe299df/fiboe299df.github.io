@@ -456,3 +456,35 @@
 .info-bar-action { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: 0 0 auto; }
 .info-bar-theme-toggle { flex: 0 0 40px; width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
 @media (max-width: 600px) { .info-bar-action { margin-left: 8px; } .info-bar-theme-toggle { width: 42px; height: 42px; min-width: 42px; } }
+
+/* Three compact reservation steps. */
+.hsv-reservation-form__steps {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  margin: 0 0 14px; padding: 0; list-style: none;
+}
+.hsv-reservation-form__steps li {
+  padding: 7px 8px; border-bottom: 2px solid color-mix(in srgb, var(--muted, #607995) 35%, transparent);
+  color: var(--muted, #607995); font-size: 12px; font-weight: 700; text-align: center;
+}
+.hsv-reservation-form__steps li.is-active { color: var(--blue, #0b4da2); border-color: var(--blue, #0b4da2); }
+.hsv-reservation-form__steps li.is-done { color: var(--text, #1b2b40); border-color: color-mix(in srgb, var(--blue, #0b4da2) 50%, transparent); }
+.hsv-reservation-form form[data-step="1"] .hsv-reservation-form__field--appointment,
+.hsv-reservation-form form[data-step="1"] .hsv-reservation-form__hint,
+.hsv-reservation-form form[data-step="1"] .hsv-reservation-form__method-disclosure { display: none; }
+.hsv-reservation-form form[data-step="2"] .hsv-reservation-form__field--place,
+.hsv-reservation-form form[data-step="2"] .hsv-reservation-form__method-disclosure,
+.hsv-reservation-form form[data-step="3"] .hsv-reservation-form__field--place,
+.hsv-reservation-form form[data-step="3"] .hsv-reservation-form__field--appointment,
+.hsv-reservation-form form[data-step="3"] > .hsv-reservation-form__hint { display: none; }
+.hsv-reservation-form form[data-step="1"] .hsv-reservation-form__fields { grid-template-columns: minmax(0, 1fr); }
+.hsv-reservation-form form[data-step="2"] .hsv-reservation-form__fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hsv-reservation-form form[data-step="3"] .hsv-reservation-form__fields { display: none; }
+.hsv-reservation-form__step-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.hsv-reservation-form__step-actions > .hsv-reservation-form__hint { flex: 1 1 220px; margin: 0; }
+.hsv-reservation-form__button--secondary { background: transparent; color: var(--blue, #0b4da2); }
+@media (max-width: 700px) {
+  .hsv-reservation-form__steps li { font-size: 11px; padding-inline: 3px; }
+  .hsv-reservation-form form[data-step="2"] .hsv-reservation-form__fields { grid-template-columns: minmax(0, 1fr); }
+  .hsv-reservation-form__step-actions { align-items: stretch; }
+  .hsv-reservation-form__step-actions .hsv-reservation-form__button { flex: 1 1 100%; }
+}

@@ -96,3 +96,10 @@ Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren
 - [x] Zusätzliche Vorgabe 22:53: Linke Karten-Info-/Ergebnisspalte kompakter und minimalistischer gestalten, sodass mehr Orte gleichzeitig sichtbar sind. Überschrift, Suche, Kategorien, Einstellungen und Hinweise verdichten, kleinere Ortskarten und mehr nutzbare Listenhöhe; Ortsdaten, Bewertungen, Öffnungszeiten, Filter und Kartenfunktion erhalten. Die kompakte Liste wurde bei 1440, 820 und 390 Pixeln ohne Überlauf geprüft; zehn Karten bleiben jeweils im sichtbaren Ergebnisbereich.
 
 - [x] Zusätzliche Vorgabe 22:55: Reservierungsformular noch einfacher und kompakter; die Übersicht aller 30 Orte ebenfalls minimalistischer. Vier Wunschfelder direkt sichtbar statt unnötiger Schrittwechsel, kurze Beschriftungen, automatische passende Buchungswegwahl mit optionaler Änderung. Ortskarten verdichten; ausführliche Hinweise und Kontaktwege weiterhin aufklappbar verfügbar, keine falsche Verfügbarkeit oder Buchungsbestätigung. Desktop, Tablet, Handy und 320-Pixel-Ansicht bestanden die Browserprüfung; alle 30 Karten, externe Wege und Disclosure-Details blieben bedienbar.
+
+## Reservierungs- und Menü-Nachtrag · r66 · 01.12.2026 23:25
+- [x] Reservierungsformular in drei sichtbare Schritte gegliedert: Ort; Datum, HSV-Wunschzeit und Personen; Buchungsweg prüfen/ändern. Keine Live-Verfügbarkeit und keine Buchungsbestätigung im Guide.
+- [x] Sichtbare strukturierte Menüpreise ohne Währungsangabe erhalten ein Euro-Zeichen; Originalkarten, Rohdaten und Quellen bleiben unverändert.
+- [x] Getränkekarten nutzen 4 reguläre bzw. 8 Vollbildartikel auf Desktop/Tablet sowie 3 reguläre bzw. 6 Vollbildartikel auf Handy.
+- [x] Browser-Regression auf 1440, 820, 390 und 320 Pixeln bestanden; keine horizontalen Überläufe oder Browserfehler. Service Worker auf v38 angehoben.
+- [ ] Event-Preis-/Bewertungs-APIs und echte Tischverfügbarkeit bleiben bis zu vorhandenen Provider-/Partnerzugängen offen. Der bestehende Supabase-Eventfeed liefert weiterhin Events, aktuell aber keine Ratingfelder; OpenTable-Live-APIs erfordern Partnerfreigabe.

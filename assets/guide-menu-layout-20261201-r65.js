@@ -1,5 +1,10 @@
-/** Responsive menu counts within the owner's approved per-device ranges. */
-export function getMenuLayout(width, height) {
+/** Responsive menu counts; beverage cards use the denser approved ranges. */
+export function getMenuLayout(width, height, beverage = false) {
+  if (beverage) {
+    if (width <= 600) return {device:"phone",regular:3,fullscreen:6};
+    if (width <= 1100) return {device:"tablet",regular:4,fullscreen:8};
+    return {device:"desktop",regular:4,fullscreen:8};
+  }
   if (width <= 600) return {device:"phone",regular:2,fullscreen:height < 850 ? 3 : 4};
   if (width <= 1100) return {
     device:"tablet",
@@ -28,5 +33,5 @@ export function useMenuLayout(React) {
     resize();
     return()=>{cancelAnimationFrame(frame);window.removeEventListener("resize",resize);};
   },[]);
-  return getMenuLayout(size[0],size[1]);
+  return {...getMenuLayout(size[0],size[1]),width:size[0],height:size[1]};
 }
