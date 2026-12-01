@@ -563,3 +563,8 @@ html[data-theme="dark"] body .app-frame[data-section="map"] .atlas .atlas-detail
   background: #1c2940 !important;
   color: #edf2fc !important;
 }
+
+/* r70: remove the compact lower-right map symbol; source credits remain in the map data. */
+html body .app-frame[data-section="map"] .atlas .maplibregl-ctrl-attrib {
+  display: none !important;
+}

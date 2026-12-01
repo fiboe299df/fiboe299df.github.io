@@ -130,3 +130,8 @@ Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren
 - [x] Kartenmenü, Kartenfläche, Ladezustand, Karten-Attribution und Kartensteuerungen an den vorhandenen Darkmode anpassen.
 - [x] Lightmode, Kartenfunktion, Daten und bestehende Menübedienung unverändert erhalten.
 - [x] Dark-/Lightmode sowie Desktop-Regressionslauf geprüft; Service Worker auf v41 angehoben.
+
+## Kartenansicht-Nachtrag · r70 · 02.12.2026
+- [x] Das kompakte Symbol unten rechts auf der Karte entfernen.
+- [x] Im Darkmode den tatsächlichen MapLibre-Kartenstil mit dunklem Hintergrund, Wasser-, Land- und Beschriftungsfarben laden; Bedienflächen und Kartenmenü kontrastreich erhalten.
+- [x] Lightmode, Kartenfunktion sowie Responsive-Regressionslauf auf 1440, 820, 390 und 320 Pixeln geprüft; Service Worker auf v42 angehoben.

@@ -86,3 +86,6 @@ Das aktuelle Länderflaggen-/Spracherkennungs-Icon befindet sich nicht mehr sepa
 
 ## Karten-Darkmode-Nachtrag · Release r69 · 02.12.2026
 Die Kartenansicht unterstützt nun den Darkmode auch bei Kartenfläche, Ladezustand, Karten-Attribution und Kartensteuerungen. Das Kartenmenü und die Sidebar bleiben kontrastreich dunkel; der Lightmode sowie Kartenfunktion und Kartendaten bleiben unverändert. Der Service Worker wurde auf v41 angehoben.
+
+## Kartenansicht-Nachtrag · Release r70 · 02.12.2026
+Das kompakte Symbol unten rechts auf der Karte wurde entfernt. Der Darkmode färbt nun auch den tatsächlichen MapLibre-Kartenstil dunkel ein – einschließlich Hintergrund, Wasser-, Land- und Beschriftungsflächen – statt nur das Kartenmenü zu verändern. Der Lightmode bleibt erhalten; der Service Worker verwendet v42.
