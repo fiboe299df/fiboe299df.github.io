@@ -1,0 +1,45 @@
+/* Clean dish/price rows. Original source prices and PDF pages are unchanged. */
+.menu-article-book.menu-article-book .menu-article-book__item-heading,
+.menu-article-book.menu-article-book .menu-article-book__item-heading.has-extended-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5em 1em;
+}
+
+.menu-article-book.menu-article-book .menu-article-book__item-heading::after {
+  display: none;
+  content: none;
+  border: 0;
+}
+
+.menu-article-book.menu-article-book .menu-article-book__item-heading > strong {
+  flex: 1 1 0;
+  min-width: 0;
+  order: 0;
+  overflow-wrap: anywhere;
+}
+
+.menu-article-book.menu-article-book .menu-article-book__item-heading > .menu-article-book__price {
+  flex: 0 0 auto;
+  order: 1;
+  margin-inline-start: auto;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Several original variants may wrap, but each amount remains a single unit. */
+.menu-article-book.menu-article-book .menu-article-book__item-heading.has-extended-price > .menu-article-book__price {
+  flex: 0 1 48%;
+  min-width: 0;
+  max-inline-size: 48%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.menu-article-book.menu-article-book .menu-article-book__price > .menu-article-book__amount {
+  display: inline-block;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}

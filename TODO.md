@@ -66,3 +66,21 @@ Formular r51 veröffentlicht mit Produktcommit 05b1e216562647a3f4deb7257538f9d9e
 Die Veröffentlichung dieser begrenzten UI-Korrektur und die Anpassung der Monitoring-Adresse wurden am 01.12.2026 um 21:31 durch die ausdrückliche Freigabe der hierfür nötigen Manus-Connector-Installation für ausschließlich hsv-guide/hsv-guide.github.io bestätigt. Die separate Free-API-Integrationsmappe bleibt rein lokal.
 
 CSS-Nachtrag r52/SWv24: acht browserfreie CSS-/Kaskadenprüfungen bestanden; Light/Dark, deaktiviertes Feld, Platzhalter/Autofill, unveränderte Passwortgestaltung und alle bisherigen 62 Release-Assets geprüft. Sieben lokale HTML-Routen und die neue CSS-Datei HTTP 200 und korrekt eingebunden. Veröffentlichung nach Commit/Push separat per Pages-/HTTP-/Bytevergleich bestätigen; keine visuelle Geräteabnahme behaupten.
+
+## Menüpreis-Ausrichtung · neueste Vorgabe 01.12.2026 21:40
+
+- [x] Bisherige dekorative Punktlinien entfernt. In allen gestalteten Menükarten steht das Gericht links und der zugehörige Preis rechts auf einer gemeinsamen Ausgangszeile. Normale Preisangaben und einzelne Beträge einschließlich Währung bleiben ungetrennt; lange Original-Variantenlisten dürfen vollständig umbrechen und werden nicht abgeschnitten oder in erfundene Grundpreise umgedeutet. Gerichtsnamen dürfen umbrechen. Original-PDFs, belegte Preise, Beschreibungen, Seitenzahlen und geräteabhängige Artikelzahlen blieben unverändert; Desktop/Tablet/Handy und Vollbildregeln wurden nicht ersetzt. Browserfreie r53-Graph-, Syntax- und Datenunverändertheitsprüfungen bestanden.
+
+Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren erledigten Punkte dokumentieren den damaligen Stand, nicht die neue Gestaltungsvorgabe. Die serverseitige Absicherung des gemeinsamen Zugangscodes wird separat vorbereitet; noch keine neue Zugangskontrolle oder Datenbankmigration veröffentlicht.
+
+## Einheitliche Formulare · Nutzerauftrag 01.12.2026 21:45
+
+- [x] Alle guide-eigenen Formulare und Dropdowns im vorhandenen Premium-HSV-Blau/Weiß-Design gestaltet statt sichtbarer System-Auswahlmenüs. Orts-, Personen-, Kategorien-, Stadtteil- und Routenwahl sowie Datum und Wunschzeit erhalten eigene bedienbare Auswahloberflächen. Beschriftungen, Tastaturbedienung, Touchflächen, Fehler, deaktivierte Zustände und bisherige Formularwerte bleiben erhalten; keine Buchung oder Verfügbarkeit wird simuliert. Automatisches Theme mit manueller Überschreibung und schwarzes Zugangscodefeld blieben erhalten. 22 fokussierte Offline-Formularprüfungen und r53-Syntax-/Importprüfungen bestanden. Drittanbieterformulare bleiben beim Anbieter.
+
+## Themenkacheln · Nutzerauftrag 01.12.2026 21:49
+
+- [x] Beim Anklicken einer Restaurant-, Café- oder Event-Themenkachel bleibt der zugehörige Filter erhalten und die Ansicht springt direkt zur ersten passenden Ergebniskarte. Keine andere Rubrik wird geöffnet und kein beliebiges Detail erzwungen. Bei keinem Treffer bleibt der leere Ergebniszustand erreichbar; Tastaturfokus, feste Kopfzeile und reduzierte Bewegung werden berücksichtigt. Browserfreie Syntax-/Selektorprüfung bestanden.
+
+## Eventdarstellung · Nutzerauftrag 01.12.2026 21:54
+
+- [x] Eventkarten minimalistischer und übersichtlicher dargestellt: weniger Schatten und Dichte, klarere Hierarchie für Kategorie, Datum, Titel und Ort, kompaktere Bild-/Kartenflächen, responsive mobile Abstände. Eventdaten, Filter, Quellen- und Statuslogik unverändert; die Änderung ist scoped auf das Eventstylesheet.
