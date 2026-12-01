@@ -114,3 +114,9 @@ Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren
 - [ ] Ticketmaster erst nach vorhandenem Key, geprüften Kontingenten/Nutzungsbedingungen und echtem Funktionstest produktiv aktivieren.
 - [ ] Google Places erst nach ausdrücklicher Freigabe eines nachweislich kostenfreien Zugangs prüfen; bis dahin keine Anfrage.
 - [ ] OpenTable erst nach offizieller Partnerfreigabe, dokumentierten Endpunkten und schriftlich bestätigter kostenloser Nutzung prüfen.
+
+## Weihnachts-UI-Nachtrag · r67 · 02.12.2026
+- [x] Rote plastisch wirkende Weihnachtsmütze mit weißer Krempe, Bommel, Glanzverlauf und Schatten links oben am sichtbaren HSV-Logo ergänzen; bestehendes Logo und übrige Gestaltung erhalten.
+- [x] Ausschließlich das automatisch gemountete Erinnerungs-/Bell-Icon aus der Infoleiste entfernen; Hinweise bleiben über das Einstellungsmenü erreichbar.
+- [x] Karten-Icon in der oberen Leiste auf Handyansichten sichtbar machen; Desktop-/Tablet-Anordnung und bestehende Kartenfunktion erhalten.
+- [x] Sichtbarkeit, Position und responsive Regression auf 1440, 820, 390 und 320 Pixeln prüfen; Service Worker auf v39 anheben.

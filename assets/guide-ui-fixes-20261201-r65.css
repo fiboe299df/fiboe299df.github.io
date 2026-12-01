@@ -63,3 +63,52 @@ html body .hsv-control--designed-time {
   .topbar-status { display: none; }
   .hsv-control--designed-time .hsv-control__time-select { padding-inline: 8px; }
 }
+
+
+/* r67: festive HSV mark and compact mobile map access. */
+.brand { isolation: isolate; }
+html body .app-frame .seasonal-hat {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.seasonal-hat {
+  top: -8px;
+  left: 22px;
+  width: 31px;
+  height: 27px;
+  z-index: 6;
+  transform: rotate(-17deg) perspective(28px) rotateX(5deg);
+  transform-origin: 50% 100%;
+  background:
+    linear-gradient(158deg, rgba(255,255,255,.48) 0 9%, transparent 10% 100%),
+    linear-gradient(150deg, #ff5961 0%, #e3132c 42%, #a8001c 100%);
+  clip-path: polygon(2% 100%, 98% 100%, 86% 37%, 63% 16%, 56% 0, 38% 18%, 19% 58%);
+  filter: drop-shadow(-3px 4px 3px rgba(1, 14, 35, .48)) drop-shadow(2px 1px 1px rgba(0,0,0,.24));
+}
+.seasonal-hat::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -1px;
+  height: 8px;
+  border-radius: 999px 999px 7px 7px;
+  background: linear-gradient(180deg, #fff 0%, #e9f1fb 56%, #b8c7d8 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.9), 0 2px 2px rgba(3,20,42,.3);
+}
+.seasonal-hat::after {
+  top: -2px;
+  right: -1px;
+  width: 9px;
+  height: 9px;
+  background: radial-gradient(circle at 35% 28%, #fff 0 18%, #f7fbff 38%, #cad7e6 100%);
+  box-shadow: 0 2px 3px rgba(3,20,42,.35), inset -1px -1px 2px rgba(74,100,128,.22);
+}
+@media (max-width: 760px) {
+  .seasonal-hat { top: -6px; left: 14px; width: 27px; height: 23px; }
+  .topbar-map-link { display: grid !important; visibility: visible !important; opacity: 1 !important; }
+}
+@media (max-width: 380px) {
+  .seasonal-hat { top: -5px; left: 11px; width: 24px; height: 21px; }
+}

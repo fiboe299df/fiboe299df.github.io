@@ -77,3 +77,6 @@ Der stabile r65-Importgraph wurde beibehalten und die betroffenen Module gezielt
 ## Free-API-Adapter · 01.12.2026
 
 Die technische Vorbereitung für die kostenlose API-Architektur steht in [API-Integrationen](docs/api-integrations.md). Ticketmaster ist serverseitig vorbereitet und bleibt ohne `TICKETMASTER_API_KEY` deaktiviert. Google Places führt keine Anfragen aus; OpenTable bleibt ohne offizielle Partnerfreigabe und dokumentierte kostenlose Berechtigung deaktiviert. OpenStreetMap/Overpass ist als begrenzter, gecachter Hamburg-Adapter mit OSM-ID-Deduplizierung und sichtbarer `© OpenStreetMap contributors`-Attribution vorbereitet. Keine Secrets wurden in den statischen Build übernommen, und die vorhandenen redaktionellen Ortsdaten werden nicht überschrieben.
+
+## Weihnachts-UI-Nachtrag · Release r67 · 02.12.2026
+Der sichtbare HSV-Header trägt nun eine rote, plastisch modellierte Weihnachtsmütze mit weißer Krempe, Bommel, Glanzverlauf und Schatten links oben am HSV-Logo. Das automatisch angezeigte Erinnerungs-/Bell-Icon wurde ausschließlich aus der Infoleiste entfernt; Hinweise bleiben über das Einstellungsmenü erreichbar. In der Handyansicht ist das vorhandene Karten-Icon in der oberen Leiste sichtbar. Der stabile r65-Importgraph bleibt erhalten; der Service Worker verwendet v39.
