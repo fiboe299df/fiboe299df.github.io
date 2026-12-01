@@ -1,14 +1,14 @@
 {
-  "release": "20261201-r57",
-  "serviceWorker": "v29",
+  "release": "20261201-r58",
+  "serviceWorker": "v30",
   "assets": {
-    "guide-form-controls.js": "guide-form-controls-20261201-r54.js",
+    "guide-form-controls.js": "guide-form-controls-20261201-r58.js",
     "Cafes-dZ7G8YPa.js": "Cafes-dZ7G8YPa-20261201-r53.js",
     "Events-CA8UkJ4D.js": "Events-CA8UkJ4D-20261201-r53.js",
     "Events-p31ldmmo.css": "Events-p31ldmmo-20261201-r53.css",
     "FilterMenu-DYp1c6bu.js": "FilterMenu-DYp1c6bu-20261201-r53.js",
     "Home-DKklGiRd.js": "Home-DKklGiRd-20261201-r53.js",
-    "InfoBar-BF1CvJuH.js": "InfoBar-BF1CvJuH-20261201-r53.js",
+    "InfoBar-BF1CvJuH.js": "InfoBar-BF1CvJuH-20261201-r58.js",
     "InteractiveMap-B98wEXTK.css": "InteractiveMap-B98wEXTK-20261201-r53.css",
     "InteractiveMap-Prb33iW8.js": "InteractiveMap-Prb33iW8-20261201-r53.js",
     "MapPage-CkuufOui.js": "MapPage-CkuufOui-20261201-r53.js",
@@ -50,7 +50,7 @@
     "hr-4BrNRqrl.js": "hr-4BrNRqrl-20261201-r53.js",
     "index-D37EO5Ka.js": "index-D37EO5Ka-20261201-r53.js",
     "index-DAZLcMxk.js": "index-DAZLcMxk-20261201-r53.js",
-    "index-Dn0eLxP1.css": "index-Dn0eLxP1-20261201-r53.css",
+    "index-Dn0eLxP1.css": "index-Dn0eLxP1-20261201-r58.css",
     "it-DQ75smmz.js": "it-DQ75smmz-20261201-r53.js",
     "ja--OJ1oSTB.js": "ja--OJ1oSTB-20261201-r53.js",
     "maplibre-gl-DmjOsv8O.js": "maplibre-gl-DmjOsv8O-20261201-r53.js",
@@ -64,7 +64,7 @@
     "guide-topic-dashboard.js": "guide-topic-dashboard-20261201-r53.js",
     "guide-topic-dashboard.css": "guide-topic-dashboard-20261201-r53.css",
     "guide-booking-adapters.js": "guide-booking-adapters-20261201-r53.js",
-    "guide-reservation-form.css": "guide-reservation-form-20261201-r53.css",
+    "guide-reservation-form.css": "guide-reservation-form-20261201-r58.css",
     "guide-access-code.css": "guide-access-code-20261201-r53.css"
   }
 }

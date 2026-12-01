@@ -460,9 +460,9 @@ export const HSVTimeInput = React.forwardRef(function HSVTimeInput(props, forwar
   const valid = !!draft && timeInRange(draft, props.min, props.max);
   return hs('span', { className: 'hsv-control hsv-control--time', children: [
     h('input', { ...field.nativeProps, ref: field.nativeRef, type: 'time', value, min: props.min, max: props.max, step: props.step }),
-    h('input', { className: 'hsv-control__time-input', type: 'text', inputMode: 'numeric', autoComplete: 'off',
-      value: manualValue, placeholder: 'HH:MM', maxLength: 5, 'aria-label': props['aria-label'] || 'Wunschzeit im Format HH:MM',
-      disabled: props.disabled, readOnly: props.readOnly, onChange: editVisibleTime }),
+    h('input', { className: 'hsv-control__time-input', type: 'time', step: props.step || 60, value, min: props.min, max: props.max,
+      'aria-label': props['aria-label'] || 'Wunschzeit', disabled: props.disabled, readOnly: props.readOnly,
+      onChange: event => { const next = event.target.value; if (timeInRange(next, props.min, props.max)) { setManualValue(next); field.emit(next, event); } } }),
     hs('button', { ...field.buttonProps, className: controlClass(props), 'aria-haspopup': 'dialog', 'aria-expanded': open && !props.disabled,
       'aria-controls': open && host ? dialogId : undefined, onClick: () => open ? close() : begin(),
       onKeyDown: event => {

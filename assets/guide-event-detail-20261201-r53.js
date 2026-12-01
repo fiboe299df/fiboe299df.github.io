@@ -3,7 +3,7 @@
  * Mount directly inside Suspense, NOT inside a second dialog/overlay.
  * The callback onToggleFavorite is the parent's event-bound, no-argument callback.
  */
-import { HSVSelect, HSVDateInput, HSVTimeInput } from "./guide-form-controls-20261201-r54.js";
+import { HSVSelect, HSVDateInput, HSVTimeInput } from "./guide-form-controls-20261201-r58.js";
 import { r as React, j as jsxRuntime } from "./index-DAZLcMxk-20261201-r53.js";
 import { normalizeEvent, safeEventUrl, formatUpdatedAt } from "./guide-events-data-20261201-r53.js";
 import { calendarTiming, downloadEventCalendar } from "./guide-event-calendar-20261201-r53.js";
