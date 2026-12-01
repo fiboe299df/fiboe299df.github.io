@@ -1,6 +1,6 @@
 {
-  "release": "20261201-r51",
-  "serviceWorker": "v23",
+  "release": "20261201-r52",
+  "serviceWorker": "v24",
   "assets": {
     "Cafes-dZ7G8YPa.js": "Cafes-dZ7G8YPa-20261201-r51.js",
     "Events-CA8UkJ4D.js": "Events-CA8UkJ4D-20261201-r51.js",
@@ -63,6 +63,7 @@
     "guide-topic-dashboard.js": "guide-topic-dashboard-20261201-r51.js",
     "guide-topic-dashboard.css": "guide-topic-dashboard-20261201-r51.css",
     "guide-booking-adapters.js": "guide-booking-adapters-20261201-r51.js",
-    "guide-reservation-form.css": "guide-reservation-form-20261201-r51.css"
+    "guide-reservation-form.css": "guide-reservation-form-20261201-r51.css",
+    "guide-access-code.css": "guide-access-code-20261201-r52.css"
   }
 }
