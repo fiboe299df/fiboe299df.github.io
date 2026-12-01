@@ -120,3 +120,8 @@ Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren
 - [x] Ausschließlich das automatisch gemountete Erinnerungs-/Bell-Icon aus der Infoleiste entfernen; Hinweise bleiben über das Einstellungsmenü erreichbar.
 - [x] Karten-Icon in der oberen Leiste auf Handyansichten sichtbar machen; Desktop-/Tablet-Anordnung und bestehende Kartenfunktion erhalten.
 - [x] Sichtbarkeit, Position und responsive Regression auf 1440, 820, 390 und 320 Pixeln prüfen; Service Worker auf v39 anheben.
+
+## Einstellungs-UI-Nachtrag · r68 · 02.12.2026
+- [x] Das Länderflaggen-/Spracherkennungs-Icon aus der separaten oberen Leiste entfernen und in den Einstellungsbereich verschieben.
+- [x] Das aktuelle Flaggen-Icon oberhalb des Sprach-Dropdowns anzeigen; alle Sprachoptionen und die übrigen Einstellungen erhalten.
+- [x] Desktop-, Tablet- und Handyansichten ohne JavaScript-Fehler oder Layoutüberlauf geprüft; Service Worker auf v40 angehoben.

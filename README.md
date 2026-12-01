@@ -80,3 +80,6 @@ Die technische Vorbereitung für die kostenlose API-Architektur steht in [API-In
 
 ## Weihnachts-UI-Nachtrag · Release r67 · 02.12.2026
 Der sichtbare HSV-Header trägt nun eine rote, plastisch modellierte Weihnachtsmütze mit weißer Krempe, Bommel, Glanzverlauf und Schatten links oben am HSV-Logo. Das automatisch angezeigte Erinnerungs-/Bell-Icon wurde ausschließlich aus der Infoleiste entfernt; Hinweise bleiben über das Einstellungsmenü erreichbar. In der Handyansicht ist das vorhandene Karten-Icon in der oberen Leiste sichtbar. Der stabile r65-Importgraph bleibt erhalten; der Service Worker verwendet v39.
+
+## Einstellungs-UI-Nachtrag · Release r68 · 02.12.2026
+Das aktuelle Länderflaggen-/Spracherkennungs-Icon befindet sich nicht mehr separat in der oberen Leiste, sondern im Einstellungs-Popover oberhalb des Sprach-Dropdowns. Die vorhandene Sprachauswahl mit ihren acht Optionen und die übrigen Einstellungen bleiben unverändert. Der Service Worker wurde auf v40 angehoben.

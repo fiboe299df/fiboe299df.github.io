@@ -112,3 +112,18 @@ html body .app-frame .seasonal-hat {
 @media (max-width: 380px) {
   .seasonal-hat { top: -5px; left: 11px; width: 24px; height: 21px; }
 }
+
+/* r68: keep the country/language flag inside settings above the language menu. */
+.settings-language-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 26px;
+  margin: 1px 0 5px;
+}
+.settings-language-icon .language-flag {
+  width: 30px;
+  height: 20px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(11, 37, 71, .14), 0 4px 9px -6px rgba(3, 31, 68, .6);
+}
