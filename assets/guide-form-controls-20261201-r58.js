@@ -413,98 +413,16 @@ export const HSVDateInput = React.forwardRef(function HSVDateInput(props, forwar
 });
 
 export const HSVTimeInput = React.forwardRef(function HSVTimeInput(props, forwardedRef) {
-  const [value, setValue] = useValue(props, '');
+  const [value] = useValue(props, '');
   const field = useField(props, forwardedRef, value);
-  const parsed = parseTime(value);
-  const [hour, setHour] = React.useState(parsed ? pad(parsed.hour) : '');
-  const [minute, setMinute] = React.useState(parsed ? pad(parsed.minute) : '');
-  const [manualValue, setManualValue] = React.useState(value);
-  const [open, setOpen] = React.useState(false);
-  const popup = React.useRef(null);
-  const close = React.useCallback((focus = true) => { setOpen(false); if (focus) field.trigger.current?.focus(); }, []);
-  const host = usePopup(open && !props.disabled, field.trigger, popup, close, 360, 296);
-  React.useEffect(() => { if (props.disabled) setOpen(false); }, [props.disabled]);
-  React.useEffect(() => {
-    const next = parseTime(value);
-    setHour(next ? pad(next.hour) : '');
-    setMinute(next ? pad(next.minute) : '');
-    setManualValue(value);
-  }, [value]);
-  function begin() {
-    if (props.disabled || props.readOnly) return;
-    setHour(parsed ? pad(parsed.hour) : ''); setMinute(parsed ? pad(parsed.minute) : ''); setOpen(true);
+  function change(event) {
+    const next = event.target.value;
+    if (timeInRange(next, props.min, props.max)) field.emit(next, event);
   }
-  function choose(next, event) {
-    if (props.disabled || props.readOnly || (next && !timeInRange(next, props.min, props.max))) return;
-    if (next !== value) { setValue(next); field.emit(next, event); }
-    close();
-  }
-  const dialogId = `${field.id}-timepicker`, titleId = `${dialogId}-title`;
-  function editDraft(event) {
-    const raw = String(event.target.value || '').replace(/[^0-9:]/g, '').slice(0, 5);
-    const parts = raw.split(':');
-    if (parts.length === 1 && raw.length > 2) {
-      setHour(raw.slice(0, 2)); setMinute(raw.slice(2, 4)); return;
-    }
-    setHour((parts[0] || '').slice(0, 2));
-    setMinute((parts[1] || '').slice(0, 2));
-  }
-  function editVisibleTime(event) {
-    const next = String(event.target.value || '').replace(/[^0-9:]/g, '').slice(0, 5);
-    setManualValue(next);
-    if (parseTime(next) && timeInRange(next, props.min, props.max)) {
-      setValue(next); field.emit(next, event);
-    }
-  }
-  const draft = hour !== '' && minute !== '' ? `${hour}:${minute}` : '';
-  const valid = !!draft && timeInRange(draft, props.min, props.max);
   return hs('span', { className: 'hsv-control hsv-control--time', children: [
-    h('input', { ...field.nativeProps, ref: field.nativeRef, type: 'time', value, min: props.min, max: props.max, step: props.step }),
+    h('input', { ...field.nativeProps, ref: field.nativeRef, type: 'time', value, min: props.min, max: props.max, step: props.step || 60 }),
     h('input', { className: 'hsv-control__time-input', type: 'time', step: props.step || 60, value, min: props.min, max: props.max,
-      'aria-label': props['aria-label'] || 'Wunschzeit', disabled: props.disabled, readOnly: props.readOnly,
-      onChange: event => { const next = event.target.value; if (timeInRange(next, props.min, props.max)) { setManualValue(next); field.emit(next, event); } } }),
-    hs('button', { ...field.buttonProps, className: controlClass(props), 'aria-haspopup': 'dialog', 'aria-expanded': open && !props.disabled,
-      'aria-controls': open && host ? dialogId : undefined, onClick: () => open ? close() : begin(),
-      onKeyDown: event => {
-        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); begin(); }
-        else if (event.key === 'Escape' && open) { event.preventDefault(); event.stopPropagation(); close(); }
-        else if (event.key === 'Tab' && open) close(false);
-        props.onKeyDown?.(event);
-      }, children: [h('span', { className: 'hsv-control__value', children: value || props.placeholder || 'Zeit auswählen' }), chevron()] }),
-    field.errorNode,
-    open && host && !props.disabled ? createPortal(hs('div', { id: dialogId, ref: popup, role: 'dialog',
-      'aria-labelledby': titleId, className: 'hsv-control__popup hsv-control__time', onKeyDown: event => {
-        if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); }
-        if (event.key === 'Tab') {
-          const buttons = Array.from(popup.current?.querySelectorAll('button:not(:disabled)') || []);
-          const first = buttons[0], last = buttons[buttons.length - 1];
-          if ((event.shiftKey && event.target === first) || (!event.shiftKey && event.target === last)) {
-            field.trigger.current?.focus({ preventScroll: true }); close(false);
-          }
-        }
-      }, children: [
-        h('div', { id: titleId, className: 'hsv-control__time-title', children: 'Wunschzeit · HH:MM' }),
-        h('label', { className: 'hsv-control__time-manual', children: [
-          h('span', { children: 'Zeit direkt eingeben' }),
-          h('input', { type: 'text', inputMode: 'numeric', autoComplete: 'off', value: draft,
-            placeholder: 'HH:MM', maxLength: 5, 'aria-label': 'Wunschzeit im Format HH:MM',
-            onChange: editDraft, onKeyDown: event => { if (event.key === 'Enter' && valid) { event.preventDefault(); choose(draft, event); } } })
-        ] }),
-        hs('div', { className: 'hsv-control__time-fields', children: [
-          hs('label', { children: [h('span', { children: 'Stunden' }), h(HSVSelect, { value: hour, 'aria-label': 'Stunden', onChange: event => setHour(event.target.value), children: [
-            h('option', { value: '', children: 'HH' }), ...Array.from({ length: 24 }, (_, i) => h('option', { value: pad(i), children: pad(i) }, i))
-          ] })] }),
-          h('span', { className: 'hsv-control__time-colon', 'aria-hidden': true, children: ':' }),
-          hs('label', { children: [h('span', { children: 'Minuten' }), h(HSVSelect, { value: minute, 'aria-label': 'Minuten', onChange: event => setMinute(event.target.value), children: [
-            h('option', { value: '', children: 'MM' }), ...Array.from({ length: 60 }, (_, i) => h('option', { value: pad(i), children: pad(i) }, i))
-          ] })] })
-        ] }),
-        h('p', { className: 'hsv-control__time-note', role: 'status', children: draft && !valid ? 'Diese Zeit liegt außerhalb des erlaubten Bereichs.' : draft ? `${draft} Uhr` : 'Stunden und Minuten auswählen.' }),
-        hs('div', { className: 'hsv-control__calendar-footer', children: [
-          h('button', { type: 'button', disabled: !valid, onClick: event => choose(draft, event), children: 'Übernehmen' }),
-          h('button', { type: 'button', onClick: event => choose('', event), children: 'Leeren' }),
-          h('button', { type: 'button', onClick: () => close(), children: 'Schließen' })
-        ] })
-      ] }), host) : null
+      'aria-label': props['aria-label'] || 'Wunschzeit', disabled: props.disabled, readOnly: props.readOnly, onChange: change }),
+    field.errorNode
   ] });
 });

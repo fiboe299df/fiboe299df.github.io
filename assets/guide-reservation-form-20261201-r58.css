@@ -428,3 +428,5 @@
 .hsv-control__time-colon { padding-bottom: 11px; font-weight: 800; }
 .hsv-control__time-note { min-height: 20px; margin: 2px 10px 8px; color: var(--muted, #607995); font-size: 12px; }
 @media (max-width: 520px) { .hsv-control__calendar { width: min(312px, calc(100vw - 16px)); } }
+.hsv-control--time { display: block; }
+.hsv-control--time > .hsv-control__time-input { display: block; width: 100%; min-height: 46px; border: 1px solid var(--line-strong, #b5c8df); border-radius: 10px; }
