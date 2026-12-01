@@ -1,0 +1,347 @@
+/* r63 — compact event controls; load AFTER r56 and guide-reservation-form r60.
+ * Existing r53 DOM only. No data, JS, topic tiles, results or global UI changes.
+ * Desktop: search + quick filters / categories / toolbar + fetch status.
+ * Touch: wrapping controls, 44px targets; no clipped page-level overflow.
+ */
+.hsev-page {
+  --hsev-compact-ink: var(--hsev-ink);
+  --hsev-compact-muted: var(--hsev-muted);
+  --hsev-compact-surface: var(--hsev-surface);
+  --hsev-compact-soft: var(--hsev-soft);
+  --hsev-compact-active: var(--hsev-active);
+  --hsev-compact-border: var(--hsev-border);
+  --hsev-compact-blue: var(--hsev-blue);
+  --hsev-compact-strong: var(--hsev-blue-strong);
+  --hsev-compact-focus: var(--hsev-focus);
+  --hsev-compact-on-blue: var(--hsev-surface);
+  --hsev-compact-danger: var(--hsev-danger);
+  --hsev-compact-target: 34px;
+  --hsev-compact-view-width: 222px;
+}
+
+/* r56 forces the event page light. Adapt ONLY the controls to either dark
+ * theme signal, reusing the existing event palette; do not re-theme cards. */
+html[data-theme="dark"] .hsev-page,
+.guide-root[data-theme="dark"] .hsev-page,
+.hsev-page[data-event-theme="dark"] {
+  --hsev-compact-ink: #edf3fc;
+  --hsev-compact-muted: #b0bfd2;
+  --hsev-compact-surface: #17263b;
+  --hsev-compact-soft: #213149;
+  --hsev-compact-active: #263e5e;
+  --hsev-compact-border: #34445b;
+  --hsev-compact-blue: #8cbfff;
+  --hsev-compact-strong: #b3d4ff;
+  --hsev-compact-focus: #a1ccff;
+  --hsev-compact-on-blue: #0c2441;
+  --hsev-compact-danger: #ffb7ae;
+}
+
+/* Inherit these aliases only inside the six control siblings. Existing
+ * pressed, hover, count, disabled and validation rules keep working. */
+.hsev-page > :is(.hsev-search, .hsev-quick-row, .hsev-categories,
+  .hsev-toolbar, .hsev-active-filters, .hsev-feed-note) {
+  --hsev-ink: var(--hsev-compact-ink);
+  --hsev-muted: var(--hsev-compact-muted);
+  --hsev-faint: var(--hsev-compact-muted);
+  --hsev-surface: var(--hsev-compact-surface);
+  --hsev-soft: var(--hsev-compact-soft);
+  --hsev-active: var(--hsev-compact-active);
+  --hsev-border: var(--hsev-compact-border);
+  --hsev-blue: var(--hsev-compact-blue);
+  --hsev-blue-strong: var(--hsev-compact-strong);
+  --hsev-focus: var(--hsev-compact-focus);
+  --hsev-danger: var(--hsev-compact-danger);
+  min-width: 0;
+  max-width: 100%;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] .hsev-page > :is(.hsev-search, .hsev-quick-row,
+  .hsev-categories, .hsev-toolbar, .hsev-active-filters, .hsev-feed-note),
+.guide-root[data-theme="dark"] .hsev-page > :is(.hsev-search, .hsev-quick-row,
+  .hsev-categories, .hsev-toolbar, .hsev-active-filters, .hsev-feed-note),
+.hsev-page[data-event-theme="dark"] > :is(.hsev-search, .hsev-quick-row,
+  .hsev-categories, .hsev-toolbar, .hsev-active-filters, .hsev-feed-note) {
+  color-scheme: dark;
+}
+
+.hsev-page > .hsev-search {
+  min-height: 38px;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0 10px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.hsev-page > .hsev-search > .hsev-icon { width: 17px; height: 17px; }
+.hsev-page > .hsev-search > .hsev-search-input {
+  flex: 1 1 0;
+  min-height: 36px;
+  height: auto;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.hsev-page > .hsev-search:focus-within {
+  border-color: var(--hsev-focus);
+  outline: 2px solid var(--hsev-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.hsev-page > .hsev-search > .hsev-search-input:focus-visible { outline: none; }
+
+.hsev-page > .hsev-quick-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 8px;
+}
+.hsev-page > .hsev-quick-row > .hsev-quick-filters {
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.hsev-page > .hsev-quick-row .hsev-quick-button,
+.hsev-page > .hsev-quick-row > .hsev-mine-button,
+.hsev-page > .hsev-categories > .hsev-category-chip,
+.hsev-page > .hsev-toolbar .hsev-filter-summary,
+.hsev-page > .hsev-toolbar .hsev-mode-button,
+.hsev-page > .hsev-feed-note > .hsev-refresh {
+  min-width: 0;
+  min-height: var(--hsev-compact-target);
+  height: auto;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 550;
+  box-shadow: none;
+}
+.hsev-page > .hsev-quick-row .hsev-quick-button[aria-pressed="true"] {
+  color: var(--hsev-compact-on-blue);
+}
+.hsev-page > .hsev-quick-row > .hsev-mine-button {
+  align-self: center;
+  flex: 0 1 auto;
+  max-width: 100%;
+  white-space: normal;
+}
+.hsev-page > .hsev-categories {
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding: 0;
+  overflow: visible;
+}
+.hsev-page > .hsev-categories > .hsev-category-chip {
+  flex: 0 1 auto;
+  max-width: 100%;
+  padding: 5px 8px;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 450;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hsev-page > .hsev-categories > .hsev-category-chip[aria-pressed="true"] {
+  background: var(--hsev-active);
+}
+
+/* The details keeps its native open/closed semantics. Its panel spans the
+ * toolbar, while the view switch occupies only the summary's first row. */
+.hsev-page > .hsev-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--hsev-compact-view-width);
+  align-items: start;
+  gap: 0 8px;
+  min-height: 0;
+  margin: 0 0 8px;
+}
+.hsev-page > .hsev-toolbar > .hsev-filter-details {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-width: 0;
+  width: 100%;
+}
+.hsev-page > .hsev-toolbar .hsev-filter-summary {
+  max-width: calc(100% - var(--hsev-compact-view-width) - 8px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hsev-page > .hsev-toolbar > .hsev-view-switch {
+  grid-column: 2;
+  grid-row: 1;
+  position: static;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  min-width: 0;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: var(--hsev-soft);
+}
+.hsev-page > .hsev-toolbar .hsev-mode-button {
+  width: 100%;
+  padding: 6px 5px;
+  font-size: 11px;
+}
+.hsev-page > .hsev-toolbar .hsev-mode-button > .hsev-icon { width: 14px; height: 14px; }
+.hsev-page > .hsev-toolbar .hsev-mode-button > span { display: inline; }
+.hsev-page > .hsev-toolbar .hsev-filter-panel {
+  /* Generic variables are copied by the existing JS into event-only portals. */
+  --text: var(--hsev-ink);
+  --muted: var(--hsev-muted);
+  --surface-solid: var(--hsev-surface);
+  --surface-soft: var(--hsev-soft);
+  --line: var(--hsev-border);
+  --line-strong: var(--hsev-border);
+  --blue: var(--hsev-blue);
+  --blue-bright: var(--hsev-focus);
+  --blue-soft: var(--hsev-active);
+  --danger: var(--hsev-danger);
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--hsev-surface);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.hsev-page > .hsev-toolbar .hsev-filter-panel-heading { margin: 0 0 8px; gap: 8px; }
+.hsev-page > .hsev-toolbar .hsev-filter-grid { gap: 8px 10px; }
+.hsev-page > .hsev-toolbar .hsev-field { gap: 4px; }
+.hsev-page > .hsev-toolbar .hsev-input {
+  min-height: 38px;
+  height: auto;
+  padding: 7px 9px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.hsev-page > .hsev-toolbar .hsv-control__value { white-space: normal; overflow-wrap: anywhere; }
+.hsev-page > .hsev-toolbar .hsv-control__chevron { color: var(--hsev-muted); }
+.hsev-page > .hsev-toolbar .hsev-distance { margin: 10px 0 8px; padding-top: 10px; }
+.hsev-page > .hsev-toolbar .hsev-distance-controls { gap: 6px; }
+.hsev-page > .hsev-toolbar :is(.hsev-radius-label, .hsev-distance-controls > button) {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hsev-page > .hsev-toolbar .hsev-filter-help { line-height: 1.5; }
+.hsev-page > .hsev-toolbar .hsev-filter-help + .hsev-text-button { margin-top: 6px; }
+
+.hsev-page > .hsev-active-filters { gap: 4px; margin: 0 0 8px; }
+.hsev-page > .hsev-active-filters > .hsev-active-chip { min-height: 32px; padding: 5px 7px; }
+.hsev-page > .hsev-feed-note {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 6px 0 10px;
+  margin: 0;
+}
+.hsev-page > .hsev-feed-note > .hsev-feed-copy { flex: 1 1 180px; min-width: 0; }
+.hsev-page > .hsev-feed-note .hsev-feed-scope {
+  margin: 0 0 1px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.hsev-page > .hsev-feed-note .hsev-feed-meta { font-size: 10.5px; line-height: 1.4; }
+.hsev-page > .hsev-feed-note > .hsev-refresh {
+  flex: 0 1 auto;
+  max-width: 100%;
+  padding-inline: 7px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 11px;
+  white-space: normal;
+}
+
+@media (min-width: 1024px) {
+  .hsev-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 450px);
+    grid-template-areas:
+      "heading heading"
+      "topics topics"
+      "search quick"
+      "categories categories"
+      "toolbar feed"
+      "active active";
+    column-gap: 12px;
+    row-gap: 0;
+    align-items: start;
+  }
+  /* Every non-control child stays full width and keeps its own existing style. */
+  .hsev-page > * { grid-column: 1 / -1; }
+  .hsev-page > .hsev-header { grid-area: heading; }
+  .hsev-page > .hsv-topic-dashboard { grid-area: topics; }
+  .hsev-page > .hsev-search { grid-area: search; }
+  .hsev-page > .hsev-quick-row { grid-area: quick; justify-content: flex-end; }
+  .hsev-page > .hsev-categories { grid-area: categories; }
+  .hsev-page > .hsev-toolbar { grid-area: toolbar; }
+  .hsev-page > .hsev-feed-note { grid-area: feed; border-top: 0; padding-top: 0; }
+  .hsev-page > .hsev-active-filters { grid-area: active; }
+  /* The expanded panel gets the complete available width; never a narrow popover. */
+  .hsev-page:has(> .hsev-toolbar .hsev-filter-details[open]),
+  .hsev-page:has(> .hsev-active-filters) {
+    grid-template-areas:
+      "heading heading"
+      "topics topics"
+      "search quick"
+      "categories categories"
+      "toolbar toolbar"
+      "active active"
+      "feed feed";
+  }
+  .hsev-page:has(> .hsev-toolbar .hsev-filter-details[open]) > .hsev-feed-note,
+  .hsev-page:has(> .hsev-active-filters) > .hsev-feed-note {
+    border-top: 1px solid var(--hsev-border);
+    padding-top: 6px;
+  }
+}
+
+@media (max-width: 1023px), (any-pointer: coarse) {
+  .hsev-page { --hsev-compact-target: 44px; }
+  .hsev-page > .hsev-search { min-height: 44px; }
+  .hsev-page > .hsev-search > .hsev-search-input { min-height: 42px; font-size: 16px; }
+  .hsev-page > .hsev-toolbar .hsev-input { min-height: 44px; font-size: 16px; }
+  .hsev-page > .hsev-toolbar :is(.hsev-secondary-button, .hsev-text-button),
+  .hsev-page > .hsev-active-filters > .hsev-active-chip { min-height: 44px; }
+  .hsev-page > .hsev-toolbar .hsev-icon-button { width: 44px; height: 44px; }
+}
+
+@media (max-width: 640px) {
+  .hsev-page > .hsev-quick-row { gap: 4px 6px; }
+  .hsev-page > .hsev-quick-row > .hsev-quick-filters { width: 100%; }
+  .hsev-page > .hsev-quick-row .hsev-quick-button { flex: 1 1 auto; padding-inline: 8px; }
+  .hsev-page > .hsev-categories { gap: 4px; }
+  .hsev-page > .hsev-categories > .hsev-category-chip { padding-inline: 8px; }
+  .hsev-page > .hsev-toolbar .hsev-filter-panel { padding: 10px; }
+  .hsev-page > .hsev-toolbar .hsev-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hsev-page > .hsev-feed-note > .hsev-feed-copy { flex-basis: 150px; }
+}
+
+@media (max-width: 400px) {
+  /* As in r56, icon-only modes retain the JS aria-label/title on tiny screens. */
+  .hsev-page { --hsev-compact-view-width: 136px; }
+  .hsev-page > .hsev-toolbar .hsev-mode-button > span { display: none; }
+  .hsev-page > .hsev-toolbar .hsev-mode-button > .hsev-icon { width: 17px; height: 17px; }
+  .hsev-page > .hsev-toolbar .hsev-filter-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 280px) {
+  .hsev-page > .hsev-toolbar { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .hsev-page > .hsev-toolbar .hsev-filter-summary { max-width: 100%; }
+  .hsev-page > .hsev-toolbar > .hsev-view-switch { grid-column: 1; grid-row: 2; }
+}

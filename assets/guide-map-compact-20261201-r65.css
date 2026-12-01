@@ -1,0 +1,537 @@
+/* HSV Guide r65 — kompakte linke Spalte auf /karte.
+ * Zusätzlich zu den vorhandenen Styles laden; keine JS-/Datenänderung.
+ * Der zusätzliche .atlas-sidebar-Scope gewinnt auch gegen die lazy MapPage-CSS.
+ * Keine feste Kartenhöhe, kein line-clamp: Namen, Quellen und Zeiten bleiben vollständig.
+ * Kartenfläche, Detail-/Favoritenpanel, Portals und mobile Zustandswechsel bleiben unberührt.
+ */
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar {
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar :is(.atlas-heading, .atlas-filters, .atlas-search-row, .atlas-tools, .atlas-data-status, .atlas-results-heading, .atlas-results) {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Scrollbereich bekommt die verbleibende Flex-Höhe, nicht die Inhaltshöhe.
+ * Innenabstand hält Fokusrahmen innerhalb des Scrollbereichs sichtbar.
+ */
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-results {
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 0;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 4px 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-block: 5px;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-results > li {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Typische Ortszeile ca. 80–100 px; längere Texte dürfen die Zeile erhöhen. */
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  min-height: 80px;
+  height: auto;
+  max-height: none;
+  box-sizing: border-box;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 10px;
+  text-align: left;
+  white-space: normal;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-thumb {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  flex: 0 0 44px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-thumb.atlas-photo-fallback > svg {
+  width: 19px;
+  height: 19px;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-copy {
+  flex: 1 1 0%;
+  min-width: 0;
+  gap: 1px;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-name {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-area {
+  min-width: 0;
+  gap: 4px;
+  color: var(--atlas-link);
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-area > span:not(.atlas-sr-only) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar :is(.atlas-result-area, .atlas-result-schedule) > svg {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  margin-top: 1px;
+}
+
+/* Bewertung UND Herkunft erhalten; bei Platzmangel natürliche Zeilenumbrüche. */
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-rating {
+  min-width: 0;
+  font-size: 10.5px;
+  line-height: 1.25;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-rating .rating-with-origin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-rating .rating-stars {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  gap: 3px;
+  line-height: 1.15;
+  white-space: normal;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-rating .rating-score {
+  color: var(--atlas-ink);
+  font-size: 11px;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-rating .rating-count {
+  color: var(--atlas-muted);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-rating .rating-origin {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--atlas-muted);
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Label und Zeit nebeneinander statt eines großen separaten Öffnungszeitenblocks. */
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-schedule {
+  min-width: 0;
+  gap: 4px;
+  padding-top: 1px;
+  border-top: 0;
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-schedule > span {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  min-width: 0;
+  gap: 0 4px;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-schedule > span > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-schedule .atlas-fact-label {
+  color: var(--atlas-muted);
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-approximate-label {
+  color: var(--atlas-muted);
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-result-arrow {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  align-self: center;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-data-status {
+  gap: 1px 6px;
+  font-size: 10.5px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-data-status :is(p, small, details) {
+  min-width: 0;
+  max-width: 100%;
+  margin-block: 0;
+  box-sizing: border-box;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-data-status p {
+  flex-wrap: wrap;
+  gap: 2px 4px;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-data-status small {
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-results-heading {
+  gap: 5px;
+  margin-top: 0;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-results-heading h2 {
+  min-width: 0;
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-results-heading h2 span {
+  min-width: 20px;
+  min-height: 20px;
+  margin-left: 3px;
+  border-radius: 6px;
+}
+
+/* Auch der sichtbare Custom-Select wird verdichtet, nicht der versteckte
+ * native Form-Control. Das portalisierte Listbox-Menü mit allen Stadtteilen
+ * und seiner Keyboard-/Touch-Bedienung wird ausdrücklich nicht überschrieben.
+ */
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-district-select > .hsv-control {
+  flex: 1 1 0%;
+  width: auto;
+  min-width: 0;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-district-select .hsv-control__trigger {
+  min-width: 0;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--atlas-ink);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-district-select .hsv-control__value {
+  min-width: 0;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 761px) {
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar {
+    --atlas-compact-control: 32px;
+    --atlas-compact-icon: 32px;
+    gap: 6px;
+    padding: 11px 10px 8px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-heading {
+    gap: 7px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-heading > div {
+    min-width: 0;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-heading h1 {
+    margin: 0;
+    font-size: clamp(17px, 1.15vw, 20px);
+    line-height: 1.15;
+    letter-spacing: -.03em;
+    overflow-wrap: anywhere;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-heading .atlas-eyebrow {
+    margin: 0 0 1px;
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: .055em;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-filters {
+    gap: 6px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-search {
+    min-height: 36px;
+    gap: 6px;
+    padding: 0 8px;
+    border-color: var(--atlas-line);
+    border-radius: 10px;
+    background: var(--atlas-ground);
+    color: var(--atlas-link);
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-search input {
+    min-height: var(--atlas-compact-control);
+    padding: 0;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-search > svg {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-search .atlas-icon-button {
+    margin-right: -6px;
+  }
+
+  /* Vier Kategorien in EINER Grid-Zeile; Restaurants erhält mehr Breite.
+   * Im einzelnen Chip darf der Zähler umbrechen, nie Text verschwinden.
+   */
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-category-chips {
+    display: grid;
+    grid-template-columns: minmax(0, .7fr) minmax(0, 1.45fr) minmax(0, .9fr) minmax(0, 1fr);
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-category-chips .atlas-chip {
+    min-width: 0;
+    min-height: var(--atlas-compact-control);
+    flex-wrap: wrap;
+    gap: 1px 3px;
+    padding: 3px;
+    font-size: 10.5px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-category-chips .atlas-chip > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-category-chips .atlas-chip > svg {
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-tools {
+    gap: 4px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-settings-toggle {
+    min-height: max(36px, var(--atlas-compact-control));
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 10px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-settings-toggle > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-settings-label {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1px 6px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-settings-label strong {
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-settings-label small {
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-settings-panel {
+    top: calc(100% + 5px);
+    gap: 7px;
+    padding: 10px;
+    border-radius: 12px;
+    overflow-x: hidden;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar :is(.atlas-settings-view, .atlas-settings-links) {
+    gap: 6px;
+    padding-top: 7px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-district-select {
+    min-height: var(--atlas-compact-control);
+    border-radius: 9px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-district-select :is(select, .hsv-control__trigger) {
+    min-height: var(--atlas-compact-control);
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-district-chips .atlas-chip {
+    min-height: var(--atlas-compact-control);
+    max-width: 100%;
+    padding: 4px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-icon-button {
+    min-height: var(--atlas-compact-icon);
+    width: var(--atlas-compact-icon);
+    height: var(--atlas-compact-icon);
+    flex-basis: var(--atlas-compact-icon);
+    border-radius: 9px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-button {
+    min-height: var(--atlas-compact-control);
+    padding: 5px 9px;
+    border-radius: 9px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-view-toggle button {
+    min-width: var(--atlas-compact-control);
+    min-height: var(--atlas-compact-control);
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-data-status {
+    max-height: 86px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-data-status :is(summary, a) {
+    min-height: 26px;
+    line-height: 1.3;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-refresh {
+    min-width: var(--atlas-compact-control);
+    min-height: var(--atlas-compact-control);
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-text-button {
+    min-height: var(--atlas-compact-control);
+    padding: 0 4px;
+    font-size: 10.5px;
+  }
+}
+
+/* Tablet-/Hybridgeräte mit Touch behalten ausreichend große Bedienflächen. */
+@media (min-width: 761px) and (any-pointer: coarse) {
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar {
+    --atlas-compact-control: 44px;
+    --atlas-compact-icon: 44px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-data-status :is(summary, a) {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Originales Overlay-Verhalten und ausgeblendete Überschrift nicht ändern. */
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-search {
+    min-height: 44px;
+    gap: 6px;
+    border-color: var(--atlas-line);
+    background: var(--atlas-ground);
+    color: var(--atlas-link);
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-search input {
+    min-height: 44px;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar :is(.atlas-icon-button, .atlas-list-toggle, .atlas-settings-toggle, .atlas-text-button, .atlas-refresh) {
+    min-height: 44px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-category-chips .atlas-chip {
+    min-height: 44px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-district-select .hsv-control__trigger {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-data-status {
+    max-height: 80px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas.atlas-list-open .atlas-sidebar .atlas-data-status > small {
+    display: block;
+  }
+
+  html body .app-frame[data-section="map"] .atlas.atlas-list-open .atlas-sidebar .atlas-results-heading {
+    margin: 3px 10px;
+  }
+
+  html body .app-frame[data-section="map"] .atlas.atlas-list-open .atlas-sidebar .atlas-results {
+    display: flex;
+    flex: 1 1 0%;
+    min-height: 0;
+    gap: 4px;
+    padding: 4px 10px 10px;
+    margin: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}

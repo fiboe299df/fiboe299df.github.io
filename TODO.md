@@ -84,3 +84,15 @@ Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren
 ## Eventdarstellung · Nutzerauftrag 01.12.2026 21:54
 
 - [x] Eventkarten minimalistischer und übersichtlicher dargestellt: weniger Schatten und Dichte, klarere Hierarchie für Kategorie, Datum, Titel und Ort, kompaktere Bild-/Kartenflächen, responsive mobile Abstände. Eventdaten, Filter, Quellen- und Statuslogik unverändert; die Änderung ist scoped auf das Eventstylesheet.
+
+## Erneute UI-Korrektur · Nutzerauftrag 01.12.2026 22:43–22:44
+
+- [x] Wunschzeit mit eigener HSV-Blau/Navy-Auswahl statt System-Zeitpicker und System-Dropdowns; Stunde und Minute unabhängig auswählbar, anfangs leer, gültiger Wunschwert bleibt bei Schrittwechsel erhalten.
+- [x] Gelbe Fokusrahmen durch dezente blaue Tastatur-Fokusmarkierungen ersetzen, ohne die Tastaturbedienung zu entfernen.
+- [x] Funktionierenden Darkmode-Schalter oben in der Info-/Iconleiste auf Desktop, Tablet und Handy anbieten; gesamten Guide-Zustand synchronisieren und Wahl bei Seitenwechsel/Neuladen erhalten.
+- [x] Gezeigten Event-Such-/Filterbereich kompakter und minimalistischer gestalten; Schnellfilter, acht Kategorien, Meine Events, erweiterte Filter, Liste/Karte/Kalender, Abruf-/Quellstand und Aktualisieren erhalten.
+- [x] Veraltete Importketten beseitigen, neue Version cachefest für die bestehende GitHub-Pages-Adresse vorbereiten und gemeldete Fehler in Desktop-/Tablet-/Handy-Viewports prüfen. Live-Veröffentlichung wird nach dem Push separat bestätigt. Keine Buchung, Datenbank- oder Anbieteränderung.
+
+- [x] Zusätzliche Vorgabe 22:53: Linke Karten-Info-/Ergebnisspalte kompakter und minimalistischer gestalten, sodass mehr Orte gleichzeitig sichtbar sind. Überschrift, Suche, Kategorien, Einstellungen und Hinweise verdichten, kleinere Ortskarten und mehr nutzbare Listenhöhe; Ortsdaten, Bewertungen, Öffnungszeiten, Filter und Kartenfunktion erhalten. Die kompakte Liste wurde bei 1440, 820 und 390 Pixeln ohne Überlauf geprüft; zehn Karten bleiben jeweils im sichtbaren Ergebnisbereich.
+
+- [x] Zusätzliche Vorgabe 22:55: Reservierungsformular noch einfacher und kompakter; die Übersicht aller 30 Orte ebenfalls minimalistischer. Vier Wunschfelder direkt sichtbar statt unnötiger Schrittwechsel, kurze Beschriftungen, automatische passende Buchungswegwahl mit optionaler Änderung. Ortskarten verdichten; ausführliche Hinweise und Kontaktwege weiterhin aufklappbar verfügbar, keine falsche Verfügbarkeit oder Buchungsbestätigung. Desktop, Tablet, Handy und 320-Pixel-Ansicht bestanden die Browserprüfung; alle 30 Karten, externe Wege und Disclosure-Details blieben bedienbar.

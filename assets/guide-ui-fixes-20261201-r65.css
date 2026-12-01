@@ -1,0 +1,65 @@
+/* r65: shared theme state, blue keyboard focus, custom HSV time lists. */
+:root, html[data-theme="light"] {
+  --focus-ring: #1b76e6;
+  --focus-ring-soft: rgba(27, 118, 230, .14);
+}
+html[data-theme="dark"] {
+  --focus-ring: #89bcff;
+  --focus-ring-soft: rgba(137, 188, 255, .16);
+}
+html body :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring, #1b76e6) !important;
+  outline-offset: 2px !important;
+}
+html body :is(.search-bar, .place-search, .wizard-search, .events-controls__search) input:focus-visible {
+  outline: none !important;
+}
+html body :is(.search-bar, .place-search, .wizard-search, .events-controls__search):focus-within {
+  border-color: var(--focus-ring, #1b76e6);
+  box-shadow: 0 0 0 2px var(--focus-ring-soft, rgba(27, 118, 230, .14));
+}
+html body .hsv-control--designed-time {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 6px;
+}
+.hsv-control--designed-time .hsv-control__time-part { min-width: 0; }
+.hsv-control--designed-time .hsv-control__time-select {
+  min-height: 44px;
+  padding: 9px 10px;
+  font-size: 16px;
+  background: var(--surface-solid, #fff);
+  border-color: var(--line-strong, #b5c8df);
+  color: var(--text, #0b2547);
+}
+.hsv-control--designed-time > .hsv-control__error { grid-column: 1 / -1; }
+.topbar-actions .settings-menu { display: inline-flex; align-items: center; gap: 4px; }
+.topbar-actions .topbar-theme-toggle {
+  display: inline-grid !important;
+  place-items: center;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex: 0 0 40px;
+  min-width: 40px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line, #c8d7e8);
+  background: var(--surface-soft, #eef6ff);
+  color: var(--text, #0b2547);
+  box-shadow: none;
+}
+.topbar-theme-toggle svg { display: block; width: 18px; height: 18px; }
+@media (max-width: 760px) {
+  .topbar-inner { flex-wrap: wrap; gap: 4px 8px; }
+  .topbar-actions { gap: 3px; margin-left: auto; max-width: 100%; }
+  .topbar-actions .settings-menu { gap: 3px; }
+  .topbar-actions .topbar-theme-toggle { width: 44px; height: 44px; min-width: 44px; min-height: 44px; flex-basis: 44px; }
+}
+@media (max-width: 420px) {
+  .topbar-inner { padding-inline: 10px; }
+  .topbar-status { display: none; }
+  .hsv-control--designed-time .hsv-control__time-select { padding-inline: 8px; }
+}
