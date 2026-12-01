@@ -89,7 +89,7 @@ def live_health(base):
         if any(f.get("geometry", {}).get("type") not in ("Polygon", "MultiPolygon") for f in features):
             raise ValueError("Invalid district geometry")
     verify(base + "/data/hamburg-districts.geojson", validate=check_districts)
-    verify(base + "/sw.js", validate=lambda body: None if "v17" in body else (_ for _ in ()).throw(ValueError("Unexpected service worker version")))
+    verify(base + "/sw.js", validate=lambda body: None if "v18" in body else (_ for _ in ()).throw(ValueError("Unexpected service worker version")))
     if shell:
         paths = sorted(set(re.findall(r'(?:src|href)="(/assets/[^" ]+\.(?:js|css))"', shell)))
         if not paths:
