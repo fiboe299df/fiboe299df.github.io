@@ -1,0 +1,11 @@
+# Geprüfter Menüumfang der Runde 42
+
+Am 01.12.2026 wurden alle 40 im Guide hinterlegten offiziellen Menüquellen unabhängig geprüft. Der importierte Lesemodus enthält 2.966 belegte Speisen-, Getränke-, Varianten- und Gesamtmenüartikel. Die Reihenfolge der jeweiligen Quelle bleibt erhalten. Daraus entstehen 756 gestaltete Seiten mit maximal vier Artikeln; volle Seiten haben vier, Restseiten werden nicht mit erfundenen oder wiederholten Gerichten aufgefüllt.
+
+31 Quellen haben zuverlässig belegte bepreiste Artikel, acht sind nur teilweise verfügbar bzw. hinsichtlich einzelner Inhalte oder Gültigkeit eingeschränkt. 100/200 veröffentlicht keine feste zuverlässig bepreiste Online-Menükarte; diese Quelle bleibt ohne erfundene Artikel im Original-/Hinweismodus. Gesamtmenüs etwa bei The Table und Piment bleiben ein Gesamtmenü mit Gesamtpreis und werden nicht in einzeln bepreiste Gänge zerlegt. Artikel ohne ausgewiesenen Einzelpreis sind nicht mit geratenen Beträgen ersetzt worden.
+
+Die lokale Importprüfung vergleicht echte Geldbeträge mit den gelieferten Belegtexten. Mengen wie 0,75 Liter oder die Glasgrößen 0,10/0,20 sind keine Geldbeträge. Nach dieser Unterscheidung sind sämtliche 2.966 gelieferten Artikel ohne Auslassungen importiert. Quellen-URLs, Prüfdatum, Status und Einschränkungen bleiben neben dem Quellenlink verfügbar. Die 35 bisherigen Originalvorschauen mit 115 Bildseiten wurden als Original-Fallback erhalten.
+
+Das Prüfdatum bestätigt den Abruf und die Auswertung, nicht ein neues Veröffentlichungsdatum aller Karten oder die Gültigkeit an jedem zukünftigen Besuchstag. Beispielsweise verlinken manche dynamischen Quellseiten auch ältere saisonale Dateien. Die Originalkarte des Betriebs bleibt maßgeblich. Fotos sind als Einblicke in den Betrieb beschriftet, nicht als Bilder jedes konkreten Menüartikels. Eine tatsächliche Einzel-Sichtprüfung auf allen Telefonen/Tablets und durch Screenreader ist weiterhin offen.
+
+Die nachvollziehbaren Einzelbelege liegen im Projekt unter artifacts/round42/menu-results und menu-sources; das produktive strukturierte Datenverzeichnis ist client/src/data/menuArticles.json. Es wurden keine Fantasiegerichte, künstlichen Preise oder Beispielmenüs aus den Referenzen übernommen.

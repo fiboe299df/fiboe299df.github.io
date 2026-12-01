@@ -1,0 +1,48 @@
+name: Guide health and official sources
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Health check or weekly official source links
+        required: true
+        default: health
+        type: choice
+        options: [health, links]
+  schedule:
+    - cron: '17 5 * * *'
+    - cron: '43 6 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: guide-health-${{ github.event.schedule || inputs.mode || 'manual' }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Select check
+        id: select
+        shell: bash
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ inputs.mode }}
+        run: |
+          mode="${INPUT_MODE:-health}"
+          if [ "$SCHEDULE" = '43 6 * * 1' ]; then mode=links; fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - name: Check live guide and source
+        env:
+          MODE: ${{ steps.select.outputs.mode }}
+        run: python3 scripts/pages-health.py --mode "$MODE" --output health-results.json
+      - name: Store check evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-${{ steps.select.outputs.mode }}-${{ github.run_id }}
+          path: health-results.json
+          retention-days: 30
