@@ -1,6 +1,6 @@
 {
-  "release": "20261201-r58",
-  "serviceWorker": "v30",
+  "release": "20261201-r59",
+  "serviceWorker": "v31",
   "assets": {
     "guide-form-controls.js": "guide-form-controls-20261201-r58.js",
     "Cafes-dZ7G8YPa.js": "Cafes-dZ7G8YPa-20261201-r53.js",
@@ -43,7 +43,7 @@
     "guide-notifications.css": "guide-notifications-20261201-r53.css",
     "guide-notifications.js": "guide-notifications-20261201-r53.js",
     "guide-official-data.js": "guide-official-data-20261201-r53.js",
-    "guide-official-reservations.js": "guide-official-reservations-20261201-r53.js",
+    "guide-official-reservations.js": "guide-official-reservations-20261201-r59.js",
     "guide-refinements-BnKaRVHq.css": "guide-refinements-BnKaRVHq-20261201-r53.css",
     "guide-refinements-zdMR-g3s.js": "guide-refinements-zdMR-g3s-20261201-r53.js",
     "guide-supabase-events.js": "guide-supabase-events-20261201-r53.js",
