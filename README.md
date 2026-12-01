@@ -83,3 +83,6 @@ Der sichtbare HSV-Header trägt nun eine rote, plastisch modellierte Weihnachtsm
 
 ## Einstellungs-UI-Nachtrag · Release r68 · 02.12.2026
 Das aktuelle Länderflaggen-/Spracherkennungs-Icon befindet sich nicht mehr separat in der oberen Leiste, sondern im Einstellungs-Popover oberhalb des Sprach-Dropdowns. Die vorhandene Sprachauswahl mit ihren acht Optionen und die übrigen Einstellungen bleiben unverändert. Der Service Worker wurde auf v40 angehoben.
+
+## Karten-Darkmode-Nachtrag · Release r69 · 02.12.2026
+Die Kartenansicht unterstützt nun den Darkmode auch bei Kartenfläche, Ladezustand, Karten-Attribution und Kartensteuerungen. Das Kartenmenü und die Sidebar bleiben kontrastreich dunkel; der Lightmode sowie Kartenfunktion und Kartendaten bleiben unverändert. Der Service Worker wurde auf v41 angehoben.

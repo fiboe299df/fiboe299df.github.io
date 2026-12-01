@@ -535,3 +535,31 @@ html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-district-s
     overflow-x: hidden;
   }
 }
+
+/* r69: map menu and map-engine utility surfaces follow the active dark theme. */
+html[data-theme="dark"] body .app-frame[data-section="map"] .atlas .atlas-map {
+  background: #07182a !important;
+}
+html[data-theme="dark"] body .app-frame[data-section="map"] .atlas .map-engine-state,
+html[data-theme="dark"] body .app-frame[data-section="map"] .atlas .interactive-map-loading {
+  background: #131d2f !important;
+  color: #a9ccff !important;
+}
+html[data-theme="dark"] body .app-frame[data-section="map"] .atlas .maplibregl-ctrl-attrib {
+  border-color: #30415b !important;
+  background: rgba(19, 29, 47, .94) !important;
+  color: #a8b4c8 !important;
+}
+html[data-theme="dark"] body .app-frame[data-section="map"] .atlas .maplibregl-ctrl-attrib a {
+  color: #a9ccff !important;
+}
+html[data-theme="dark"] body .app-frame[data-section="map"] .atlas .maplibregl-ctrl button {
+  border-color: #30415b !important;
+  background-color: #1c2940 !important;
+  color: #edf2fc !important;
+}
+html[data-theme="dark"] body .app-frame[data-section="map"] .atlas .atlas-detail-close {
+  border: 1px solid #30415b !important;
+  background: #1c2940 !important;
+  color: #edf2fc !important;
+}

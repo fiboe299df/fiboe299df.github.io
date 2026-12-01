@@ -1,7 +1,7 @@
 const CACHE_PREFIX = "hsv-player-guide-intern-";
-const SHELL_CACHE = `${CACHE_PREFIX}v40-shell`;
-const IMAGE_CACHE = `${CACHE_PREFIX}v40-images`;
-const DATA_CACHE = `${CACHE_PREFIX}v40-data`;
+const SHELL_CACHE = `${CACHE_PREFIX}v41-shell`;
+const IMAGE_CACHE = `${CACHE_PREFIX}v41-images`;
+const DATA_CACHE = `${CACHE_PREFIX}v41-data`;
 const ACTIVE_CACHES = [SHELL_CACHE, IMAGE_CACHE, DATA_CACHE];
 const APP_SHELL = ["/", "/manifest.webmanifest", "/pwa-icon-192.png", "/pwa-icon-512.png"];
 const LIMITS = { [SHELL_CACHE]: 180, [IMAGE_CACHE]: 64, [DATA_CACHE]: 12 };

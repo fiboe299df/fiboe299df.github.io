@@ -125,3 +125,8 @@ Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren
 - [x] Das Länderflaggen-/Spracherkennungs-Icon aus der separaten oberen Leiste entfernen und in den Einstellungsbereich verschieben.
 - [x] Das aktuelle Flaggen-Icon oberhalb des Sprach-Dropdowns anzeigen; alle Sprachoptionen und die übrigen Einstellungen erhalten.
 - [x] Desktop-, Tablet- und Handyansichten ohne JavaScript-Fehler oder Layoutüberlauf geprüft; Service Worker auf v40 angehoben.
+
+## Karten-Darkmode-Nachtrag · r69 · 02.12.2026
+- [x] Kartenmenü, Kartenfläche, Ladezustand, Karten-Attribution und Kartensteuerungen an den vorhandenen Darkmode anpassen.
+- [x] Lightmode, Kartenfunktion, Daten und bestehende Menübedienung unverändert erhalten.
+- [x] Dark-/Lightmode sowie Desktop-Regressionslauf geprüft; Service Worker auf v41 angehoben.
