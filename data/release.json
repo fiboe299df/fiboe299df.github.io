@@ -1,8 +1,8 @@
 {
-  "release": "20261201-r59",
-  "serviceWorker": "v31",
+  "release": "20261201-r60",
+  "serviceWorker": "v32",
   "assets": {
-    "guide-form-controls.js": "guide-form-controls-20261201-r58.js",
+    "guide-form-controls.js": "guide-form-controls-20261201-r60.js",
     "Cafes-dZ7G8YPa.js": "Cafes-dZ7G8YPa-20261201-r53.js",
     "Events-CA8UkJ4D.js": "Events-CA8UkJ4D-20261201-r53.js",
     "Events-p31ldmmo.css": "Events-p31ldmmo-20261201-r53.css",
@@ -43,14 +43,14 @@
     "guide-notifications.css": "guide-notifications-20261201-r53.css",
     "guide-notifications.js": "guide-notifications-20261201-r53.js",
     "guide-official-data.js": "guide-official-data-20261201-r53.js",
-    "guide-official-reservations.js": "guide-official-reservations-20261201-r59.js",
+    "guide-official-reservations.js": "guide-official-reservations-20261201-r60.js",
     "guide-refinements-BnKaRVHq.css": "guide-refinements-BnKaRVHq-20261201-r53.css",
     "guide-refinements-zdMR-g3s.js": "guide-refinements-zdMR-g3s-20261201-r53.js",
     "guide-supabase-events.js": "guide-supabase-events-20261201-r53.js",
     "hr-4BrNRqrl.js": "hr-4BrNRqrl-20261201-r53.js",
     "index-D37EO5Ka.js": "index-D37EO5Ka-20261201-r53.js",
     "index-DAZLcMxk.js": "index-DAZLcMxk-20261201-r53.js",
-    "index-Dn0eLxP1.css": "index-Dn0eLxP1-20261201-r58.css",
+    "index-Dn0eLxP1.css": "index-Dn0eLxP1-20261201-r60.css",
     "it-DQ75smmz.js": "it-DQ75smmz-20261201-r53.js",
     "ja--OJ1oSTB.js": "ja--OJ1oSTB-20261201-r53.js",
     "maplibre-gl-DmjOsv8O.js": "maplibre-gl-DmjOsv8O-20261201-r53.js",
@@ -64,7 +64,7 @@
     "guide-topic-dashboard.js": "guide-topic-dashboard-20261201-r53.js",
     "guide-topic-dashboard.css": "guide-topic-dashboard-20261201-r53.css",
     "guide-booking-adapters.js": "guide-booking-adapters-20261201-r53.js",
-    "guide-reservation-form.css": "guide-reservation-form-20261201-r58.css",
+    "guide-reservation-form.css": "guide-reservation-form-20261201-r60.css",
     "guide-access-code.css": "guide-access-code-20261201-r53.css"
   }
 }

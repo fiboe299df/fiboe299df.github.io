@@ -443,3 +443,16 @@
 @media (max-width: 760px) {
   .hsv-reservation-form form[data-step="2"] .hsv-reservation-form__fields { grid-template-columns: minmax(0, 1fr); }
 }
+/* Designed time field: no native/system time picker is exposed. */
+.hsv-control--designed-time { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 8px; }
+.hsv-control__time-part { display: grid; min-width: 0; gap: 4px; }
+.hsv-control__time-select { width: 100%; min-width: 0; min-height: 46px; padding: 11px 12px; border: 1px solid var(--line-strong, #b5c8df); border-radius: 10px; background: var(--surface-solid, #fff); color: var(--text, #0b2547); font: inherit; font-size: 16px; line-height: 1.4; cursor: pointer; }
+.hsv-control__time-select:focus-visible { outline: 3px solid var(--blue-bright, #1b76e6); outline-offset: 2px; }
+.hsv-control__time-label { color: var(--muted, #607995); font-size: 11px; font-weight: 700; }
+.hsv-control--designed-time > .hsv-control__time-colon { align-self: center; padding: 0; font-size: 22px; font-weight: 800; }
+@media (max-width: 420px) { .hsv-control--designed-time { gap: 5px; } .hsv-control__time-select { padding-inline: 8px; font-size: 15px; } }
+/* Keep the theme icon visible in the info bar on desktop, tablet and phone. */
+.info-bar { display: flex; align-items: center; min-width: 0; }
+.info-bar-action { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: 0 0 auto; }
+.info-bar-theme-toggle { flex: 0 0 40px; width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+@media (max-width: 600px) { .info-bar-action { margin-left: 8px; } .info-bar-theme-toggle { width: 42px; height: 42px; min-width: 42px; } }

@@ -415,14 +415,32 @@ export const HSVDateInput = React.forwardRef(function HSVDateInput(props, forwar
 export const HSVTimeInput = React.forwardRef(function HSVTimeInput(props, forwardedRef) {
   const [value] = useValue(props, '');
   const field = useField(props, forwardedRef, value);
-  function change(event) {
-    const next = event.target.value;
-    if (timeInRange(next, props.min, props.max)) field.emit(next, event);
+  const parsed = parseTime(value) || {hour: '', minute: ''};
+  const hours = Array.from({length: 24}, (_, index) => pad(index));
+  const minutes = Array.from({length: 60}, (_, index) => pad(index));
+  function change(part, next, event) {
+    const hour = part === 'hour' ? next : parsed.hour;
+    const minute = part === 'minute' ? next : parsed.minute;
+    if (hour === '' || minute === '') { field.emit('', event); return; }
+    const combined = `${hour}:${minute}`;
+    if (timeInRange(combined, props.min, props.max)) field.emit(combined, event);
   }
-  return hs('span', { className: 'hsv-control hsv-control--time', children: [
-    h('input', { ...field.nativeProps, ref: field.nativeRef, type: 'time', value, min: props.min, max: props.max, step: props.step || 60 }),
-    h('input', { className: 'hsv-control__time-input', type: 'time', step: props.step || 60, value, min: props.min, max: props.max,
-      'aria-label': props['aria-label'] || 'Wunschzeit', disabled: props.disabled, readOnly: props.readOnly, onChange: change }),
+  const selectProps = {className: 'hsv-control__time-select', disabled: props.disabled, 'aria-label': props['aria-label'] || 'Wunschzeit'};
+  return hs('span', {className: 'hsv-control hsv-control--time hsv-control--designed-time', children: [
+    h('input', {...field.nativeProps, ref: field.nativeRef, type: 'hidden', value}),
+    hs('span', {className: 'hsv-control__time-part', children: [
+      h('select', {...selectProps, value: parsed.hour, onChange: event => change('hour', event.target.value, event)}, [
+        h('option', {value: '', children: 'Stunde'}) , ...hours.map(hour => h('option', {value: hour, children: hour}, hour))
+      ]),
+      h('span', {className: 'hsv-control__time-label', children: 'Stunde'})
+    ]}),
+    h('span', {className: 'hsv-control__time-colon', 'aria-hidden': true, children: ':'}),
+    hs('span', {className: 'hsv-control__time-part', children: [
+      h('select', {...selectProps, value: parsed.minute, onChange: event => change('minute', event.target.value, event)}, [
+        h('option', {value: '', children: 'Minute'}), ...minutes.map(minute => h('option', {value: minute, children: minute}, minute))
+      ]),
+      h('span', {className: 'hsv-control__time-label', children: 'Minute'})
+    ]}),
     field.errorNode
-  ] });
+  ]});
 });
