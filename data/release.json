@@ -1,8 +1,8 @@
 {
-  "release": "20261201-r53",
-  "serviceWorker": "v25",
+  "release": "20261201-r54",
+  "serviceWorker": "v26",
   "assets": {
-    "guide-form-controls.js": "guide-form-controls-20261201-r53.js",
+    "guide-form-controls.js": "guide-form-controls-20261201-r54.js",
     "Cafes-dZ7G8YPa.js": "Cafes-dZ7G8YPa-20261201-r53.js",
     "Events-CA8UkJ4D.js": "Events-CA8UkJ4D-20261201-r53.js",
     "Events-p31ldmmo.css": "Events-p31ldmmo-20261201-r53.css",
