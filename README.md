@@ -72,3 +72,8 @@ Die erneute Korrektur beseitigt den gemischten Importgraph mit mehrfacher App-In
 
 ## Release r66 · Reservierung und Menükarten · 01.12.2026
 Der stabile r65-Importgraph wurde beibehalten und die betroffenen Module gezielt aktualisiert. Das Reservierungsformular arbeitet in drei Schritten, sichtbare strukturierte Menüpreise erhalten fehlende Euro-Zeichen und Getränkekarten zeigen responsive 4/8 beziehungsweise 3/6 Artikel je Ansicht. Die Prüfung lief mit Chromium auf Desktop, Tablet, Handy und 320-Pixel-Ansicht ohne horizontale Überläufe oder JavaScript-Fehler; der Service Worker ist v38. Externe Event-Preis-/Bewertungs-APIs und echte Tischverfügbarkeit wurden mangels Provider-/Partnerzugängen nicht vorgetäuscht.
+
+
+## Free-API-Adapter · 01.12.2026
+
+Die technische Vorbereitung für die kostenlose API-Architektur steht in [API-Integrationen](docs/api-integrations.md). Ticketmaster ist serverseitig vorbereitet und bleibt ohne `TICKETMASTER_API_KEY` deaktiviert. Google Places führt keine Anfragen aus; OpenTable bleibt ohne offizielle Partnerfreigabe und dokumentierte kostenlose Berechtigung deaktiviert. OpenStreetMap/Overpass ist als begrenzter, gecachter Hamburg-Adapter mit OSM-ID-Deduplizierung und sichtbarer `© OpenStreetMap contributors`-Attribution vorbereitet. Keine Secrets wurden in den statischen Build übernommen, und die vorhandenen redaktionellen Ortsdaten werden nicht überschrieben.

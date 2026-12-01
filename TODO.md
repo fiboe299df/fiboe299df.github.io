@@ -103,3 +103,14 @@ Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren
 - [x] Getränkekarten nutzen 4 reguläre bzw. 8 Vollbildartikel auf Desktop/Tablet sowie 3 reguläre bzw. 6 Vollbildartikel auf Handy.
 - [x] Browser-Regression auf 1440, 820, 390 und 320 Pixeln bestanden; keine horizontalen Überläufe oder Browserfehler. Service Worker auf v38 angehoben.
 - [ ] Event-Preis-/Bewertungs-APIs und echte Tischverfügbarkeit bleiben bis zu vorhandenen Provider-/Partnerzugängen offen. Der bestehende Supabase-Eventfeed liefert weiterhin Events, aktuell aber keine Ratingfelder; OpenTable-Live-APIs erfordern Partnerfreigabe.
+
+
+## Free-API-Adapter · 01.12.2026
+
+- [x] `ticketmaster-events` serverseitig vorbereitet: Hamburg-Abfrage, Sortierung, Preisbereiche, Quellenkennzeichnung, Timeout, HTTP-Fehler, Dublettenvermeidung und Cache; ohne Secret bleibt die Funktion deaktiviert.
+- [x] `google-places-disabled` veröffentlicht als echte Sperre ohne externe Anfrage; Billing und `GOOGLE_PLACES_ENABLED` bleiben aus.
+- [x] `opentable-adapter` vorbereitet und ohne Partnerfreigabe/Token deaktiviert; keine nicht dokumentierten Endpunkte, kein Scraping und keine erfundene Tischverfügbarkeit.
+- [x] `osm-places` vorbereitet: Overpass mit einem kontrollierten Fallback-Spiegel, Timeout, Rate-Limit, Cache, max. 300 Ergebnisse, OSM-ID-Deduplizierung, nur belegte Felder und ODbL-/Attributionshinweis.
+- [ ] Ticketmaster erst nach vorhandenem Key, geprüften Kontingenten/Nutzungsbedingungen und echtem Funktionstest produktiv aktivieren.
+- [ ] Google Places erst nach ausdrücklicher Freigabe eines nachweislich kostenfreien Zugangs prüfen; bis dahin keine Anfrage.
+- [ ] OpenTable erst nach offizieller Partnerfreigabe, dokumentierten Endpunkten und schriftlich bestätigter kostenloser Nutzung prüfen.
