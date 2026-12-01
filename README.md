@@ -2,7 +2,7 @@
 
 Interner, nicht gelisteter Guide fuer HSV-Profispieler.
 
-Die Website liegt weiterhin auf GitHub Pages unter https://fiboe299df.github.io/. Der bisherige Player-Care-Zugang bleibt als Einstieg erhalten. Repository und ausgelieferte Dateien sind jedoch öffentlich abrufbar; der Zugangscode ist keine echte Zugriffssperre. Im Guide stehen ausschließlich öffentliche Orts- und Veranstaltungsdaten.
+Die Website liegt auf GitHub Pages unter https://hsv-guide.github.io/. Das bestehende Repository wurde mit bestätigter Nutzerfreigabe nach `hsv-guide/hsv-guide.github.io` übertragen; das persönliche Konto `fiboe299df` blieb unverändert. Der bisherige Player-Care-Zugang bleibt als Einstieg erhalten. Repository und ausgelieferte Dateien sind jedoch öffentlich abrufbar; der Zugangscode ist keine echte Zugriffssperre. Im Guide stehen ausschließlich öffentliche Orts- und Veranstaltungsdaten.
 
 Der Hamburg-Atlas verwendet MapLibre, die OpenFreeMap-Basiskarte und 104 amtliche Hamburger Stadtteile. Favoriten und Spot-Vorschläge bleiben auf dem jeweiligen Gerät; Vorschläge sind lokal exportierbar und werden nicht automatisch an Player Care gesendet. Tourlinien verbinden kuratierte Stopps, sind aber keine berechneten Fußwege. Veranstaltungspositionen sind ausdrücklich ungefähr.
 
@@ -12,7 +12,7 @@ Die Menübücher zeigen am Desktop standardmäßig 3–4 und im Vollbild 4–6 b
 
 ## Permanente technische Prüfungen
 
-Der Workflow [Guide health and official sources](https://github.com/fiboe299df/fiboe299df.github.io/actions/workflows/pages-health.yml) prüft täglich um 05:17 UTC die Website, Kartenruntime und die offizielle Eventquelle für sieben Tage. Montags um 06:43 UTC werden die im Quellenmanifest hinterlegten öffentlichen Website-, Menü-, Neueröffnungs- und Buchungsquellen geprüft. Beide Modi können über den Actions-Tab manuell gestartet werden. Es werden keine Ortsdaten oder Buchungen automatisch verändert. Die bestehende redaktionelle Manus-Aufgabe bleibt unverändert.
+Der Workflow [Guide health and official sources](https://github.com/hsv-guide/hsv-guide.github.io/actions/workflows/pages-health.yml) prüft täglich um 05:17 UTC die Website, Kartenruntime und die offizielle Eventquelle für sieben Tage. Montags um 06:43 UTC werden die im Quellenmanifest hinterlegten öffentlichen Website-, Menü-, Neueröffnungs- und Buchungsquellen geprüft. Beide Modi können über den Actions-Tab manuell gestartet werden. Es werden keine Ortsdaten oder Buchungen automatisch verändert. Die bestehende redaktionelle Manus-Aufgabe bleibt unverändert.
 
 GitHub-Zeitpläne können sich verspäten oder ausfallen und bei längerer Repository-Inaktivität deaktiviert werden. Benachrichtigungen hängen von den GitHub-Einstellungen des Nutzers ab. Technische Erreichbarkeit ersetzt keine Inhaltsprüfung von Öffnungszeiten, Bewertungen oder Menügültigkeit. Details und Offline-Grenzen stehen in [Monitoring](docs/monitoring.md).
 
@@ -22,7 +22,7 @@ Die Abnahme auf echten Geräten und mit tatsächlichem Screenreader sowie die mu
 
 Direkte offizielle Buchungswege ersetzen den lokalen Reservierungsassistenten. Eventkarten zeigen Preise oder deren Fehlen sowie offizielle Detail-/Ticket-Einstiege. Die drei ergänzten Google-Werte sind als Nutzerangaben mit Stichtag gekennzeichnet, Michelin bleibt separat. Die neue Glocke verwendet echte Guide-Eventdaten und nur bestätigte Neueröffnungen; sie verspricht keine Push-Erinnerungen bei geschlossener Website. Alle aktiven Module erhalten neue Release-Adressen; Service Worker v23 invalidiert alte Laufzeit-Caches. Der konkrete [Prüfbericht](docs/pruefbericht-2026-12-01.md) dokumentiert fehlende und reparierte Karten.
 
-Die gewünschte neue GitHub-Organisation `hsv-guide` wurde nicht erstellt. Organisationseinrichtung und Domainumzug sind auf Nutzerwunsch gestoppt; das Konto `fiboe299df` bleibt bestehen. Vercel wurde als mögliche Hostingalternative erklärt, aber ein Umzug wurde noch nicht beauftragt.
+Nach erneuter ausdrücklicher Freigabe wurde am 01.12.2026 die kostenlose Organisation `hsv-guide` angelegt und das bestehende Repository samt Historie nach `hsv-guide/hsv-guide.github.io` übertragen und umbenannt. GitHub Pages bleibt auf `main` und `/`; HTTPS ist aktiv, keine CNAME-Datei und kein Vercel-Umzug. Die sechs Hauptseiten sowie r51 und SWv23 sind unter der neuen Adresse per HTTP bestätigt. Die alte Pages-Adresse wird von GitHub nicht automatisch weitergeleitet; lokale Browserdaten bleiben an ihre jeweilige Domain gebunden. Der neue Free-API-Masterauftrag bleibt davon getrennt reine Vorbereitung ohne produktive API-/Datenbankänderung.
 
 ## Freigegebener Event-Neuentwurf
 

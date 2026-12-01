@@ -15,9 +15,9 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-SITE = "https://fiboe299df.github.io"
+SITE = "https://hsv-guide.github.io"
 EVENT_SOURCE = "https://hamburgwhl.infomaxnet.de/veranstaltungsausgabe.html"
-HEADERS = {"User-Agent": "HSV-Guide-Source-Health/1.0 (+https://fiboe299df.github.io/)", "Accept-Encoding": "identity"}
+HEADERS = {"User-Agent": "HSV-Guide-Source-Health/1.0 (+https://hsv-guide.github.io/)", "Accept-Encoding": "identity"}
 
 
 def request(url, method="GET", limit=4_000_000, cors=False):
