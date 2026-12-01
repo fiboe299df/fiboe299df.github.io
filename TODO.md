@@ -8,6 +8,6 @@
 - [x] Glocken-Icon für neue Events, Restaurants und Cafés mit ungelesenem Zähler und lokalem Lesestatus ergänzen. Grenze sichtbar machen: keine Push-Erinnerung bei geschlossener Website.
 - [x] Desktop: Standardansicht 3–4 Gerichte pro Seite, Vollbild 4–6. Handy: Standardansicht 2 Gerichte pro Seite, Vollbild 3–4. Tablet: Standardansicht 2–3 Gerichte pro Seite, Vollbild 3–5. Auswahl abhängig vom verfügbaren Platz; keine abgeschnittenen Gerichte und kein inneres Scrollen im Vollbild. Artikelposition zwischen den Ansichten erhalten.
 - [ ] Wunschadresse hsv-guide.github.io über eine neue Organisation hsv-guide einrichten; Konto fiboe299df behalten. Bestehende Adresse nicht durch eine unzulässige CNAME-Datei oder eine kontoweite Umbenennung beschädigen.
-- [ ] Relevante Syntax-, HTTP- und Layoutprüfungen ausführen, Änderungen in das bestehende Repository übernehmen und GitHub-Pages-Veröffentlichung prüfen.
+- [x] Relevante Syntax-, HTTP- und Layoutprüfungen ausführen, Änderungen in das bestehende Repository übernehmen und GitHub-Pages-Veröffentlichung prüfen.
 
-Die Domainvariante ist bestätigt. Organisationseinrichtung und Umzug warten auf GitHub-Browseranmeldung. Der erste Website-Release wurde bereits ins bestehende Repository gepusht; die nachgereichte Geräteabstufung wird als Folge-Release ergänzt.
+Die Domainvariante ist bestätigt. Organisationseinrichtung und Umzug warten auf GitHub-Browseranmeldung. Website-Release 20261201-r48 wurde mit Commit df925250 veröffentlicht. GitHub Pages, sechs Live-Routen, vier zentrale Release-Assets und Service Worker v20 sind bestätigt. Sieben Geräteformate wurden gezielt geprüft.
