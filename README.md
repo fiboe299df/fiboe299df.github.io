@@ -20,13 +20,13 @@ Die Abnahme auf echten Geräten und mit tatsächlichem Screenreader sowie die mu
 
 ## Korrekturen vom 01.12.2026
 
-Direkte offizielle Buchungswege ersetzen den lokalen Reservierungsassistenten. Eventkarten zeigen Preise oder deren Fehlen sowie offizielle Detail-/Ticket-Einstiege. Die drei ergänzten Google-Werte sind als Nutzerangaben mit Stichtag gekennzeichnet, Michelin bleibt separat. Die neue Glocke verwendet echte Guide-Eventdaten und nur bestätigte Neueröffnungen; sie verspricht keine Push-Erinnerungen bei geschlossener Website. Alle aktiven Module erhalten neue Release-Adressen; Service Worker v21 invalidiert alte Laufzeit-Caches. Der konkrete [Prüfbericht](docs/pruefbericht-2026-12-01.md) dokumentiert fehlende und reparierte Karten.
+Direkte offizielle Buchungswege ersetzen den lokalen Reservierungsassistenten. Eventkarten zeigen Preise oder deren Fehlen sowie offizielle Detail-/Ticket-Einstiege. Die drei ergänzten Google-Werte sind als Nutzerangaben mit Stichtag gekennzeichnet, Michelin bleibt separat. Die neue Glocke verwendet echte Guide-Eventdaten und nur bestätigte Neueröffnungen; sie verspricht keine Push-Erinnerungen bei geschlossener Website. Alle aktiven Module erhalten neue Release-Adressen; Service Worker v22 invalidiert alte Laufzeit-Caches. Der konkrete [Prüfbericht](docs/pruefbericht-2026-12-01.md) dokumentiert fehlende und reparierte Karten.
 
 Die gewünschte neue GitHub-Organisation `hsv-guide` wurde nicht erstellt. Organisationseinrichtung und Domainumzug sind auf Nutzerwunsch gestoppt; das Konto `fiboe299df` bleibt bestehen. Vercel wurde als mögliche Hostingalternative erklärt, aber ein Umzug wurde noch nicht beauftragt.
 
 ## Freigegebener Event-Neuentwurf
 
-Die Eventoberfläche verwendet lesbare, eigene Module für Übersicht, Datenmodell, Karte/Kalender und Detail/Kalenderexport innerhalb des vorhandenen React-Exports. Die Release-Zuordnung steht in `data/release.json`. Restaurants, Cafés, Zugang und bestehende Favoritenspeicherung bleiben unverändert. Die separat beauftragten dekorativen Punktlinien betreffen nur gestaltete Menüpreiszeilen, nicht die Original-PDFs oder die geräteabhängigen Artikelzahlen.
+Die Eventoberfläche verwendet lesbare, eigene Module für Übersicht, Datenmodell, Karte/Kalender und Detail/Kalenderexport innerhalb des vorhandenen React-Exports. Die Release-Zuordnung steht in `data/release.json`. Ortsdaten, Restaurant-/Café-Details, Zugang und bestehende Favoritenspeicherung bleiben unverändert. Die separat freigegebenen Themen-Dashboards ergänzen die drei Listenseiten. Die dekorativen Punktlinien betreffen nur gestaltete Menüpreiszeilen, nicht die Original-PDFs oder die geräteabhängigen Artikelzahlen.
 
 Standardmäßig erscheinen sechs Veranstaltungen am Desktop beziehungsweise vier am Smartphone, weitere über „Alle anzeigen“. Suche, acht Kategorien und einzeln entfernbare Filter bleiben kompakt. Liste, echte 2D-Karte und Kalender mit Tag/Woche/Monat verwenden dieselbe Quellauswahl. Belegte Endzeiten entfernen abgelaufene Termine; bei unbekanntem Ende wird keine pauschale Veranstaltungsdauer angenommen. Kalenderdaten außerhalb des Abruffensters werden als nicht geladen gekennzeichnet. Kartenpositionen aus der bisherigen Venue-Liste und Geocodierung sind weiterhin ungefähr; der Entfernungsfilter setzt ausdrücklich verlässliche Koordinaten voraus.
 
@@ -39,3 +39,11 @@ Der separate Dienst `hsv-event-feed` wurde am 01.12.2026 in Betrieb genommen. De
 Die drei Rubriken erhalten außerdem jeweils ein eigenes Unterthemen-Dashboard mit sechs kompakten, bebilderten Icon-Kacheln entsprechend der vom Nutzer gelieferten Blau-/Teal-/Navy-Referenz. Die Kacheln filtern die vorhandenen Datensätze; sie ersetzen keine Ortsdaten und erzeugen keine zusätzlichen Hauptbereiche.
 
 Die Abnahme dieses neuen Event-Neuentwurfs erfolgt bisher durch Syntax-, Modell- und browserfreie Komponentenprüfungen, nicht durch eine visuelle Geräteprüfung.
+
+Release `20261201-r49` wurde mit Commit `71ae968a0ca2c70c56b3213a97dc81e04cc2d153` auf GitHub Pages veröffentlicht. Sechs Live-Routen und Service Worker v21 sind bestätigt; 14 neue Event-, Dashboard- und Menüpreisdateien wurden zusätzlich bytegenau mit der Live-Auslieferung verglichen.
+
+## Reservierung über offizielle Anbieter
+
+Die Reservierungsseite verweist auf die belegten Buchungswege der Betriebe. Bei den drei bestätigten OpenTable-Einträgen führt die Prüfung freier Tische direkt zu OpenTable; der Guide besitzt kein eigenes Live-Tischinventar und erteilt keine Buchungsbestätigung. Andere Betriebsformulare und reine Website-/Telefonkontakte bleiben davon unterscheidbar. Es werden keine Wunschzeiten als verfügbare Tische dargestellt und keine Buchungen automatisch abgeschickt.
+
+Eine allgemein frei zugängliche, kostenlose OpenTable-API ist nicht zugesichert. Laut [offizieller API-Dokumentation](https://docs.opentable.com/) sind Partnerfreigabe und eine Vereinbarung für Produktionsdaten erforderlich; Kosten und verfügbare APIs hängen vom jeweiligen Zugang ab. Ein solcher Zugang liegt nicht vor. Für eine Einbettung beschreibt [OpenTable den vom Restaurantkonto generierten Widget-Code](https://support.opentable.com/s/article/How-do-I-install-the-reservation-widget-to-take-reservations-on-my-website-and-Facebook). Auch dieser wurde bisher nicht bereitgestellt; deshalb wird kein improvisiertes Widget geladen. Die offiziellen externen Links sind die unmittelbar nutzbare Lösung.
