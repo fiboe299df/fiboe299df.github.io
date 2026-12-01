@@ -1,0 +1,39 @@
+/* Decorative leaders are not read aloud; original PDF menus remain untouched. */
+.menu-article-book.menu-article-book .menu-article-book__item-heading:has(> .menu-article-book__price) {
+  column-gap: .45em;
+}
+.menu-article-book.menu-article-book .menu-article-book__item-heading:has(> .menu-article-book__price) > strong {
+  flex: 0 1 auto;
+  order: 0;
+}
+.menu-article-book.menu-article-book .menu-article-book__item-heading:has(> .menu-article-book__price)::after {
+  content: "";
+  order: 1;
+  flex: 1 0 1.1em;
+  min-width: 1.1em;
+  border-bottom: 2px dotted currentColor;
+  opacity: .55;
+  transform: translateY(-.18em);
+}
+.menu-article-book.menu-article-book .menu-article-book__item-heading > .menu-article-book__price {
+  order: 2;
+}
+/* Long price variants keep their own wrapping row, with the leader before it. */
+.menu-article-book.menu-article-book .menu-article-book__item-heading.has-extended-price:has(> .menu-article-book__price) {
+  grid-template-columns: minmax(1.1em, 1fr) minmax(0, 85%);
+  align-items: baseline;
+}
+.menu-article-book.menu-article-book .menu-article-book__item-heading.has-extended-price:has(> .menu-article-book__price) > strong {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+.menu-article-book.menu-article-book .menu-article-book__item-heading.has-extended-price:has(> .menu-article-book__price)::after {
+  grid-column: 1;
+  grid-row: 2;
+}
+.menu-article-book.menu-article-book .menu-article-book__item-heading.has-extended-price > .menu-article-book__price {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  text-align: right;
+}

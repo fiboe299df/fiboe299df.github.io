@@ -1,0 +1,690 @@
+/* Event views only. The parent supplies the six --hsev-* theme variables.
+ * Load after InteractiveMap-B98wEXTK-20261201-r49.css. No global theme changes.
+ */
+.hsev-page .hsev-map-view,
+.hsev-page .hsev-calendar-view {
+  min-width: 0;
+  color: var(--hsev-text);
+}
+
+.hsev-page .hsev-view-toolbar,
+.hsev-page .hsev-calendar-toolbar,
+.hsev-page .hsev-view-actions,
+.hsev-page .hsev-view-warning {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hsev-page .hsev-view-toolbar,
+.hsev-page .hsev-calendar-toolbar {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.hsev-page .hsev-view-button,
+.hsev-page .hsev-view-icon,
+.hsev-page .hsev-view-favorite,
+.hsev-page .hsev-calendar-segments button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--hsev-line);
+  border-radius: 10px;
+  background: var(--hsev-surface);
+  color: var(--hsev-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hsev-page .hsev-view-button:hover,
+.hsev-page .hsev-view-icon:hover,
+.hsev-page .hsev-view-favorite:hover,
+.hsev-page .hsev-calendar-segments button:hover {
+  border-color: var(--hsev-blue);
+}
+
+.hsev-page .hsev-view-button-primary {
+  border-color: #003399;
+  background: #003399;
+  color: #fff;
+}
+
+.hsev-page .hsev-view-button-primary:hover {
+  border-color: #002674;
+  background: #002674;
+}
+
+.hsev-page .hsev-view-icon,
+.hsev-page .hsev-view-favorite {
+  flex: 0 0 44px;
+  width: 44px;
+  padding: 8px;
+}
+
+.hsev-page .hsev-view-icon {
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.hsev-page .hsev-view-favorite[aria-pressed="true"] {
+  border-color: var(--hsev-blue);
+  color: var(--hsev-blue);
+}
+
+.hsev-page .hsev-map-view button:disabled,
+.hsev-page .hsev-map-view select:disabled,
+.hsev-page .hsev-calendar-view button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.hsev-page .hsev-map-view :is(button, select, summary, a):focus-visible,
+.hsev-page .hsev-calendar-view :is(button, select, summary, a):focus-visible,
+.hsev-page .hsev-map-preview:focus-visible,
+.hsev-page .hsev-calendar-title:focus-visible {
+  outline: 3px solid var(--hsev-blue);
+  outline-offset: 3px;
+}
+
+.hsev-page .hsev-view-note,
+.hsev-page .hsev-view-empty,
+.hsev-page .hsev-view-count,
+.hsev-page .hsev-map-instruction,
+.hsev-page .hsev-calendar-mobile-note {
+  margin: 10px 0;
+  color: var(--hsev-muted);
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.hsev-page .hsev-view-count {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.hsev-page .hsev-view-warning {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--hsev-line);
+  border-left: 3px solid var(--hsev-blue);
+  border-radius: 10px;
+  background: var(--hsev-surface);
+  color: var(--hsev-text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hsev-page .hsev-map-district {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.hsev-page .hsev-map-district select {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 30px 9px 12px;
+  border: 1px solid var(--hsev-line);
+  border-radius: 10px;
+  background: var(--hsev-surface);
+  color: var(--hsev-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.hsev-page .hsev-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(270px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.hsev-page .hsev-map-stage {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--hsev-line);
+  border-radius: 16px;
+  background: var(--hsev-surface);
+}
+
+/* Bridge only the existing map root/canvas through the event wrapper. The
+ * existing map's class names and shared stylesheet remain entirely unchanged. */
+.hsev-page .hsev-map-stage > div {
+  --map-popup-solid: var(--hsev-surface);
+  --map-popup-glass: var(--hsev-surface);
+  --map-popup-ink: var(--hsev-text);
+  --map-popup-muted: var(--hsev-muted);
+  --map-popup-line: var(--hsev-line);
+  --map-popup-action: var(--hsev-bg);
+  --map-popup-accent: var(--hsev-blue);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 460px;
+  gap: 0;
+}
+
+.hsev-page .hsev-map-stage > div > div:first-child {
+  min-height: 460px;
+  border-radius: 0;
+}
+
+.hsev-page .hsev-map-stage [role="region"] {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border: 0;
+  border-radius: 0;
+}
+
+.hsev-page .hsev-map-side {
+  min-width: 0;
+}
+
+.hsev-page .hsev-map-preview {
+  padding: 14px;
+  border: 1px solid var(--hsev-line);
+  border-radius: 14px;
+  background: var(--hsev-surface);
+}
+
+.hsev-page .hsev-map-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hsev-page .hsev-view-overline {
+  color: var(--hsev-blue);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.hsev-page .hsev-map-preview h3 {
+  margin: 10px 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.hsev-page .hsev-view-title-button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--hsev-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.hsev-page .hsev-view-title-button:hover {
+  color: var(--hsev-blue);
+}
+
+.hsev-page .hsev-map-preview > p {
+  margin: 5px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.hsev-page .hsev-map-preview .hsev-view-actions {
+  margin-top: 12px;
+}
+
+.hsev-page .hsev-map-preview-image {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--hsev-bg);
+  cursor: pointer;
+}
+
+.hsev-page .hsev-map-preview-image img {
+  display: block;
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+}
+
+.hsev-page .hsev-view-credit {
+  display: block;
+  margin-top: 4px;
+  color: var(--hsev-muted);
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.hsev-page .hsev-map-list-title {
+  margin: 16px 0 8px;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.hsev-page .hsev-map-results {
+  max-height: 420px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hsev-line) transparent;
+}
+
+.hsev-page .hsev-view-event {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--hsev-line);
+}
+
+.hsev-page .hsev-view-event:last-child {
+  border-bottom: 0;
+}
+
+.hsev-page .hsev-view-event-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  min-height: 54px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--hsev-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hsev-page .hsev-view-event-main:hover,
+.hsev-page .hsev-view-event-selected .hsev-view-event-main {
+  background: var(--hsev-bg);
+  color: var(--hsev-blue);
+}
+
+.hsev-page .hsev-view-event-time {
+  flex: 0 0 72px;
+  color: var(--hsev-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.hsev-page .hsev-view-event-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hsev-page .hsev-view-event-copy strong {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.hsev-page .hsev-view-event-copy > span,
+.hsev-page .hsev-view-event-copy small {
+  color: var(--hsev-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hsev-page .hsev-map-unmapped,
+.hsev-page .hsev-calendar-undated {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hsev-line);
+}
+
+.hsev-page .hsev-map-unmapped summary,
+.hsev-page .hsev-calendar-undated summary {
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--hsev-blue);
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.hsev-page .hsev-map-location-status > p {
+  color: var(--hsev-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Calendar: real date buttons, native segmented buttons and a Monday week. */
+.hsev-page .hsev-calendar-segments {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--hsev-line);
+  border-radius: 12px;
+  background: var(--hsev-bg);
+}
+
+.hsev-page .hsev-calendar-segments button {
+  min-width: 64px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--hsev-muted);
+}
+
+.hsev-page .hsev-calendar-segments button[aria-pressed="true"] {
+  border-color: var(--hsev-line);
+  background: var(--hsev-surface);
+  color: var(--hsev-blue);
+}
+
+.hsev-page .hsev-calendar-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hsev-page .hsev-calendar-title {
+  margin: 14px 0 6px;
+  color: var(--hsev-text);
+  font-size: clamp(17px, 2.3vw, 22px);
+  font-weight: 750;
+  letter-spacing: -.02em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.hsev-page .hsev-calendar-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-top: 16px;
+  border: 1px solid var(--hsev-line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--hsev-line);
+  gap: 1px;
+}
+
+.hsev-page .hsev-calendar-weekday {
+  padding: 10px 8px;
+  background: var(--hsev-bg);
+  color: var(--hsev-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hsev-page .hsev-calendar-cell {
+  min-width: 0;
+  min-height: 160px;
+  padding: 7px;
+  background: var(--hsev-surface);
+}
+
+.hsev-page .hsev-calendar-cell-outside {
+  background: var(--hsev-bg);
+}
+
+.hsev-page .hsev-calendar-today {
+  box-shadow: inset 0 0 0 2px var(--hsev-blue);
+}
+
+.hsev-page .hsev-calendar-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 7px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--hsev-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.hsev-page .hsev-calendar-date:hover,
+.hsev-page .hsev-calendar-date[aria-current="date"] {
+  background: #003399;
+  color: #fff;
+}
+
+.hsev-page .hsev-calendar-cell-state,
+.hsev-page .hsev-calendar-cell-empty {
+  display: block;
+  margin: 1px 0 7px;
+  color: var(--hsev-muted);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hsev-page .hsev-calendar-coverage-unloaded {
+  color: var(--hsev-muted);
+  font-style: italic;
+}
+
+.hsev-page .hsev-calendar-mini-event {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 4px 0;
+  padding: 7px;
+  border: 1px solid var(--hsev-line);
+  border-left: 2px solid var(--hsev-blue);
+  border-radius: 7px;
+  background: var(--hsev-bg);
+  color: var(--hsev-text);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hsev-page .hsev-calendar-mini-event:hover {
+  border-color: var(--hsev-blue);
+}
+
+.hsev-page .hsev-calendar-mini-event small {
+  color: var(--hsev-muted);
+  font-size: 10px;
+}
+
+.hsev-page .hsev-calendar-mini-event > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.hsev-page .hsev-calendar-more {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 7px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hsev-blue);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.hsev-page .hsev-calendar-month-agenda,
+.hsev-page .hsev-calendar-mobile-note {
+  display: none;
+}
+
+.hsev-page .hsev-calendar-day {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--hsev-line);
+  border-radius: 12px;
+  background: var(--hsev-surface);
+}
+
+.hsev-page .hsev-calendar-day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.hsev-page .hsev-calendar-day-head h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.hsev-page .hsev-calendar-day-link {
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hsev-text);
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.hsev-page .hsev-calendar-day-link:hover {
+  color: var(--hsev-blue);
+}
+
+.hsev-page .hsev-calendar-coverage {
+  color: var(--hsev-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 980px) {
+  .hsev-page .hsev-map-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hsev-page .hsev-map-stage > div,
+  .hsev-page .hsev-map-stage > div > div:first-child {
+    min-height: 380px;
+  }
+
+  .hsev-page .hsev-map-stage [role="region"] {
+    height: 380px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hsev-page .hsev-map-stage > div,
+  .hsev-page .hsev-map-stage > div > div:first-child {
+    min-height: 340px;
+  }
+
+  .hsev-page .hsev-map-stage [role="region"] {
+    height: 340px;
+  }
+
+  .hsev-page .hsev-map-district {
+    width: 100%;
+  }
+
+  .hsev-page .hsev-map-district select {
+    flex: 1;
+    width: 0;
+  }
+
+  .hsev-page .hsev-calendar-month-grid {
+    display: none;
+  }
+
+  .hsev-page .hsev-calendar-month-agenda,
+  .hsev-page .hsev-calendar-mode-month .hsev-calendar-mobile-note {
+    display: block;
+  }
+
+  .hsev-page .hsev-calendar-toolbar {
+    gap: 12px;
+  }
+
+  .hsev-page .hsev-calendar-segments {
+    width: 100%;
+  }
+
+  .hsev-page .hsev-calendar-segments button {
+    flex: 1;
+  }
+
+  .hsev-page .hsev-calendar-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hsev-page .hsev-calendar-day {
+    padding: 9px 10px;
+  }
+
+  .hsev-page .hsev-calendar-month-agenda .hsev-calendar-day {
+    margin: 0;
+    padding: 5px 8px;
+    border: 0;
+    border-bottom: 1px solid var(--hsev-line);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .hsev-page .hsev-calendar-month-agenda .hsev-calendar-day > .hsev-view-empty {
+    display: none;
+  }
+
+  .hsev-page .hsev-view-event-time {
+    flex-basis: 58px;
+  }
+
+  .hsev-page .hsev-map-results {
+    max-height: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hsev-page .hsev-map-view,
+  .hsev-page .hsev-calendar-view {
+    scroll-behavior: auto;
+  }
+}

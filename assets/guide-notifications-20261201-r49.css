@@ -1,0 +1,109 @@
+.guide-news-bell {
+  position: relative;
+  overflow: visible;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.guide-news-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #b72336;
+  color: #fff;
+  font: 700 10px/1 Inter, sans-serif;
+}
+.guide-news-badge[hidden], .guide-news-empty[hidden] { display: none; }
+.guide-news-dialog {
+  --news-bg: #fff;
+  --news-soft: #f1f6fc;
+  --news-text: #132d4b;
+  --news-muted: #4c627a;
+  --news-blue: #0a4d9e;
+  --news-line: #cbd8e7;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(540px, calc(100% - 24px));
+  max-width: 100%;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--news-line);
+  border-radius: 20px;
+  background: var(--news-bg);
+  color: var(--news-text);
+  box-shadow: 0 24px 80px #021c4a4d;
+  font: 400 14px/1.5 Inter, system-ui, sans-serif;
+}
+html[data-theme="dark"] .guide-news-dialog {
+  --news-bg: #0d2847;
+  --news-soft: #143653;
+  --news-text: #eef6ff;
+  --news-muted: #b2c8e1;
+  --news-blue: #97ccff;
+  --news-line: #3c5b7d;
+  color-scheme: dark;
+}
+.guide-news-dialog::backdrop { background: rgb(3 20 43 / 58%); }
+.guide-news-content { padding: 22px; }
+.guide-news-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.guide-news-dialog h2 { margin: 0; color: var(--news-text); font: 750 24px/1.25 Inter, sans-serif; letter-spacing: -.025em; }
+.guide-news-dialog h3 { margin: 4px 0; color: var(--news-text); font: 700 15px/1.4 Inter, sans-serif; letter-spacing: 0; overflow-wrap: anywhere; }
+.guide-news-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1px solid var(--news-line);
+  border-radius: 12px;
+  background: var(--news-soft);
+  color: var(--news-text);
+  font: 400 27px/1 sans-serif;
+}
+.guide-news-notice { margin: 12px 0 18px; padding: 12px 14px; border-radius: 12px; background: var(--news-soft); color: var(--news-text); font-size: 13px; }
+.guide-news-filters { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 14px; padding: 8px 12px; min-width: 0; border: 1px solid var(--news-line); border-radius: 12px; }
+.guide-news-filters legend { padding: 0 4px; color: var(--news-muted); font-size: 12px; font-weight: 600; }
+.guide-news-filters label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.guide-news-filters input { width: 18px; height: 18px; margin: 0; accent-color: #0a4d9e; }
+.guide-news-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 12px; }
+.guide-news-status { margin: 0; font-size: 12px; color: var(--news-muted); }
+.guide-news-read-all, .guide-news-read, .guide-news-source, .guide-news-calendar { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border: 1px solid var(--news-line); border-radius: 9px; color: var(--news-blue); background: var(--news-bg); font: 600 12px/1.4 Inter, sans-serif; text-decoration: none; white-space: normal; text-align: center; }
+.guide-news-read-all { font-size: 11px; }
+.guide-news-read-all:disabled { opacity: .55; cursor: default; }
+.guide-news-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.guide-news-item { min-width: 0; padding: 14px; border: 1px solid var(--news-line); border-radius: 13px; }
+.guide-news-item.is-unread { border-inline-start: 4px solid var(--news-blue); background: var(--news-soft); }
+.guide-news-meta { margin: 0; color: var(--news-blue); font-size: 11px; font-weight: 650; }
+.guide-news-details { margin: 4px 0 12px; color: var(--news-muted); font-size: 12px; overflow-wrap: anywhere; }
+.guide-news-item-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-news-empty { margin: 0 0 14px; padding: 20px 14px; border: 1px dashed var(--news-line); border-radius: 12px; color: var(--news-muted); }
+.guide-news-calendar { margin-top: 14px; }
+.guide-news-source-note, .guide-news-storage { margin: 14px 0 0; font-size: 11px; line-height: 1.5; color: var(--news-muted); }
+.guide-news-dialog :is(button, a, input):focus-visible, .guide-news-bell:focus-visible { outline: 3px solid #3186e5; outline-offset: 3px; }
+@media (max-width: 600px) {
+  /* The extra action must not squeeze the existing brand or language controls. */
+  .guide-news-actions { gap: 4px; }
+  .guide-news-actions .topbar-map-link { display: none !important; }
+  .topbar-actions .guide-news-bell { width: 44px; height: 44px; }
+  .guide-news-content { padding: 16px; }
+}
+@media (max-width: 600px) {
+  .app-topbar:has(.guide-news-actions) .brand { min-width: 0; }
+  .app-topbar:has(.guide-news-actions) .brand-copy { min-width: 0; }
+  .app-topbar:has(.guide-news-actions) .brand-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-news-bell, .guide-news-dialog { transition: none; animation: none; }
+}
