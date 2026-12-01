@@ -2,3 +2,9 @@
 .info-bar-theme-toggle { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(27,118,230,.28); border-radius: 10px; background: #ffffffc7; color: var(--blue); font-size: 19px; line-height: 1; cursor: pointer; }
 .info-bar-theme-toggle:hover { border-color: var(--blue); background: #fff; }
 .guide-root[data-theme=dark] .info-bar-theme-toggle { border-color: #7dbdff55; background: #7dbdff1f; color: #d3e9ff; }
+/* Theme control in the top icon row: search, notifications, settings, theme, language. */
+.topbar-actions { min-width: 0; }
+.topbar-theme-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; min-width: 40px; padding: 0; border: 1px solid #9bb8d8; border-radius: 14px; background: #eef6ff; color: #0b4da2; font: 20px/1 system-ui, sans-serif; cursor: pointer; }
+.topbar-theme-toggle:hover { border-color: #0b4da2; background: #dcecff; }
+html[data-theme="dark"] .topbar-theme-toggle, .app-frame[data-theme="dark"] .topbar-theme-toggle { border-color: #7dbdff88; background: #17395f; color: #d8ebff; }
+@media (max-width: 760px) { .topbar-theme-toggle { width: 42px; height: 42px; min-width: 42px; border-radius: 13px; } }
