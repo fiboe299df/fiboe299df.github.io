@@ -613,6 +613,18 @@
       "labels": [
         "Redaktionelle Neueröffnung"
       ]
+    },
+    {
+      "url": "https://www.100200.kitchen/trinken",
+      "labels": [
+        "100/200 · offizielle Getränkeseite"
+      ]
+    },
+    {
+      "url": "https://www.100200.kitchen/s/Weinkarte-24072026.pdf",
+      "labels": [
+        "100/200 · aktuelle offiziell verlinkte Weinkarte Juli 2026"
+      ]
     }
   ]
 }
