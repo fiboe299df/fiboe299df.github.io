@@ -418,6 +418,7 @@ export const HSVTimeInput = React.forwardRef(function HSVTimeInput(props, forwar
   const parsed = parseTime(value);
   const [hour, setHour] = React.useState(parsed ? pad(parsed.hour) : '');
   const [minute, setMinute] = React.useState(parsed ? pad(parsed.minute) : '');
+  const [manualValue, setManualValue] = React.useState(value);
   const [open, setOpen] = React.useState(false);
   const popup = React.useRef(null);
   const close = React.useCallback((focus = true) => { setOpen(false); if (focus) field.trigger.current?.focus(); }, []);
@@ -427,6 +428,7 @@ export const HSVTimeInput = React.forwardRef(function HSVTimeInput(props, forwar
     const next = parseTime(value);
     setHour(next ? pad(next.hour) : '');
     setMinute(next ? pad(next.minute) : '');
+    setManualValue(value);
   }, [value]);
   function begin() {
     if (props.disabled || props.readOnly) return;
@@ -447,10 +449,20 @@ export const HSVTimeInput = React.forwardRef(function HSVTimeInput(props, forwar
     setHour((parts[0] || '').slice(0, 2));
     setMinute((parts[1] || '').slice(0, 2));
   }
+  function editVisibleTime(event) {
+    const next = String(event.target.value || '').replace(/[^0-9:]/g, '').slice(0, 5);
+    setManualValue(next);
+    if (parseTime(next) && timeInRange(next, props.min, props.max)) {
+      setValue(next); field.emit(next, event);
+    }
+  }
   const draft = hour !== '' && minute !== '' ? `${hour}:${minute}` : '';
   const valid = !!draft && timeInRange(draft, props.min, props.max);
   return hs('span', { className: 'hsv-control hsv-control--time', children: [
     h('input', { ...field.nativeProps, ref: field.nativeRef, type: 'time', value, min: props.min, max: props.max, step: props.step }),
+    h('input', { className: 'hsv-control__time-input', type: 'text', inputMode: 'numeric', autoComplete: 'off',
+      value: manualValue, placeholder: 'HH:MM', maxLength: 5, 'aria-label': props['aria-label'] || 'Wunschzeit im Format HH:MM',
+      disabled: props.disabled, readOnly: props.readOnly, onChange: editVisibleTime }),
     hs('button', { ...field.buttonProps, className: controlClass(props), 'aria-haspopup': 'dialog', 'aria-expanded': open && !props.disabled,
       'aria-controls': open && host ? dialogId : undefined, onClick: () => open ? close() : begin(),
       onKeyDown: event => {
