@@ -429,16 +429,16 @@ export const HSVTimeInput = React.forwardRef(function HSVTimeInput(props, forwar
   return hs('span', {className: 'hsv-control hsv-control--time hsv-control--designed-time', children: [
     h('input', {...field.nativeProps, ref: field.nativeRef, type: 'hidden', value}),
     hs('span', {className: 'hsv-control__time-part', children: [
-      h('select', {...selectProps, value: parsed.hour, onChange: event => change('hour', event.target.value, event)}, [
-        h('option', {value: '', children: 'Stunde'}) , ...hours.map(hour => h('option', {value: hour, children: hour}, hour))
-      ]),
+      h('select', {...selectProps, value: parsed.hour, onChange: event => change('hour', event.target.value, event), children: [
+        h('option', {value: '', children: 'Stunde'}), ...hours.map(hour => h('option', {value: hour, children: hour}, hour))
+      ]}),
       h('span', {className: 'hsv-control__time-label', children: 'Stunde'})
     ]}),
     h('span', {className: 'hsv-control__time-colon', 'aria-hidden': true, children: ':'}),
     hs('span', {className: 'hsv-control__time-part', children: [
-      h('select', {...selectProps, value: parsed.minute, onChange: event => change('minute', event.target.value, event)}, [
+      h('select', {...selectProps, value: parsed.minute, onChange: event => change('minute', event.target.value, event), children: [
         h('option', {value: '', children: 'Minute'}), ...minutes.map(minute => h('option', {value: minute, children: minute}, minute))
-      ]),
+      ]}),
       h('span', {className: 'hsv-control__time-label', children: 'Minute'})
     ]}),
     field.errorNode
