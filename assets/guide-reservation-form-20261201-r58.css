@@ -430,3 +430,16 @@
 @media (max-width: 520px) { .hsv-control__calendar { width: min(312px, calc(100vw - 16px)); } }
 .hsv-control--time { display: block; }
 .hsv-control--time > .hsv-control__time-input { display: block; width: 100%; min-height: 46px; border: 1px solid var(--line-strong, #b5c8df); border-radius: 10px; }
+.hsv-reservation-form__step-two,
+.hsv-reservation-form__step-three { display: none; }
+.hsv-reservation-form form[data-step="2"] .hsv-reservation-form__field--place,
+.hsv-reservation-form form[data-step="2"] .hsv-reservation-form__step-three,
+.hsv-reservation-form form[data-step="3"] .hsv-reservation-form__field--place,
+.hsv-reservation-form form[data-step="3"] .hsv-reservation-form__step-two { display: none; }
+.hsv-reservation-form form[data-step="2"] .hsv-reservation-form__step-two,
+.hsv-reservation-form form[data-step="3"] .hsv-reservation-form__step-three { display: grid; }
+.hsv-reservation-form form[data-step="1"] .hsv-reservation-form__fields { grid-template-columns: minmax(0, 1fr); }
+.hsv-reservation-form form[data-step="2"] .hsv-reservation-form__fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .hsv-reservation-form form[data-step="2"] .hsv-reservation-form__fields { grid-template-columns: minmax(0, 1fr); }
+}

@@ -137,6 +137,12 @@ function PreparedBooking({snapshot}) {
 function ReservationForm({formRef, selection, method, errors, formError, snapshot, revision, onChange, onMethodChange, onSubmit}) {
   const place = places.find(item => item.id === selection.placeId) || null;
   const methods = getBookingMethods(place);
+  const [step, setStep] = React.useState(1);
+  function advance() {
+    if (step === 1 && !selection.placeId) return;
+    if (step === 2 && (!selection.date || !selection.time || !selection.guests)) return;
+    setStep(current => Math.min(3, current + 1));
+  }
   function accessibility(key, hint) {
     return {
       id: fieldIds[key], name: key, required: true,
@@ -150,7 +156,7 @@ function ReservationForm({formRef, selection, method, errors, formError, snapsho
   return jsx.jsxs("section", {className: "hsv-reservation-form", "aria-labelledby": "hsv-reservation-title", children: [
     jsx.jsx("h2", {id: "hsv-reservation-title", children: "Ein Formular. Dein direkter Buchungsweg."}),
     jsx.jsx("p", {className: "hsv-reservation-form__intro", children: "Ort und Wünsche auswählen, dann OpenTable, ein belegtes Original-Widget oder einen offiziellen Link vorbereiten. Hier wird nichts gebucht und nichts an einen Anbieter gesendet."}),
-    jsx.jsxs("form", {ref: formRef, noValidate: true, onSubmit, "aria-describedby": "hsv-reservation-time-help hsv-reservation-privacy", children: [
+    jsx.jsxs("form", {ref: formRef, noValidate: true, onSubmit, "data-step": step, "aria-describedby": "hsv-reservation-time-help hsv-reservation-privacy", children: [
       jsx.jsxs("div", {className: "hsv-reservation-form__fields", children: [
         jsx.jsxs("div", {className: "hsv-reservation-form__field hsv-reservation-form__field--place", children: [
           jsx.jsx("label", {htmlFor: fieldIds.placeId, children: "Restaurant oder Café"}),
@@ -159,21 +165,21 @@ function ReservationForm({formRef, selection, method, errors, formError, snapsho
             ...places.map(item => jsx.jsx("option", {value: item.id, children: `${item.name} · ${"focus" in item ? "Café" : "Restaurant"} · ${item.area}`}, item.id))
           ]}), fieldError("placeId")
         ]}),
-        jsx.jsxs("div", {className: "hsv-reservation-form__field", children: [
+        jsx.jsxs("div", {className: "hsv-reservation-form__field hsv-reservation-form__step-two", children: [
           jsx.jsx("label", {htmlFor: fieldIds.date, children: "Wunschdatum"}),
           jsx.jsx(HSVDateInput, {...accessibility("date"), min: todayBerlin(), value: selection.date, onChange: event => onChange("date", event.target.value)}), fieldError("date")
         ]}),
-        jsx.jsxs("div", {className: "hsv-reservation-form__field", children: [
+        jsx.jsxs("div", {className: "hsv-reservation-form__field hsv-reservation-form__step-two", children: [
           jsx.jsx("label", {htmlFor: fieldIds.time, children: "Wunschzeit"}),
           jsx.jsx(HSVTimeInput, {...accessibility("time", "hsv-reservation-time-help"), step: 60, value: selection.time, onChange: event => onChange("time", event.target.value)}), fieldError("time")
         ]}),
-        jsx.jsxs("div", {className: "hsv-reservation-form__field", children: [
+        jsx.jsxs("div", {className: "hsv-reservation-form__field hsv-reservation-form__step-two", children: [
           jsx.jsx("label", {htmlFor: fieldIds.guests, children: "Personenzahl"}),
           jsx.jsx(HSVSelect, {...accessibility("guests"), value: selection.guests, onChange: event => onChange("guests", event.target.value), children: Array.from({length: 20}, (_, index) => jsx.jsx("option", {value: index + 1, children: index + 1}, index + 1))}), fieldError("guests")
         ]})
       ]}),
       jsx.jsx("p", {id: "hsv-reservation-time-help", className: "hsv-reservation-form__hint", children: "Datum und Wunschzeit gelten für Hamburg: Zeitzone Europe/Berlin (MEZ/MESZ). Die Wunschzeit ist keine verfügbare Tischzeit und wird nicht von jedem Anbieter übernommen."}),
-      jsx.jsxs("fieldset", {className: "hsv-reservation-form__methods", children: [
+      jsx.jsxs("fieldset", {className: "hsv-reservation-form__methods hsv-reservation-form__step-three", children: [
         jsx.jsx("legend", {children: "Buchungsweg wählen"}),
         jsx.jsx("div", {className: "hsv-reservation-form__method-grid", children: methods.map(option => jsx.jsxs("div", {className: `hsv-reservation-form__method${option.enabled ? "" : " hsv-reservation-form__method--disabled"}`, children: [
           jsx.jsxs("label", {htmlFor: `hsv-reservation-method-${option.key}`, children: [
@@ -186,8 +192,10 @@ function ReservationForm({formRef, selection, method, errors, formError, snapsho
       formError && jsx.jsx("p", {id: "hsv-reservation-form-error", role: "alert", tabIndex: -1, className: "hsv-reservation-form__error", children: formError}),
       Object.keys(errors).length > 0 && jsx.jsx("p", {role: "alert", className: "hsv-reservation-form__error", children: "Bitte korrigiere die markierten Felder. Es wurde nichts versendet."}),
       jsx.jsxs("div", {className: "hsv-reservation-form__submit-row", children: [
-        jsx.jsx("button", {type: "submit", className: "hsv-reservation-form__button", children: "Buchungsweg vorbereiten"}),
-        jsx.jsx("small", {id: "hsv-reservation-privacy", className: "hsv-reservation-form__hint", children: "Ohne Name, E-Mail oder Telefonnummer. Deine Auswahl bleibt bis zum bewussten Öffnen des Anbieters lokal; sie wird nicht in einer Datenbank gespeichert."})
+        step > 1 && jsx.jsx("button", {type: "button", className: "hsv-reservation-form__button hsv-reservation-form__button--secondary", onClick: () => setStep(current => Math.max(1, current - 1)), children: "Zurück"}),
+        step < 3 && jsx.jsx("button", {type: "button", className: "hsv-reservation-form__button", onClick: advance, children: step === 1 ? "Weiter zu Datum und Zeit" : "Weiter zum Buchungsweg"}),
+        step === 3 && jsx.jsx("button", {type: "submit", className: "hsv-reservation-form__button", children: "Buchungsweg vorbereiten"}),
+        jsx.jsx("small", {id: "hsv-reservation-privacy", className: "hsv-reservation-form__hint", children: `Schritt ${step} von 3 · Ohne Name, E-Mail oder Telefonnummer. Deine Auswahl bleibt lokal.`})
       ]})
     ]}),
     snapshot && jsx.jsx(PreparedBooking, {snapshot}, revision)
