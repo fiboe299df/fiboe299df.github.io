@@ -6,8 +6,8 @@
 - [x] Preisangaben und die drei vom Nutzer gelieferten Gästebewertungen mit eindeutigem Quellen-/Stichtagshinweis ergänzen; Michelin-Auszeichnungen gesondert behandeln.
 - [x] Eventkalender mit sichtbaren offiziellen Ticket-/Detail-Einstiegen und eindeutigen Preisangaben verbessern; keine unbelegten Event-Sterne oder Ticket-Verfügbarkeiten erfinden.
 - [x] Glocken-Icon für neue Events, Restaurants und Cafés mit ungelesenem Zähler und lokalem Lesestatus ergänzen. Grenze sichtbar machen: keine Push-Erinnerung bei geschlossener Website.
-- [x] Desktop-Standardansicht mit vier Gerichten pro Menüseite erhalten. Nur Desktop-Vollbild zeigt sechs Gerichte pro Seite ohne inneres Scrollen; Smartphone-Ansicht separat lesbar erhalten.
-- [ ] Wunschadresse hsv-guide.github.io technisch klären; bestehende Adresse nicht durch eine unzulässige CNAME-Datei oder unbestätigte kontoweite Umbenennung beschädigen.
+- [x] Desktop: Standardansicht 3–4 Gerichte pro Seite, Vollbild 4–6. Handy: Standardansicht 2 Gerichte pro Seite, Vollbild 3–4. Tablet: Standardansicht 2–3 Gerichte pro Seite, Vollbild 3–5. Auswahl abhängig vom verfügbaren Platz; keine abgeschnittenen Gerichte und kein inneres Scrollen im Vollbild. Artikelposition zwischen den Ansichten erhalten.
+- [ ] Wunschadresse hsv-guide.github.io über eine neue Organisation hsv-guide einrichten; Konto fiboe299df behalten. Bestehende Adresse nicht durch eine unzulässige CNAME-Datei oder eine kontoweite Umbenennung beschädigen.
 - [ ] Relevante Syntax-, HTTP- und Layoutprüfungen ausführen, Änderungen in das bestehende Repository übernehmen und GitHub-Pages-Veröffentlichung prüfen.
 
-Gewählte Domainvariante: neue Organisation `hsv-guide`, bestehendes Konto `fiboe299df` behalten. Einrichtung und Umzug warten auf GitHub-Browseranmeldung.
+Die Domainvariante ist bestätigt. Organisationseinrichtung und Umzug warten auf GitHub-Browseranmeldung. Der erste Website-Release wurde bereits ins bestehende Repository gepusht; die nachgereichte Geräteabstufung wird als Folge-Release ergänzt.

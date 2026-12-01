@@ -30,7 +30,7 @@ Die vom Nutzer gelieferten Werte **NEWPORT 4,6/72, Café Johanna 4,4/1.245 und 1
 
 ## Darstellung und Neuigkeiten
 
-Am Desktop zeigt die Standardansicht **vier Artikel pro Menüseite**. Nur das Desktop-Vollbild zeigt **sechs pro Seite ohne inneres Scrollen**. Mobil bleiben es zwei. Ein Seitenwechsel zwischen beiden Darstellungen überspringt keine Menüartikel; das reine Öffnen und Schließen erhält den vorherigen Artikelbereich.
+Die zuletzt präzisierten Gerätebereiche sind umgesetzt: **Desktop standardmäßig 3–4, im Vollbild 4–6 Artikel pro Seite; Handy standardmäßig 2, im Vollbild 3–4; Tablet standardmäßig 2–3, im Vollbild 3–5.** Die konkrete Zahl richtet sich nach verfügbarer Breite und Höhe. Vollbildseiten passen ohne inneres Scrollen in die Ansicht. Die responsiven Breitenbereiche sind bis 600 px Handy, 601–1100 px Tablet und ab 1101 px Desktop. Ein Seitenwechsel zwischen beiden Darstellungen überspringt keine Menüartikel; das reine Öffnen und Schließen erhält den vorherigen Artikelbereich.
 
 Die neue Header-Glocke bietet Kategorien für Events, Restaurants und Cafés, einen Ungelesen-Zähler und lokal gespeicherten Lesestatus. Events stammen aus den echten Guide-Daten für die nächsten sieben Tage. Für Restaurants und Cafés fehlen derzeit belegte Neueröffnungsdaten; gewöhnliche Orte und rotierende Tagestipps werden nicht als Neueröffnungen ausgegeben. Der Hinweis ist sichtbar: **Keine Push-Erinnerung bei geschlossener Website.** Die alte irreführende Push-/Tagestipp-Ansicht wird nicht mehr verwendet.
 
@@ -38,7 +38,7 @@ Die neue Header-Glocke bietet Kategorien für Events, Restaurants und Cafés, ei
 
 Die 102 zuvor hinterlegten externen Quellen wurden technisch geprüft: 101 waren erreichbar, eine OpenTable-Quelle war durch Zugriffsschutz eingeschränkt. Weitere neue Quellen, insbesondere die 100/200-Weinkarte, wurden zusätzlich abgerufen. Technische Erreichbarkeit beweist weder aktuelle Preise noch die vollständige inhaltliche Richtigkeit aller zuvor importierten Artikel.
 
-Die gezielten Darstellungstests bei 1440×900, 1280×720 und 390×844 sowie die Glockentests bis 320 px Breite fanden in den geprüften Ansichten keine abgeschnittenen Menüinhalte oder JavaScript-Seitenfehler. Der Navigationstest deckte alle 42 Artikel einer vollständigen Beispielkarte ab. Browser- und Offline-Caches werden mit neuen Asset-Adressen und Service-Worker-Version erneuert.
+Die gezielten Darstellungstests bei 1440×900, 1280×720, 390×844, 390×900, 768×1024, 1024×768 und 1024×1024 sowie die Glockentests bis 320 px Breite fanden in den geprüften Ansichten keine abgeschnittenen Menüinhalte oder JavaScript-Seitenfehler. Der Navigationstest deckte alle 42 Artikel einer vollständigen Beispielkarte ab. Browser- und Offline-Caches werden mit neuen Asset-Adressen und Service-Worker-Version erneuert.
 
 Für **hsv-guide.github.io** wurde die Variante einer neuen GitHub-Organisation **hsv-guide** gewählt; das Konto **fiboe299df** soll unverändert bleiben. Die tatsächliche Organisationseinrichtung und der Umzug sind noch offen und erfordern die GitHub-Anmeldung im Browser. Eine gleichnamige Organisation und das Repository `hsv-guide.github.io` sind Voraussetzung für die gewünschte Adresse. Eine bloße Repository-Umbenennung oder CNAME-Datei reicht nicht. Bis zum bestätigten Umzug bleibt die bisherige Adresse maßgeblich. [7]
 
