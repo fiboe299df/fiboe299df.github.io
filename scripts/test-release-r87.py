@@ -19,9 +19,9 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v66", "Manifest service worker")
+check(manifest["serviceWorker"] == "v67", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v66-shell" in sw and "v66-data" in sw, "Cache invalidation")
+check("v67-shell" in sw and "v67-data" in sw, "Cache invalidation")
 icon_motion = (ASSETS / "guide-icons-r101.css").read_text()
 check("rotate(" not in icon_motion, "Home and topic icons stay straight during interaction")
 for route in ('"/restaurants/"', '"/cafes/"', '"/events/"', '"/reservieren/"', '"/karte/"'):
@@ -65,6 +65,9 @@ check("const initialLimit = 6;" in events, "Six initial events also on mobile")
 check("hsev-category-details" in events and "hsev-category-panel" in events, "Category dropdown")
 check("'Weitere Filter'" in events and "className: 'hsev-filter-details'" in events, "Additional filters dropdown")
 check("hsevJsx(MinimalEventCard" in events, "Shared compact card used")
+for contract in ("hsev-feed-mobile", "children: fetchText", "'aria-busy': !!eventsLoading",
+                 "'aria-label': `${label} anzeigen`"):
+    check(contract in events, f"Compact event controls: {contract}")
 card = (ASSETS / "guide-event-card-built-r87.js").read_text()
 for contract in ("onOpenEvent(event)", "onToggleFavorite('event', event.id)", "'aria-pressed': saved",
                  "onError: () => setFailedImage", "image.credit", "event.sourceLabel",
@@ -86,6 +89,12 @@ check('Q?"Offline · Basiskarte nicht verfügbar, Ortsliste bleibt nutzbar"' in 
 detail = (ASSETS / next(name for name in modules if name.startswith("PlaceDetail-"))).read_text()
 check("Nach unten wischen für weitere Infos" in detail, "Menu label")
 css = (ASSETS / "guide-system-r87.css").read_text()
+for contract in (".hsev-mode-button > span { display: none; }",
+                 "grid-template-columns: minmax(0, 1fr);", "flex: 0 0 56px;"):
+    check(contract in css, f"Mobile events: {contract}")
+map_controls_css = (ASSETS / "guide-map-compact-20261201-r65.css").read_text()
+check(".atlas-chip > :is(span, small)" in map_controls_css and "clip-path: inset(50%)" in map_controls_css,
+      "Map icon filters keep accessible labels and counts")
 for contract in ("repeat(2, minmax(0, 1fr))", "@media (max-width: 799px)",
                  "prefers-reduced-motion", "--guide-target: 44px", "--guide-muted:",
                  ".hsev-card-minimal", ".home-recommendation"):

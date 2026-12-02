@@ -568,3 +568,41 @@ html[data-theme="dark"] body .app-frame[data-section="map"] .atlas .atlas-detail
 html body .app-frame[data-section="map"] .atlas .maplibregl-ctrl-attrib {
   display: none !important;
 }
+
+/* Compact category navigation: retain real labels/counts for assistive tech. */
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-category-chips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(44px, 1fr));
+  gap: 8px;
+}
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-category-chips .atlas-chip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 10px;
+  border-radius: 14px;
+}
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-category-chips .atlas-chip > :is(span, small) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-category-chips .atlas-chip > svg {
+  width: 24px;
+  height: 24px;
+}
+html body .app-frame[data-section="map"] .atlas .atlas-sidebar .atlas-category-chips .atlas-chip:first-child::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z'/%3E%3C/svg%3E") center / contain no-repeat;
+}

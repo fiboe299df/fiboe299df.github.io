@@ -397,6 +397,7 @@ export default function HsevEventsPage({
   if (requestedDates.length) coverageParts.push(`${completeDates.length}/${requestedDates.length} Tage abgerufen`);
   if (coverage.sampled) coverageParts.push('Stichprobe');
   const coverageText = coverageParts.join(' · ');
+  const fetchText = `${hasKnownFetch ? `Abrufstand: ${fetchedAt || 'unbekannt'}` : 'Abrufstand unbekannt'}${coverageText ? ` · ${coverageText}` : ''}${!requestedDates.length ? ' · Abruffenster nicht bestätigt' : ''}`;
   const dateOutsideCoverage = requestedDates.length > 0 && (
     (filters.from && !requestedDates.includes(filters.from))
     || (filters.to && !requestedDates.includes(filters.to))
@@ -626,17 +627,23 @@ export default function HsevEventsPage({
         className: 'hsev-feed-note', children: [
           hsevJsxs('div', {
             className: 'hsev-feed-copy', children: [
-              hsevJsx('p', { className: 'hsev-feed-scope', children: 'Auswahl · heute + 6 Tage, kein vollständiger Kalender.' }),
+              hsevJsx('p', { className: 'hsev-feed-scope hsev-feed-desktop', children: 'Auswahl · heute + 6 Tage, kein vollständiger Kalender.' }),
               hsevJsx('p', {
-                className: 'hsev-feed-meta',
-                children: `${hasKnownFetch ? `Abrufstand: ${fetchedAt || 'unbekannt'}` : 'Abrufstand unbekannt'}${coverageText ? ` · ${coverageText}` : ''}${!requestedDates.length ? ' · Abruffenster nicht bestätigt' : ''}`
-              })
+                className: 'hsev-feed-meta hsev-feed-desktop', children: fetchText
+              }),
+              hsevJsxs('details', {className: 'hsev-feed-mobile', children: [
+                hsevJsx('summary', {children: `Stand: ${hasKnownFetch ? fetchedAt || 'unbekannt' : 'unbekannt'}${coverage.fromCache ? ' · Cache' : ''}`}),
+                hsevJsx('p', {children: fetchText}),
+                hsevJsx('p', {children: 'Heute + 6 Tage · geladene Auswahl, kein vollständiger Kalender. Themenzahlen beziehen sich auf geladene Termine. Symbolbilder sind keine Fotos konkreter Veranstaltungen.'})
+              ]})
             ]
           }),
           hsevJsxs('button', {
             type: 'button', className: 'hsev-refresh', disabled: !!eventsLoading || typeof onRefresh !== 'function',
             onClick: () => onRefresh(), 'aria-label': 'Eventauswahl jetzt aktualisieren',
-            children: [hsevJsx(HsevIcon, { name: 'refresh', size: 15, className: eventsLoading ? 'hsev-spinning' : '' }), 'Aktualisieren']
+            title: 'Eventauswahl aktualisieren', 'aria-busy': !!eventsLoading,
+            children: [hsevJsx(HsevIcon, { name: 'refresh', size: 28, className: eventsLoading ? 'hsev-spinning' : '' }),
+              hsevJsx('span', {className: 'hsev-refresh-label', children: 'Aktualisieren'})]
           })
         ]
       }),
