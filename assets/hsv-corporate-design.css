@@ -1,0 +1,256 @@
+/* ==========================================================================
+   HSV CORPORATE DESIGN SYSTEM – PREMIUM EDITION
+   Offizielles Digital-Designsystem für den HSV Spieler- & Hamburg-Guide
+   Farben: HSV Core Blue (#005CA9), Deep Navy (#10243B), Midnight (#0A1421)
+   Stilrichtung: Premium Luxury · Modern Sports · Glassmorphism · WCAG 2.2 AA
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700;800&display=swap');
+
+/* --- 1. DESIGN TOKENS (LIGHT & DEFAULT) --- */
+:root,
+html[data-theme="light"],
+.guide-root[data-theme="light"],
+.app-frame[data-theme="light"] {
+  /* Brand Core */
+  --hsv-blue: #005CA9;
+  --hsv-blue-hover: #004B8A;
+  --hsv-blue-subtle: #DCEAF5;
+  --hsv-navy-deep: #10243B;
+  --hsv-black: #080B10;
+  --hsv-white: #FFFFFF;
+  --hsv-hanse-red: #DA251D;
+  --hsv-pitch-green: #10B981;
+
+  /* App Theme Variables: Light Mode */
+  --bg: #F1F5F9;
+  --bg-2: #E2E8F0;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #FFFFFF;
+  --surface-soft: rgba(241, 245, 249, 0.85);
+  --topbar: rgba(255, 255, 255, 0.92);
+  --text: #10243B;
+  --muted: #52677B;
+  --line: rgba(16, 36, 59, 0.12);
+  --line-strong: rgba(16, 36, 59, 0.22);
+  
+  --blue: #005CA9;
+  --blue-deep: #10243B;
+  --blue-bright: #006ecb;
+  --blue-soft: #DCEAF5;
+  --blue-softer: #EDF5FB;
+  --on-blue: #FFFFFF;
+  
+  --success: #10B981;
+  --danger: #DA251D;
+  --rating-gold: #F59E0B;
+  --rating-gold-deep: #D97706;
+  --rating-glow: rgba(245, 158, 11, 0.20);
+  
+  --focus-ring: #005CA9;
+  --focus-ring-soft: rgba(0, 92, 169, 0.18);
+  
+  --shadow: 0 20px 40px -15px rgba(16, 36, 59, 0.10), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --shadow-sm: 0 8px 20px -8px rgba(16, 36, 59, 0.08), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  --shadow-card: 0 10px 30px -10px rgba(16, 36, 59, 0.08), 0 1px 0 rgba(255, 255, 255, 0.95) inset;
+  --shadow-action: 0 12px 24px -10px rgba(0, 92, 169, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --radius: 18px;
+}
+
+/* --- 2. DESIGN TOKENS (DARK MODE) --- */
+html[data-theme="dark"],
+.guide-root[data-theme="dark"],
+.app-frame[data-theme="dark"] {
+  --bg: #0A1421;
+  --bg-2: #10243B;
+  --surface: rgba(19, 42, 64, 0.72);
+  --surface-solid: #132A40;
+  --surface-soft: rgba(25, 59, 91, 0.65);
+  --topbar: rgba(10, 20, 33, 0.92);
+  --text: #FFFFFF;
+  --muted: #8EA9BF;
+  --line: rgba(220, 234, 245, 0.14);
+  --line-strong: rgba(220, 234, 245, 0.24);
+  
+  --blue: #005CA9;
+  --blue-deep: #132A40;
+  --blue-bright: #388de0;
+  --blue-soft: rgba(0, 92, 169, 0.25);
+  --blue-softer: rgba(0, 92, 169, 0.15);
+  --on-blue: #FFFFFF;
+  
+  --success: #10B981;
+  --danger: #EF4444;
+  --rating-gold: #FBBF24;
+  --rating-gold-deep: #F59E0B;
+  --rating-glow: rgba(251, 191, 36, 0.22);
+  
+  --focus-ring: #388de0;
+  --focus-ring-soft: rgba(56, 141, 224, 0.25);
+  
+  --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(220, 234, 245, 0.08) inset;
+  --shadow-sm: 0 12px 28px -14px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(220, 234, 245, 0.06) inset;
+  --shadow-card: 0 12px 36px -12px rgba(0, 0, 0, 0.80), 0 1px 0 rgba(220, 234, 245, 0.12) inset;
+  --shadow-action: 0 14px 28px -10px rgba(0, 92, 169, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* --- 3. PREMIUM TYPOGRAFIE --- */
+h1, h2, h3,
+.hero-card h2,
+.hero-card-label,
+.home-search-card h2,
+.brand-tagline,
+.eyebrow,
+.event-day-badge,
+.hero-badge {
+  font-family: 'Roboto Condensed', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  letter-spacing: -0.015em;
+}
+
+h1, .hero-card h2 {
+  font-weight: 700;
+  text-transform: none;
+}
+
+/* --- 4. GLASSMORPHISM CARDS & PANELS --- */
+.hero-card,
+.home-search-card,
+.home-map-card,
+.new-place-card,
+.access-card,
+.menu-external-card,
+.home-area-card,
+.filter-menu-popover,
+.atlas-suggestion-dialog {
+  border-radius: var(--radius, 18px) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease !important;
+}
+
+html[data-theme="dark"] :is(.hero-card, .home-search-card, .home-map-card, .new-place-card, .access-card, .home-area-card) {
+  background: rgba(19, 42, 64, 0.72) !important;
+  border: 1px solid rgba(220, 234, 245, 0.14) !important;
+  box-shadow: 0 14px 35px -10px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(220, 234, 245, 0.1) inset !important;
+}
+
+html[data-theme="dark"] :is(.hero-card, .home-search-card, .home-map-card, .new-place-card, .home-area-card):hover {
+  border-color: rgba(0, 92, 169, 0.5) !important;
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 92, 169, 0.25), 0 1px 0 rgba(220, 234, 245, 0.15) inset !important;
+}
+
+html[data-theme="light"] :is(.hero-card, .home-search-card, .home-map-card, .new-place-card, .access-card, .home-area-card) {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(16, 36, 59, 0.12) !important;
+  box-shadow: 0 10px 30px -10px rgba(16, 36, 59, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset !important;
+}
+
+html[data-theme="light"] :is(.hero-card, .home-search-card, .home-map-card, .new-place-card, .home-area-card):hover {
+  border-color: rgba(0, 92, 169, 0.4) !important;
+  box-shadow: 0 16px 36px -10px rgba(0, 92, 169, 0.15), 0 1px 0 rgba(255, 255, 255, 1) inset !important;
+}
+
+/* --- 5. BUTTONS & ACTIONS (HSV CORE BLUE) --- */
+.atlas-button.atlas-primary,
+.atlas-primary,
+button.is-primary,
+.btn-primary,
+.primary-button,
+a.atlas-button.atlas-primary {
+  background: #005CA9 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 12px !important;
+  font-family: 'Roboto Condensed', -apple-system, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  box-shadow: 0 8px 20px -6px rgba(0, 92, 169, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.atlas-button.atlas-primary:hover,
+button.is-primary:hover,
+.btn-primary:hover,
+.primary-button:hover {
+  background: #004B8A !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 12px 26px -6px rgba(0, 92, 169, 0.65), 0 0 20px rgba(0, 92, 169, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.atlas-button.atlas-primary:active,
+button.is-primary:active {
+  transform: translateY(1px) scale(0.98) !important;
+}
+
+/* Secondary & Filter Buttons */
+.filter-menu-button,
+.atlas-button:not(.atlas-primary),
+.date-today-button {
+  border-radius: 12px !important;
+  transition: all 180ms ease !important;
+}
+
+html[data-theme="dark"] .filter-menu-button,
+html[data-theme="dark"] .atlas-button:not(.atlas-primary) {
+  background: rgba(25, 59, 91, 0.6) !important;
+  border: 1px solid rgba(220, 234, 245, 0.16) !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .filter-menu-button:hover,
+html[data-theme="dark"] .atlas-button:not(.atlas-primary):hover {
+  background: rgba(0, 92, 169, 0.35) !important;
+  border-color: rgba(0, 92, 169, 0.6) !important;
+}
+
+/* --- 6. NAVIGATION & TOPBAR --- */
+.topbar {
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.bottom-nav {
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-top: 1px solid var(--line) !important;
+}
+
+/* --- 7. BADGES, TAGS & STATUS --- */
+.hero-badge,
+.detail-tags span,
+.event-day-badge,
+.menu-format-badge {
+  font-family: 'Roboto Condensed', -apple-system, sans-serif !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+}
+
+/* Volkspark / Matchday Live Badges */
+.badge-live,
+.badge-matchday,
+.tag-hsv-spot {
+  background: #005CA9 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+/* --- 8. FOCUS STATES (BARRIEREFREIHEIT WCAG 2.2 AA) --- */
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring, #005CA9) !important;
+  outline-offset: 2px !important;
+}
+
+/* --- 9. SUBTILES RAUTEN-AKZENT-GLOW --- */
+.home-hero::after,
+.hero-card::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(0, 92, 169, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
