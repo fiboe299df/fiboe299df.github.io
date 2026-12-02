@@ -1,0 +1,60 @@
+/* r101: clear motion and enlargement for every home/topic icon on mouse, touch and keyboard. */
+.home-area-grid .home-area-icon,
+.hsv-topic-dashboard .hsv-topic-dashboard__glass {
+  will-change: transform;
+  transition:
+    transform 220ms cubic-bezier(.2, .85, .25, 1.3),
+    box-shadow 220ms ease,
+    filter 220ms ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-area-grid .home-area-card:hover .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile:hover .hsv-topic-dashboard__glass {
+    transform: translateY(-10px) scale(1.08) rotate(-1deg) !important;
+    box-shadow:
+      0 34px 48px rgba(0,38,90,.34),
+      0 16px 24px rgba(0,40,100,.25),
+      inset 0 2px 3px rgba(255,255,255,.7),
+      inset 0 -3px 5px rgba(0,30,100,.28) !important;
+  }
+}
+
+.home-area-grid .home-area-card:active .home-area-icon,
+.hsv-topic-dashboard .hsv-topic-dashboard__tile:active .hsv-topic-dashboard__glass {
+  transform: translateY(-13px) scale(1.11) rotate(1deg) !important;
+  box-shadow:
+    0 37px 52px rgba(0,38,90,.36),
+    0 18px 27px rgba(0,40,100,.27),
+    inset 0 2px 3px rgba(255,255,255,.72),
+    inset 0 -3px 5px rgba(0,30,100,.29) !important;
+}
+
+.home-area-grid .home-area-card:focus-visible .home-area-icon,
+.hsv-topic-dashboard .hsv-topic-dashboard__tile:focus-visible .hsv-topic-dashboard__glass {
+  transform: translateY(-7px) scale(1.055) !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .home-area-grid .home-area-card:active .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile:active .hsv-topic-dashboard__glass {
+    transform: translateY(-11px) scale(1.12) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-area-grid .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass {
+    transition: none !important;
+    will-change: auto;
+  }
+
+  .home-area-grid .home-area-card:hover .home-area-icon,
+  .home-area-grid .home-area-card:active .home-area-icon,
+  .home-area-grid .home-area-card:focus-visible .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile:hover .hsv-topic-dashboard__glass,
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile:active .hsv-topic-dashboard__glass,
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile:focus-visible .hsv-topic-dashboard__glass {
+    transform: scale(1.035) !important;
+  }
+}
