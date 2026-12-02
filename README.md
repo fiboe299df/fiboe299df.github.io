@@ -117,3 +117,6 @@ Die Personenzahl wird jetzt mit klaren Minus-/Plus-Schaltflächen eingestellt. D
 
 ### Release 20261202-r78
 Das sichtbare Reservierungsformular verwendet nun ein gemeinsames Zeit-Dropdown mit festen 15-Minuten-Schritten (08:00–22:30) sowie eine kompakte Personensteuerung per Minus-/Plus-Schaltflächen mit 1–8 Personen. Der Drei-Schritte-Ablauf und die bestehenden offiziellen Buchungswege bleiben erhalten.
+
+### Release 20261202-r79
+Der aktive JavaScript-Importgraph verwendet keinen separaten r65-Einstiegskern mehr. Die r79-Seitenmodule teilen die benannten Exporte über eine kleine Kompatibilitätsdatei mit dem aktiven Einstieg; dadurch wird die App nur einmal initialisiert. Zusätzlich wurde ein Syntaxfehler im vorhandenen Detailmodul behoben, der das Laden der Detailansicht verhinderte. Der r78-Seitenstand bleibt im Übrigen unverändert. Der Service Worker verwendet v51.

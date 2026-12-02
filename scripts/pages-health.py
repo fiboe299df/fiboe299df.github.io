@@ -49,6 +49,7 @@ def check_link(entry):
 
 def live_health(base):
     results = []
+    expected_sw = json.loads(Path("data/release.json").read_text()).get("serviceWorker")
     def verify(url, expected=None, cors=False, validate=None):
         try:
             status, final, headers, body = request(url, cors=cors)
@@ -89,7 +90,7 @@ def live_health(base):
         if any(f.get("geometry", {}).get("type") not in ("Polygon", "MultiPolygon") for f in features):
             raise ValueError("Invalid district geometry")
     verify(base + "/data/hamburg-districts.geojson", validate=check_districts)
-    verify(base + "/sw.js", validate=lambda body: None if "v37-shell" in body else (_ for _ in ()).throw(ValueError("Unexpected service worker version")))
+    verify(base + "/sw.js", validate=lambda body: None if expected_sw and f"{expected_sw}-shell" in body else (_ for _ in ()).throw(ValueError("Unexpected service worker version")))
     if shell:
         paths = sorted(set(re.findall(r'(?:src|href)="(/assets/[^" ]+\.(?:js|css))"', shell)))
         if not paths:
