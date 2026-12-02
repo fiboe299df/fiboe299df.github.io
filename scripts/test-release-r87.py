@@ -33,6 +33,7 @@ for route in ("", "restaurants/", "cafes/", "events/", "reservieren/", "karte/",
     check("guide-system-r87.css" in html, f"Styles on {route}")
     check("guide-minimal-r103.css" in html, f"Minimal release styles on {route}")
     check("guide-mobile-topics-r104.css" in html, f"Mobile topic repair on {route}")
+    check("guide-mobile-map-controls-r105.css" in html, f"Mobile map controls on {route}")
     check("hsv-corporate-design.css" not in html, f"No competing corporate overrides on {route}")
 check(entries == {"index-DAZLcMxk-guide-r87.js"}, "One HTML entry")
 
@@ -98,6 +99,11 @@ for contract in ("display: flex !important", "padding: 112px 12px 12px !importan
                  "inset: 12px auto auto calc(50% - 42px) !important",
                  "z-index: 4 !important", "@media (max-width: 380px)"):
     check(contract in mobile_topics, f"Mobile topic contract: {contract}")
+mobile_map = (ASSETS / "guide-mobile-map-controls-r105.css").read_text()
+for contract in (".map-engine-controls", "inset: auto 10px 30px auto !important",
+                 "flex-direction: row !important", "width: 40px !important",
+                 "@media (max-width: 380px)"):
+    check(contract in mobile_map, f"Mobile map controls contract: {contract}")
 
 # Execute the actual theme module with blocked and normal storage and media changes.
 theme_tests = r"""

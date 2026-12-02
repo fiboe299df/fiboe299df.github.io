@@ -1,0 +1,41 @@
+/* r105: keep mobile map actions compact and away from the top filter/menu area. */
+@media (max-width: 760px) {
+  .map-engine-controls {
+    inset: auto 10px 30px auto !important;
+    z-index: 6 !important;
+    flex-direction: row !important;
+    gap: 2px;
+    padding: 3px !important;
+    border-radius: 12px !important;
+    background: color-mix(in srgb, var(--guide-card, #fff) 92%, transparent) !important;
+    box-shadow: 0 4px 14px rgba(11, 35, 73, .18) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .map-engine-controls button {
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+  }
+
+  .map-engine-controls button svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .map-engine-controls {
+    right: 8px !important;
+    bottom: 28px !important;
+  }
+
+  .map-engine-controls button {
+    width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+  }
+}
