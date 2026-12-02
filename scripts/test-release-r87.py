@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Dependency-free regression checks for the static release."""
+from pathlib import Path
+import json
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / "assets"
+manifest = json.loads((ROOT / "data/release.json").read_text())
+modules = manifest["moduleGraph"]
+checks = 0
+
+
+def check(condition, message):
+    global checks
+    assert condition, message
+    checks += 1
+
+
+check(manifest["serviceWorker"] == "v60", "Manifest service worker")
+sw = (ROOT / "sw.js").read_text()
+check("v60-shell" in sw and "v60-data" in sw, "Cache invalidation")
+entries = set()
+for route in ("", "restaurants/", "cafes/", "events/", "reservieren/", "karte/", "404.html"):
+    path = ROOT / (route if route.endswith(".html") else route + "index.html")
+    html = path.read_text()
+    entry = re.search(r'<script[^>]+src="/assets/([^"]+)"', html)[1]
+    entries.add(entry)
+    check("guide-system-r87.css" in html, f"Styles on {route}")
+    check("hsv-corporate-design.css" not in html, f"No competing corporate overrides on {route}")
+check(entries == {"index-DAZLcMxk-guide-r87.js"}, "One HTML entry")
+
+react_roots = []
+for name in modules:
+    path = ASSETS / name
+    check(path.is_file(), f"Module exists: {name}")
+    text = path.read_text()
+    subprocess.run(["node", "--check", str(path)], check=True, capture_output=True)
+    checks += 1
+    for prefix, ref in re.findall(r"""(\./|/assets/|(?<!/)assets/)([^"'`\s<>]+?\.(?:js|css))""", text):
+        check((ASSETS / ref).is_file(), f"{name} dependency: {ref}")
+        if ref.endswith(".js"):
+            check(ref in modules, f"Unversioned module edge: {name} -> {ref}")
+    if "createRoot(document.getElementById" in text:
+        react_roots.append(name)
+check(react_roots == list(entries), "Only one React root in complete runtime graph")
+entry_text = (ASSETS / next(iter(entries))).read_text()
+check("subscribeGuideTheme(c)" in entry_text, "System-theme subscription")
+check("localStorage.setItem(n0,f)" not in entry_text, "No automatic persistence of system preference")
+check("guide-theme-choice" in entry_text, "Manual system/light/dark selection")
+check('setGuideThemePreference(f==="dark"?"light":"dark")' in entry_text, "Manual toggle persistence")
+
+event_name = next(name for name in modules if name.startswith("guide-events-page-"))
+events = (ASSETS / event_name).read_text()
+check("const initialLimit = 6;" in events, "Six initial events also on mobile")
+check("hsev-category-details" in events and "hsev-category-panel" in events, "Category dropdown")
+check("'Weitere Filter'" in events and "className: 'hsev-filter-details'" in events, "Additional filters dropdown")
+check("hsevJsx(MinimalEventCard" in events, "Shared compact card used")
+card = (ASSETS / "guide-event-card-built-r87.js").read_text()
+for contract in ("onOpenEvent(event)", "onToggleFavorite('event', event.id)", "'aria-pressed': saved",
+                 "onError: () => setFailedImage", "image.credit", "event.sourceLabel",
+                 "safeEventUrl(event.sourceUrl)", "Preis nicht angegeben"):
+    check(contract in card, f"Event card contract: {contract}")
+check("loading: 'lazy'" not in card, "Visible card images are eager")
+map_name = next(name for name in modules if name.startswith("InteractiveMap-"))
+engine = (ASSETS / map_name).read_text()
+check("powerPreference:\"low-power\"" in engine, "Mobile low-power context")
+check("pixelRatio:Math.min" in engine and "maxCanvasSize:[2048,2048]" in engine, "Bounded mobile framebuffer")
+check("new E.AttributionControl" in engine, "Map attribution restored")
+check("Karte erneut laden" in engine, "Map retry retained")
+check("Standortfreigabe" in engine, "Location consent retained")
+check("hsv-guide-favorites-v1" in entry_text, "Existing local favourites retained")
+check('className:"seasonal-hat"' in entry_text, "Christmas hat retained")
+detail = (ASSETS / next(name for name in modules if name.startswith("PlaceDetail-"))).read_text()
+check("Nach unten wischen für weitere Infos" in detail, "Menu label")
+css = (ASSETS / "guide-system-r87.css").read_text()
+for contract in ("repeat(2, minmax(0, 1fr))", "@media (max-width: 799px)",
+                 "prefers-reduced-motion", "--guide-target: 44px", "--guide-muted:",
+                 ".hsev-card-minimal", ".home-recommendation"):
+    check(contract in css, f"Layout contract: {contract}")
+
+# Execute the actual theme module with blocked and normal storage and media changes.
+theme_tests = r"""
+const fs = require('fs'), vm = require('vm'), assert = require('assert');
+let store = {}, blocked = false, mediaDark = false, mediaSync;
+const listeners = new Map();
+const context = {
+  localStorage: {
+    getItem: k => { if(blocked) throw Error('blocked'); return store[k] || null; },
+    setItem: (k,v) => { if(blocked) throw Error('blocked'); store[k]=v; },
+    removeItem: k => { if(blocked) throw Error('blocked'); delete store[k]; }
+  },
+  window: {
+    matchMedia: () => ({ get matches(){return mediaDark},
+      addEventListener: (_,fn) => mediaSync=fn, removeEventListener:()=>{} }),
+    addEventListener: (k,fn) => listeners.set(k,fn),
+    removeEventListener: k => listeners.delete(k),
+    dispatchEvent: e => listeners.get(e.type)?.(e)
+  },
+  Event: class { constructor(type){this.type=type} },
+  document: { documentElement: {dataset:{},style:{},classList:{toggle(){}}} }
+};
+vm.createContext(context);
+vm.runInContext(fs.readFileSync(process.argv[1],'utf8').replace(/export /g,''),context);
+assert.equal(vm.runInContext('readThemePreference()',context),'system');
+let current; context.update = v => current=v;
+vm.runInContext('subscribeGuideTheme(update)',context);
+assert.equal(current,'light');
+mediaDark = true; mediaSync(); assert.equal(current,'dark');
+vm.runInContext('setGuideThemePreference("light")',context);
+assert.equal(current,'light'); mediaSync(); assert.equal(current,'light');
+vm.runInContext('setGuideThemePreference("system")',context);
+assert.equal(current,'dark'); assert.equal(store['hsv-player-hub-theme'],undefined);
+blocked = true; vm.runInContext('setGuideThemePreference("light")',context);
+assert.equal(current,'light');
+console.log('Theme runtime: system, manual override, reset and blocked storage passed');
+"""
+subprocess.run(["node", "-e", theme_tests, str(ASSETS / "guide-theme-r87.js")], check=True)
+checks += 8
+print(f"{checks} static/runtime checks passed; {len(modules)} JavaScript modules parsed.")
+print("Not a physical-device or full browser/WebGL acceptance test.")
