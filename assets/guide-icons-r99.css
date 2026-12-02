@@ -1,0 +1,122 @@
+/* r99: XXL glass 3D icon tiles with shadow; deliberately no flaps or extra shapes. */
+.home-area-grid .home-area-card::before,
+.home-area-grid .home-area-card::after,
+.hsv-topic-dashboard .hsv-topic-dashboard__tile::before,
+.hsv-topic-dashboard .hsv-topic-dashboard__tile::after {
+  content: none !important;
+  display: none !important;
+}
+
+.home-area-grid,
+.hsv-topic-dashboard .hsv-topic-dashboard__grid {
+  grid-auto-rows: minmax(280px, auto) !important;
+}
+
+.home-area-grid .home-area-card,
+.hsv-topic-dashboard .hsv-topic-dashboard__tile {
+  grid-template-rows: auto minmax(150px, 1fr) auto !important;
+  min-height: 280px !important;
+  overflow: hidden !important;
+}
+
+.home-area-grid .home-area-icon,
+.hsv-topic-dashboard .hsv-topic-dashboard__glass {
+  width: clamp(148px, 12vw, 176px) !important;
+  height: clamp(148px, 12vw, 176px) !important;
+  padding: 24px !important;
+  border: 2px solid rgba(211, 239, 255, .82) !important;
+  border-radius: 34px !important;
+  clip-path: none !important;
+  background-color: rgba(0, 96, 188, .54) !important;
+  background-image:
+    radial-gradient(circle at 22% 8%, rgba(255,255,255,.62) 0, rgba(150,224,255,.28) 13%, transparent 32%),
+    linear-gradient(150deg, rgba(45,190,247,.72) 0%, rgba(4,145,224,.62) 38%, rgba(0,83,171,.74) 76%, rgba(0,53,122,.82) 100%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+  backdrop-filter: blur(10px) saturate(135%);
+  box-shadow:
+    inset 2px 2px 0 rgba(255,255,255,.42),
+    inset 0 -10px 18px rgba(0,39,94,.26),
+    0 7px 0 rgba(0,55,128,.72),
+    0 22px 34px rgba(0,30,76,.34) !important;
+  filter: none !important;
+}
+
+.home-area-grid .home-area-icon :is(path, line, polyline, polygon, circle, rect),
+.hsv-topic-dashboard .hsv-topic-dashboard__glass svg {
+  filter:
+    drop-shadow(0 5px 3px rgba(0,39,91,.46))
+    drop-shadow(0 -1px 0 rgba(255,255,255,.5)) !important;
+}
+
+.hsv-topic-dashboard .hsv-topic-dashboard__glass svg {
+  width: clamp(96px, 8vw, 116px) !important;
+  height: clamp(96px, 8vw, 116px) !important;
+}
+
+.home-area-grid .home-area-card:active .home-area-icon,
+.hsv-topic-dashboard .hsv-topic-dashboard__tile:active .hsv-topic-dashboard__glass {
+  transform: translateY(-9px) scale(1.07) !important;
+  box-shadow:
+    inset 2px 2px 0 rgba(255,255,255,.46),
+    inset 0 -10px 18px rgba(0,39,94,.28),
+    0 8px 0 rgba(0,55,128,.74),
+    0 28px 40px rgba(0,30,76,.39) !important;
+}
+
+@media (hover: hover) {
+  .home-area-grid .home-area-card:hover .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile:hover .hsv-topic-dashboard__glass {
+    transform: translateY(-4px) scale(1.025) !important;
+    box-shadow:
+      inset 2px 2px 0 rgba(255,255,255,.45),
+      inset 0 -10px 18px rgba(0,39,94,.27),
+      0 8px 0 rgba(0,55,128,.72),
+      0 25px 37px rgba(0,30,76,.37) !important;
+  }
+
+  .home-area-grid .home-area-card:active .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile:active .hsv-topic-dashboard__glass {
+    transform: translateY(-8px) scale(1.06) !important;
+  }
+}
+
+@media (max-width: 799px) {
+  .home-area-grid,
+  .hsv-topic-dashboard .hsv-topic-dashboard__grid {
+    grid-auto-rows: minmax(176px, auto) !important;
+  }
+
+  .home-area-grid .home-area-card,
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile {
+    grid-template-rows: auto minmax(78px, 1fr) auto !important;
+    min-height: 176px !important;
+  }
+
+  .home-area-grid .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass {
+    width: 76px !important;
+    height: 76px !important;
+    padding: 11px !important;
+    border-radius: 19px !important;
+    box-shadow:
+      inset 1px 1px 0 rgba(255,255,255,.4),
+      inset 0 -5px 10px rgba(0,39,94,.24),
+      0 4px 0 rgba(0,55,128,.68),
+      0 13px 20px rgba(0,30,76,.3) !important;
+  }
+
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass svg {
+    width: 50px !important;
+    height: 50px !important;
+  }
+
+  .home-area-grid .home-area-card:active .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile:active .hsv-topic-dashboard__glass {
+    transform: translateY(-7px) scale(1.09) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-area-grid .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass { transition: none !important; }
+}
