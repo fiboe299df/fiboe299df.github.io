@@ -492,3 +492,62 @@ html[data-theme="dark"] .app-frame[data-section="map"] .atlas .atlas-map-legend 
   outline: 2px solid var(--focus-ring) !important;
   outline-offset: 2px !important;
 }
+
+
+/* Release r85: einheitliche HSV-Blauabstufungen für Rubrikkacheln & Kartenpunkte */
+html[data-theme="light"] .home-area-grid > .home-area-card:nth-child(4n+1),
+html[data-theme="light"] .home-area-grid > .home-area-card:nth-child(4n+2),
+html[data-theme="light"] .home-area-grid > .home-area-card:nth-child(4n+3),
+html[data-theme="light"] .home-area-grid > .home-area-card:nth-child(4n+4) {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0, 20, 45, .35) !important;
+}
+html[data-theme="light"] .home-area-grid > .home-area-card:nth-child(4n+1) {
+  background: linear-gradient(145deg, #146EB4, #064477) !important;
+}
+html[data-theme="light"] .home-area-grid > .home-area-card:nth-child(4n+2) {
+  background: linear-gradient(145deg, #1684DB, #075DA8) !important;
+}
+html[data-theme="light"] .home-area-grid > .home-area-card:nth-child(4n+3) {
+  background: linear-gradient(145deg, #276FA8, #12466F) !important;
+}
+html[data-theme="light"] .home-area-grid > .home-area-card:nth-child(4n+4) {
+  background: linear-gradient(145deg, #245783, #103452) !important;
+}
+html[data-theme="dark"] .home-area-grid > .home-area-card:nth-child(4n+1),
+html[data-theme="dark"] .home-area-grid > .home-area-card:nth-child(4n+2),
+html[data-theme="dark"] .home-area-grid > .home-area-card:nth-child(4n+3),
+html[data-theme="dark"] .home-area-grid > .home-area-card:nth-child(4n+4) {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .45) !important;
+  border-color: rgba(167, 211, 255, .30) !important;
+}
+html[data-theme="dark"] .home-area-grid > .home-area-card:nth-child(4n+1) {
+  background: linear-gradient(145deg, #1769A8, #0A3B66) !important;
+}
+html[data-theme="dark"] .home-area-grid > .home-area-card:nth-child(4n+2) {
+  background: linear-gradient(145deg, #167BC6, #0A4F8A) !important;
+}
+html[data-theme="dark"] .home-area-grid > .home-area-card:nth-child(4n+3) {
+  background: linear-gradient(145deg, #2A6596, #164263) !important;
+}
+html[data-theme="dark"] .home-area-grid > .home-area-card:nth-child(4n+4) {
+  background: linear-gradient(145deg, #214D73, #102D49) !important;
+}
+
+/* Drei Kategorien bleiben auch in Legende und Dunkelmodus klar unterscheidbar. */
+.map-legend-dot.is-restaurant,
+.map-engine-legend .map-legend-dot.is-restaurant,
+.map-page-legend .map-legend-dot.is-restaurant { background: #005CA9 !important; }
+.map-legend-dot.is-cafe,
+.map-engine-legend .map-legend-dot.is-cafe,
+.map-page-legend .map-legend-dot.is-cafe { background: #1684DB !important; }
+.map-legend-dot.is-event,
+.map-engine-legend .map-legend-dot.is-event,
+.map-page-legend .map-legend-dot.is-event { background: #1766A5 !important; }
+html[data-theme="dark"] .map-legend-dot,
+html[data-theme="dark"] .map-engine-legend .map-legend-dot,
+html[data-theme="dark"] .map-page-legend .map-legend-dot {
+  outline: 1px solid rgba(255,255,255,.55);
+  outline-offset: 1px;
+}
