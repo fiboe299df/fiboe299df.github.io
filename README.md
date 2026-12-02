@@ -97,3 +97,7 @@ Die Euro-Zeichen in den Restaurant- und Café-Übersichtskacheln erhalten im Dar
 
 ## Restaurant-/Café-Filter-Nachtrag · Release r72 · 02.12.2026
 Restaurants und Cafés verfügen nun zusätzlich über getrennte Filter für Preisstufe, Mindest-Sternebewertung und Stadtteil. Die Filter sind mit Küche beziehungsweise Schwerpunkt, Suche, Favoriten und Themen kombinierbar; Optionen für Stadtteile und vorhandene Preis-/Bewertungsdaten werden aus den kuratierten Ortsdaten gebildet. Die Seiten wurden bei 390 Pixeln interaktiv ohne JavaScript-Fehler geprüft. Der Service Worker verwendet v44.
+
+
+## Filtergruppen-UI-Nachtrag · Release r73 · 02.12.2026
+Die Restaurant- und Café-Filter stehen nun in einer gemeinsamen, kompakt hervorgehobenen Gesamtgruppe. Preis, Sternebewertung und Stadtteil unterstützen Mehrfachauswahl; Werte innerhalb einer Gruppe werden als Oder-Auswahl, verschiedene Filtergruppen als Und-Auswahl verarbeitet. Die Dropdown-Abstände und aktiven Zustände wurden optimiert, und beim Öffnen eines Filters schließt sich das zuvor geöffnete Menü. Desktop-, Handy- und 320-Pixel-Prüfungen liefen ohne Überlauf oder JavaScript-Fehler. Der Service Worker verwendet v45.

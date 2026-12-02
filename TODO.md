@@ -145,3 +145,8 @@ Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren
 - [x] Restaurants und Cafés um getrennte Filter für Preisstufe, Mindest-Sternebewertung und Stadtteil erweitern; bestehende Küchen-/Schwerpunkt-, Suche-, Favoriten- und Themenfilter bleiben kombinierbar.
 - [x] Preisoptionen, Sterne-Schwellenwerte und tatsächlich vorhandene Stadtteile aus den kuratierten Ortsdaten ableiten; fehlende Angaben nicht erfinden.
 - [x] Beide Seiten bei 390 Pixeln interaktiv geprüft, einschließlich Filteroptionen, kombinierter Reduktion, Rücksetzlogik, JavaScript-Fehlern und Kachelbedienung; Service Worker auf v44 angehoben.
+
+## Filtergruppen-UI-Nachtrag · r73 · 02.12.2026
+- [x] Restaurant- und Café-Filter als eine kompakte, klar hervorgehobene Gesamtgruppe darstellen; Preis, Sterne, Stadtteil sowie Küche beziehungsweise Schwerpunkt bleiben sichtbar zusammengehörig.
+- [x] Mehrfachauswahl für Preis, Sternebewertung und Stadtteil ermöglichen; Werte innerhalb einer Filtergruppe wirken als Oder-Auswahl, verschiedene Filtergruppen gemeinsam als Und-Auswahl.
+- [x] Dropdown-Abstände, aktive Hervorhebung und responsive Breiten optimieren; beim Öffnen eines Filters schließen alle anderen Filtermenüs automatisch. Desktop, Handy und 320-Pixel-Ansicht ohne horizontale Überläufe geprüft; Service Worker auf v45 angehoben.
