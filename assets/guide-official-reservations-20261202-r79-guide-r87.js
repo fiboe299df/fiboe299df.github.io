@@ -34,6 +34,76 @@ function focusSoon(callback) {
   requestAnimationFrame(callback);
 }
 
+function bookingTimes(selection, now = new Date()) {
+  return Array.from({length: 59}, (_, index) => {
+    const total = 480 + index * 15;
+    return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+  }).filter(time => {
+    const {errors} = validateBookingSelection({...selection, time}, places, now);
+    return !errors.date && !errors.time;
+  });
+}
+
+function bookingStepErrors(selection, step, now = new Date()) {
+  const checked = validateBookingSelection(selection, places, now);
+  const keys = step === 1 ? ['placeId'] : fieldOrder;
+  return Object.fromEntries(keys.filter(key => checked.errors[key]).map(key => [key, checked.errors[key]]));
+}
+
+function bookingAction(booking) {
+  if (!booking?.ok) return 'Buchungsweg vorbereiten';
+  if (booking.method === 'opentable') return 'Weiter zu OpenTable';
+  if (booking.href?.startsWith('tel:')) return 'Betrieb anrufen';
+  if (booking.href?.startsWith('mailto:')) return 'E-Mail an den Betrieb';
+  return 'Zur Restaurantwebsite';
+}
+
+function PlacePhoto({place}) {
+  const [failed, setFailed] = React.useState(false);
+  return jsx.jsx('span', {className: 'booking-place-photo', 'aria-hidden': true,
+    children: place.photo && !failed
+      ? jsx.jsx('img', {src: place.photo, alt: '', loading: 'lazy', onError: () => setFailed(true)})
+      : 'focus' in place ? 'Café' : 'Ort'
+  });
+}
+
+function PlacePicker({value, onChange, error}) {
+  const [query, setQuery] = React.useState('');
+  const [expanded, setExpanded] = React.useState(!value);
+  const selected = places.find(place => place.id === value);
+  const matches = places.filter(place => `${place.name} ${place.area}`.toLocaleLowerCase('de')
+    .includes(query.trim().toLocaleLowerCase('de')));
+  return jsx.jsxs('div', {className: 'booking-place-picker', children: [
+    jsx.jsx('input', {type: 'hidden', name: 'placeId', value}),
+    selected && jsx.jsxs('button', {
+      type: 'button', id: 'booking-place-selected', className: 'booking-place-option', 'aria-expanded': expanded,
+      'aria-controls': 'booking-place-results', onClick: () => setExpanded(open => !open),
+      children: [jsx.jsx(PlacePhoto, {place: selected}, selected.id),
+        jsx.jsxs('span', {children: [jsx.jsx('strong', {children: selected.name}),
+          jsx.jsx('span', {children: `${selected.area} · Ort ändern`})]})]
+    }),
+    jsx.jsx('input', {id: fieldIds.placeId, type: 'search', value: query,
+      placeholder: 'Name oder Stadtteil suchen …', 'aria-label': 'Restaurant oder Café suchen',
+      'aria-invalid': !!error, 'aria-describedby': error ? `${fieldIds.placeId}-error` : undefined,
+      'aria-controls': 'booking-place-results', onFocus: () => setExpanded(true),
+      onChange: event => { setQuery(event.target.value); setExpanded(true); }}),
+    jsx.jsxs('div', {id: 'booking-place-results', hidden: !expanded,
+      className: 'booking-place-results', children: [
+        jsx.jsx('p', {role: 'status', children: `${matches.length} passende Orte`}),
+        ...matches.map(place => jsx.jsxs('button', {
+          type: 'button', className: 'booking-place-option', 'aria-pressed': value === place.id,
+          onClick: () => {
+            onChange(place.id); setQuery(''); setExpanded(false);
+            focusSoon(() => document.getElementById('booking-place-selected')?.focus());
+          },
+          children: [jsx.jsx(PlacePhoto, {place}),
+            jsx.jsxs('span', {children: [jsx.jsx('strong', {children: place.name}),
+              jsx.jsx('span', {children: place.area})]})]
+        }, place.id))
+      ]})
+  ]});
+}
+
 function OriginalBookingWidget({widget, fallbackHref}) {
   const [loaded, setLoaded] = React.useState(false);
   const [help, setHelp] = React.useState("");
@@ -134,9 +204,16 @@ function PreparedBooking({snapshot}) {
   });
 }
 
-function ReservationForm({formRef, selection, method, errors, formError, snapshot, revision, step, onChange, onMethodChange, onStepChange, onSubmit}) {
+function ReservationForm({formRef, selection, method, errors, formError, snapshot, revision, step, onChange, onMethodChange, onStepChange, onEdit, onSubmit}) {
   const place = places.find(item => item.id === selection.placeId) || null;
   const methods = getBookingMethods(place);
+  const [now, setNow] = React.useState(() => new Date());
+  React.useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 15000);
+    return () => clearInterval(timer);
+  }, []);
+  const times = bookingTimes(selection, now);
+  const prepared = prepareBooking(place, selection, method);
   function accessibility(key, hint) {
     return {
       id: fieldIds[key], name: key, required: true,
@@ -145,7 +222,7 @@ function ReservationForm({formRef, selection, method, errors, formError, snapsho
     };
   }
   function fieldError(key) {
-    return errors[key] && jsx.jsx('span', {id: `${fieldIds[key]}-error`, className: 'hsv-reservation-form__error', children: errors[key]});
+    return errors[key] && jsx.jsx('span', {id: `${fieldIds[key]}-error`, role: 'alert', className: 'hsv-reservation-form__error', children: errors[key]});
   }
   return jsx.jsxs('section', {className: 'hsv-reservation-form', 'aria-labelledby': 'hsv-reservation-title', children: [
     jsx.jsxs('ol', {className: 'hsv-reservation-form__steps', 'aria-label': 'Reservierung in drei Schritten', children: [
@@ -155,14 +232,22 @@ function ReservationForm({formRef, selection, method, errors, formError, snapsho
     ]}),
     jsx.jsx('h2', {id: 'hsv-reservation-title', children: 'Dein Wunschtermin'}),
     jsx.jsx('p', {className: 'hsv-reservation-form__intro', children: 'Ort und Wünsche wählen. Reservieren kannst du anschließend direkt beim Anbieter.'}),
+    jsx.jsx('div', {className: 'booking-live-summary', 'aria-label': 'Deine Auswahl bearbeiten', children: [
+      ['placeId', 'Ort', place?.name || 'Noch auswählen'],
+      ['date', 'Datum', selection.date ? selection.date.split('-').reverse().join('.') : 'Noch auswählen'],
+      ['time', 'Wunschzeit', selection.time ? `${selection.time} Uhr` : 'Noch auswählen'],
+      ['guests', 'Personen', String(selection.guests)]
+    ].map(([key, label, value]) => jsx.jsxs('button', {
+      type: 'button', onClick: () => onEdit(key), 'aria-label': `${label} ändern: ${value}`,
+      children: [jsx.jsx('span', {children: label}), jsx.jsx('strong', {children: value}),
+        jsx.jsx('span', {children: 'Ändern'})]
+    }, key))}),
     jsx.jsxs('form', {ref: formRef, noValidate: true, 'data-step': step, onSubmit, 'aria-describedby': 'hsv-reservation-time-help hsv-reservation-privacy', children: [
       jsx.jsxs('div', {className: 'hsv-reservation-form__fields', children: [
         jsx.jsxs('div', {className: 'hsv-reservation-form__field hsv-reservation-form__field--place', children: [
           jsx.jsx('label', {htmlFor: fieldIds.placeId, children: 'Restaurant oder Café'}),
-          jsx.jsxs(HSVSelect, {...accessibility('placeId'), value: selection.placeId, onChange: event => onChange('placeId', event.target.value), children: [
-            jsx.jsx('option', {value: '', children: 'Ort auswählen'}),
-            ...places.map(item => jsx.jsx('option', {value: item.id, children: `${item.name} · ${item.area}`}, item.id))
-          ]}), fieldError('placeId')
+          jsx.jsx(PlacePicker, {value: selection.placeId, error: errors.placeId,
+            onChange: value => onChange('placeId', value)}), fieldError('placeId')
         ]}),
         jsx.jsxs('div', {className: 'hsv-reservation-form__field hsv-reservation-form__field--appointment', children: [
           jsx.jsx('label', {htmlFor: fieldIds.date, children: 'Datum'}),
@@ -170,11 +255,17 @@ function ReservationForm({formRef, selection, method, errors, formError, snapsho
         ]}),
         jsx.jsxs('div', {className: 'hsv-reservation-form__field hsv-reservation-form__field--appointment', children: [
           jsx.jsx('label', {htmlFor: fieldIds.time, children: 'Wunschzeit'}),
-          jsx.jsxs(HSVSelect, {...accessibility('time', 'hsv-reservation-time-help'), value: selection.time, onChange: event => onChange('time', event.target.value), children: [jsx.jsx('option', {value: '', children: 'Zeit auswählen'}), ...Array.from({length: 59}, (_, index) => { const total = 480 + index * 15; const value = `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`; return jsx.jsx('option', {value, children: value}, value); })]}), fieldError('time')
+          jsx.jsxs(HSVSelect, {...accessibility('time', 'hsv-reservation-time-help'), value: times.includes(selection.time) ? selection.time : '', onChange: event => onChange('time', event.target.value), children: [jsx.jsx('option', {value: '', children: 'Zeit auswählen'}), ...times.map(value => jsx.jsx('option', {value, children: value}, value))]}),
+          jsx.jsx('div', {className: 'booking-quick-times', 'aria-label': 'Häufige Wunschzeiten',
+            children: ['12:00', '18:00', '18:30', '19:00', '20:00'].filter(time => times.includes(time)).map(time =>
+              jsx.jsx('button', {type: 'button', 'aria-pressed': selection.time === time,
+                onClick: () => onChange('time', time), children: time}, time))}),
+          times.length === 0 && jsx.jsx('p', {role: 'status', children: 'Für dieses Datum sind keine zukünftigen Wunschzeiten auswählbar. Bitte ein späteres Datum wählen.'}),
+          fieldError('time')
         ]}),
         jsx.jsxs('div', {className: 'hsv-reservation-form__field hsv-reservation-form__field--appointment', children: [
           jsx.jsx('label', {htmlFor: fieldIds.guests, children: 'Personen'}),
-          jsx.jsxs('div', {className: 'hsv-reservation-guests-stepper', role: 'group', 'aria-label': 'Personenzahl einstellen', children: [jsx.jsx('button', {type: 'button', className: 'hsv-reservation-guests-stepper__button', onClick: () => onChange('guests', String(Math.max(1, Number(selection.guests) - 1))), disabled: Number(selection.guests) <= 1, 'aria-label': 'Eine Person weniger', children: '−'}), jsx.jsxs('span', {className: 'hsv-reservation-guests-stepper__value', children: [jsx.jsx('strong', {children: selection.guests}), jsx.jsx('small', {children: Number(selection.guests) === 1 ? 'Person' : 'Personen'})]}), jsx.jsx('button', {type: 'button', className: 'hsv-reservation-guests-stepper__button', onClick: () => onChange('guests', String(Math.min(8, Number(selection.guests) + 1))), disabled: Number(selection.guests) >= 8, 'aria-label': 'Eine Person mehr', children: '+'})]}), fieldError('guests')
+          jsx.jsxs('div', {id: fieldIds.guests, tabIndex: -1, className: 'hsv-reservation-guests-stepper', role: 'group', 'aria-label': 'Personenzahl einstellen', children: [jsx.jsx('button', {type: 'button', className: 'hsv-reservation-guests-stepper__button', onClick: () => onChange('guests', String(Math.max(1, Number(selection.guests) - 1))), disabled: Number(selection.guests) <= 1, 'aria-label': 'Eine Person weniger', children: '−'}), jsx.jsxs('span', {className: 'hsv-reservation-guests-stepper__value', children: [jsx.jsx('strong', {children: selection.guests}), jsx.jsx('small', {children: Number(selection.guests) === 1 ? 'Person' : 'Personen'})]}), jsx.jsx('button', {type: 'button', className: 'hsv-reservation-guests-stepper__button', onClick: () => onChange('guests', String(Math.min(8, Number(selection.guests) + 1))), disabled: Number(selection.guests) >= 8, 'aria-label': 'Eine Person mehr', children: '+'})]}), fieldError('guests')
         ]})
       ]}),
       jsx.jsx('p', {id: 'hsv-reservation-time-help', className: 'hsv-reservation-form__hint', children: 'Hamburger Ortszeit (MEZ/MESZ). Wunschzeit, keine bestätigte Verfügbarkeit.'}),
@@ -195,7 +286,7 @@ function ReservationForm({formRef, selection, method, errors, formError, snapsho
       jsx.jsxs('div', {className: `hsv-reservation-form__step-actions hsv-reservation-form__step-actions--${step}`, children: [
         step > 1 && jsx.jsx('button', {type: 'button', className: 'hsv-reservation-form__button hsv-reservation-form__button--secondary', onClick: () => onStepChange(step - 1), children: 'Zurück'}),
         step < 3 && jsx.jsx('button', {type: 'button', className: 'hsv-reservation-form__button', onClick: () => onStepChange(step + 1), children: step === 1 ? 'Weiter zu Termin & Personen' : 'Weiter zum Buchungsweg'}),
-        step === 3 && jsx.jsx('button', {type: 'submit', className: 'hsv-reservation-form__button', children: 'Buchungsweg anzeigen'}),
+        step === 3 && jsx.jsx('button', {type: 'submit', className: 'hsv-reservation-form__button', children: `${bookingAction(prepared)} ↗`}),
         jsx.jsx('small', {id: 'hsv-reservation-privacy', className: 'hsv-reservation-form__hint', children: 'Keine Buchung im Guide. Keine persönlichen Daten.'})
       ]})
     ]}),
@@ -220,6 +311,33 @@ export default function OfficialReservations() {
   const [revision, setRevision] = React.useState(0);
   const formRef = React.useRef(null);
 
+  function focusField(key) {
+    focusSoon(() => {
+      const node = document.getElementById(fieldIds[key]);
+      (node?.matches('input:not([hidden]), button') ? node
+        : node?.querySelector('button, input:not([hidden])') || node)?.focus();
+    });
+  }
+  function editField(key) {
+    setStep(key === 'placeId' ? 1 : 2);
+    setSnapshot(null);
+    focusField(key);
+  }
+  function changeStep(value) {
+    if (value > step) {
+      const nextErrors = bookingStepErrors(selection, step);
+      setErrors(nextErrors);
+      const first = fieldOrder.find(key => nextErrors[key]);
+      if (first) { editField(first); return; }
+    }
+    setStep(Math.max(1, Math.min(3, value)));
+    focusSoon(() => {
+      if (value === 1) focusField('placeId');
+      else if (value === 2) focusField('date');
+      else formRef.current?.querySelector('.hsv-reservation-form__method-disclosure summary')?.focus();
+    });
+  }
+
   function clearPrepared() {
     setSnapshot(null);
     setErrors({});
@@ -227,7 +345,11 @@ export default function OfficialReservations() {
   }
   function changeSelection(key, value) {
     clearPrepared();
-    setSelection(previous => ({...previous, [key]: value}));
+    setSelection(previous => {
+      const next = {...previous, [key]: value};
+      if (key === 'date' && !bookingTimes(next).includes(next.time)) next.time = '';
+      return next;
+    });
     if (key === "placeId") { setMethod("auto"); setStep(1); }
   }
   function focusForm() {
@@ -255,12 +377,13 @@ export default function OfficialReservations() {
 
   function submitSelection(event) {
     event.preventDefault();
+    if (step < 3) { changeStep(step + 1); return; }
     clearPrepared();
     const checked = validateBookingSelection(selection, places);
     if (!checked.valid) {
       setErrors(checked.errors);
       const firstInvalid = fieldOrder.find(key => checked.errors[key]);
-      focusSoon(() => formRef.current?.elements.namedItem(firstInvalid)?.focus());
+      editField(firstInvalid);
       return;
     }
     const booking = prepareBooking(checked.place, checked.selection, method);
@@ -273,6 +396,10 @@ export default function OfficialReservations() {
     const frozenBooking = Object.freeze({...booking, widget: booking.widget ? Object.freeze({...booking.widget}) : null});
     setSnapshot(Object.freeze({booking: frozenBooking, selection: Object.freeze({...checked.selection}), placeName: checked.place.name}));
     setRevision(value => value + 1);
+    // A deliberate, validated click opens only the verified provider link.
+    // The visible result retains a fallback link if the browser blocks a new tab.
+    if (/^https?:/i.test(booking.href)) window.open(booking.href, '_blank', 'noopener,noreferrer');
+    else window.location.href = booking.href;
   }
 
   const matchingPlaces = places.filter(place => (kind === "all" || (kind === "cafes" ? "focus" in place : !("focus" in place))) && `${place.name} ${place.area} ${place.address}`.toLocaleLowerCase("de").includes(search.toLocaleLowerCase("de")));
@@ -288,7 +415,7 @@ export default function OfficialReservations() {
     jsx.jsx(ReservationForm, {
       formRef, selection, method, errors, formError, snapshot, revision, step,
       onChange: changeSelection,
-      onStepChange: value => setStep(Math.max(1, Math.min(3, value))),
+      onStepChange: changeStep, onEdit: editField,
       onMethodChange: value => { clearPrepared(); setMethod(value); },
       onSubmit: submitSelection
     }),

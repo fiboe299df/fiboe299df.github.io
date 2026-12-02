@@ -1,0 +1,40 @@
+/* Exercise the actual shipped validation/time helpers without a second React app. */
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const adapter = fs.readFileSync('assets/guide-booking-adapters-20261201-r65-guide-r87.js', 'utf8')
+  .replace(/^import .*;\n/m, '').replace(/export /g, '');
+const ui = fs.readFileSync('assets/guide-official-reservations-20261202-r79-guide-r87.js', 'utf8');
+const helpers = ui.slice(ui.indexOf('function bookingTimes('), ui.indexOf('function PlacePhoto('));
+const ctx = vm.createContext({
+  Intl, Date, URL, officialBookings: {},
+  places: [{id: 'test', name: 'Test', website: 'https://example.org'}],
+  fieldOrder: ['placeId', 'date', 'time', 'guests']
+});
+vm.runInContext(adapter + '\n' + helpers, ctx);
+function run(expression) { return vm.runInContext(expression, ctx); }
+run(`selection = {placeId:'test', date:'2030-06-01', time:'18:30', guests:2};
+     now = new Date('2030-06-01T16:15:00Z')`);
+assert.equal(run('bookingTimes(selection, now)[0]'), '18:30');
+assert.equal(run('bookingTimes(selection, now).includes("18:15")'), false);
+assert.equal(run('bookingTimes({...selection,date:"2030-06-02"}, now).length'), 59);
+assert.equal(run('bookingTimes({...selection,date:"2030-05-31"}, now).length'), 0);
+assert.equal(run('bookingTimes(selection, new Date("2030-06-01T21:00:00Z")).length'), 0);
+assert.equal(run('Object.keys(bookingStepErrors({...selection,time:""}, 1, now)).length'), 0);
+assert.equal(run('!!bookingStepErrors({...selection,placeId:""}, 1, now).placeId'), true);
+assert.equal(run('!!bookingStepErrors({...selection,time:""}, 2, now).time'), true);
+assert.equal(run('!!bookingStepErrors({...selection,time:"17:00"}, 2, now).time'), true);
+assert.equal(run('!!bookingStepErrors({...selection,date:"2029-01-01"}, 2, now).date'), true);
+assert.equal(run('Object.keys(bookingStepErrors(selection, 2, now)).length'), 0);
+assert.equal(run(`bookingTimes({...selection,date:'2030-12-01'},new Date('2030-12-01T17:15:00Z'))[0]`), '18:30');
+assert.equal(run('bookingAction({ok:true,method:"opentable"})'), 'Weiter zu OpenTable');
+assert.equal(run('bookingAction({ok:true,method:"official",href:"https://example.org"})'), 'Zur Restaurantwebsite');
+assert.equal(run('bookingAction({ok:true,href:"tel:+494012345"})'), 'Betrieb anrufen');
+for (const contract of ['onStepChange: changeStep', 'onEdit: editField', 'booking-live-summary',
+  'booking-place-results', "onError: () => setFailed(true)", 'times.includes(time)',
+  "if (step < 3) { changeStep(step + 1); return; }"]) assert.ok(ui.includes(contract), contract);
+const css = fs.readFileSync('assets/guide-mobile-topics-r104.css', 'utf8');
+assert.ok(css.includes('inset: 12px 12px auto auto !important'));
+assert.ok(css.includes('width: 36px !important'));
+assert.ok(css.includes('width: 56px !important'));
+console.log('25 booking UX and mobile-topic checks passed (including summer/winter Berlin time).');

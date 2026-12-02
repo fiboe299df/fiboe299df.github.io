@@ -457,6 +457,36 @@
 .info-bar-theme-toggle { flex: 0 0 40px; width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
 @media (max-width: 600px) { .info-bar-action { margin-left: 8px; } .info-bar-theme-toggle { width: 42px; height: 42px; min-width: 42px; } }
 
+/* Searchable places and editable wishes share the existing form palette. */
+.booking-live-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
+.booking-live-summary button, .booking-place-option, .booking-quick-times button {
+  min-width: 0; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--guide-control-border); border-radius: 12px;
+  background: var(--guide-page-secondary); color: var(--guide-text);
+  font: inherit; font-size: 14px; text-align: left; cursor: pointer;
+}
+.booking-live-summary button { display: flex; flex-direction: column; gap: 4px; }
+.booking-live-summary button > span { color: var(--guide-muted); }
+.booking-live-summary strong { overflow-wrap: anywhere; }
+.booking-place-picker { min-width: 0; display: grid; gap: 8px; }
+.booking-place-picker > input[type="search"] {
+  width: 100%; min-width: 0; min-height: 48px; padding: 12px;
+  border: 1px solid var(--guide-control-border); border-radius: 10px;
+  background: var(--guide-card); color: var(--guide-text); font: inherit; font-size: 16px;
+}
+.booking-place-picker > input::placeholder { color: var(--guide-muted); opacity: 1; }
+.booking-place-results:not([hidden]) { display: grid; gap: 8px; max-height: 320px; overflow-y: auto; padding: 4px; }
+.booking-place-results > p { font-size: 14px; color: var(--guide-muted); }
+.booking-place-option { width: 100%; display: flex; align-items: center; gap: 12px; }
+.booking-place-option > span:last-child { display: grid; gap: 4px; min-width: 0; }
+.booking-place-option > span:last-child > span { color: var(--guide-muted); }
+.booking-place-photo { display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 52px; overflow: hidden; border-radius: 10px; background: var(--guide-card); color: var(--guide-text); }
+.booking-place-photo img { width: 100%; height: 100%; object-fit: cover; }
+.booking-quick-times { display: flex; flex-wrap: wrap; gap: 6px; }
+.booking-place-option[aria-pressed="true"], .booking-quick-times button[aria-pressed="true"] { outline: 2px solid var(--guide-focus); outline-offset: -2px; }
+.hsv-reservation-form :is(label, .hsv-reservation-form__error, .hsv-reservation-form__hint, .hsv-reservation-form__method small) { font-size: 14px; }
+@media (max-width: 700px) { .booking-live-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* Three compact reservation steps. */
 .hsv-reservation-form__steps {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;

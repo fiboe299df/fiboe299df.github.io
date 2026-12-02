@@ -19,9 +19,9 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v63", "Manifest service worker")
+check(manifest["serviceWorker"] == "v64", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v63-shell" in sw and "v63-data" in sw, "Cache invalidation")
+check("v64-shell" in sw and "v64-data" in sw, "Cache invalidation")
 icon_motion = (ASSETS / "guide-icons-r101.css").read_text()
 check("rotate(" not in icon_motion, "Home and topic icons stay straight during interaction")
 for route in ('"/restaurants/"', '"/cafes/"', '"/events/"', '"/reservieren/"', '"/karte/"'):
@@ -98,7 +98,7 @@ check('store(SHELL_CACHE, path, response.clone())' in sw, "Navigation cached by 
 check('caches.match(request, { ignoreSearch: true })' in sw, "Offline route fallback")
 mobile_topics = (ASSETS / "guide-mobile-topics-r104.css").read_text()
 for contract in ("display: flex !important", "padding: 112px 12px 12px !important",
-                 "inset: 12px auto auto calc(50% - 42px) !important",
+                 "inset: 12px 12px auto auto !important",
                  "z-index: 4 !important", "@media (max-width: 380px)"):
     check(contract in mobile_topics, f"Mobile topic contract: {contract}")
 mobile_map = (ASSETS / "guide-mobile-map-controls-r105.css").read_text()

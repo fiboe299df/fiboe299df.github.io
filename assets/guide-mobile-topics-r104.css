@@ -15,13 +15,18 @@
 
   .hsv-topic-dashboard .hsv-topic-dashboard__thumbnail {
     position: absolute !important;
-    inset: 12px auto auto 12px !important;
+    inset: 24px auto auto 12px !important;
+    width: 36px !important;
+    height: 36px !important;
     margin: 0 !important;
   }
 
   .hsv-topic-dashboard .hsv-topic-dashboard__glass {
     position: absolute !important;
-    inset: 12px auto auto calc(50% - 42px) !important;
+    inset: 12px 12px auto auto !important;
+    width: 64px !important;
+    height: 64px !important;
+    padding: 9px !important;
     margin: 0 !important;
   }
 
@@ -47,6 +52,8 @@
   }
 
   .hsv-topic-dashboard .hsv-topic-dashboard__glass {
-    inset-inline-start: calc(50% - 39px) !important;
+    inset-inline-start: auto !important;
+    width: 56px !important;
+    height: 56px !important;
   }
 }
