@@ -40,3 +40,10 @@ Vor einem produktiven Ticketmaster-Einsatz sind ein gültiger Key, die Providerb
 - OpenTable API-Dokumentation: https://docs.opentable.com/
 - OpenStreetMap Copyright und Lizenz: https://www.openstreetmap.org/copyright
 - Overpass API: https://wiki.openstreetmap.org/wiki/Overpass_API
+
+
+## Release r80 – OSM und Come Alone
+
+Die Kartenansicht verwendet die vorhandene Supabase-Edge-Function `osm-places`; Overpass wird nicht aus dem Browser aufgerufen. Der Client cached Orte lokal 24 Stunden und behält den letzten gespeicherten Datensatz bei Abruffehlern. Die Edge Function begrenzt Ergebnisse auf 300 Orte, nutzt einen 1-Stunden-Funktionscache, 12-Sekunden-Timeout und 30-Sekunden-Limit pro IP. Kartenansicht weist `© OpenStreetMap-Mitwirkende` und ODbL aus; Detailquellen verlinken auf den Betrieb oder den OSM-Datensatz.
+
+Der optionale Hamburg-Feed `https://comealone.app/feed/v1/city/hamburg.json` wird zusätzlich zum bestehenden zentralen Feed geladen. Ein lokaler Cache gilt 15 Minuten; bei Netzwerk-, HTTP- oder JSON-Fehlern bleibt letzter gespeicherter Feed erhalten. Eventfakten werden nur mit Original-Eventlink eingebunden, Cover nur über HTTPS. Zusammenfassungen und Coverbilder sind gemäß Feed-Dokumentation Come Alone / Meet & Mint unter CC BY 4.0 zu attribuieren. Event-Fakten oder Medien Dritter können abweichenden Bedingungen unterliegen; maßgeblich bleibt die jeweilige Quellenlizenz. Bei einem Feedfehler bleiben die bisherigen zentralen Events sichtbar und werden nicht ersetzt.

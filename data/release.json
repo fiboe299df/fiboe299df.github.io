@@ -1,6 +1,6 @@
 {
-  "release": "20261202-r79",
-  "serviceWorker": "v51",
+  "release": "20261202-r80",
+  "serviceWorker": "v52",
   "assets": {
     "guide-form-controls.js": "guide-form-controls-20261202-r79.js",
     "Cafes-dZ7G8YPa.js": "Cafes-dZ7G8YPa-20261202-r79.js",
@@ -10,15 +10,15 @@
     "Home-DKklGiRd.js": "Home-DKklGiRd-20261202-r79.js",
     "InfoBar-BF1CvJuH.js": "InfoBar-BF1CvJuH-20261202-r79.js",
     "InteractiveMap-B98wEXTK.css": "InteractiveMap-B98wEXTK-20261201-r65.css",
-    "InteractiveMap-Prb33iW8.js": "InteractiveMap-Prb33iW8-20261202-r79.js",
-    "MapPage-CkuufOui.js": "MapPage-CkuufOui-20261202-r79.js",
+    "InteractiveMap-Prb33iW8.js": "InteractiveMap-Prb33iW8-20261202-r80.js",
+    "MapPage-CkuufOui.js": "MapPage-CkuufOui-20261202-r80.js",
     "MapPage-DbjA3-6G.css": "MapPage-DbjA3-6G-20261201-r65.css",
     "MapPanel-D7s4vhZP.js": "MapPanel-D7s4vhZP-20261202-r79.js",
     "NotFound-Dt1eoI-K.js": "NotFound-Dt1eoI-K-20261202-r79.js",
     "PlaceDetail-DHJaZg21.css": "PlaceDetail-DHJaZg21-20261201-r65.css",
     "PlaceDetail-DKu90Hmb.js": "PlaceDetail-DKu90Hmb-20261202-r79.js",
     "RatingStars-W-Xhp9oB.js": "RatingStars-W-Xhp9oB-20261202-r79.js",
-    "Reservation-Ba7vGCXa.js": "Reservation-Ba7vGCXa-20261202-r79.js",
+    "Reservation-Ba7vGCXa.js": "Reservation-Ba7vGCXa-20261202-r80.js",
     "Restaurants-BDZdGwWU.js": "Restaurants-BDZdGwWU-20261202-r79.js",
     "ar-GWOi1DW4.js": "ar-GWOi1DW4-20261201-r65.js",
     "check-M0u0DMIA.js": "check-M0u0DMIA-20261202-r79.js",
@@ -49,7 +49,7 @@
     "guide-supabase-events.js": "guide-supabase-events-20261201-r65.js",
     "hr-4BrNRqrl.js": "hr-4BrNRqrl-20261201-r65.js",
     "index-D37EO5Ka.js": "index-D37EO5Ka-20261202-r79.js",
-    "index-DAZLcMxk.js": "index-DAZLcMxk-20261202-r79.js",
+    "index-DAZLcMxk.js": "index-DAZLcMxk-20261202-r80.js",
     "index-Dn0eLxP1.css": "index-Dn0eLxP1-20261201-r65.css",
     "it-DQ75smmz.js": "it-DQ75smmz-20261201-r65.js",
     "ja--OJ1oSTB.js": "ja--OJ1oSTB-20261201-r65.js",
@@ -70,6 +70,8 @@
     "guide-events-compact.css": "guide-events-compact-20261201-r65.css",
     "guide-map-compact.css": "guide-map-compact-20261201-r65.css",
     "guide-booking-compact.css": "guide-booking-compact-20261201-r65.css",
-    "core-DAZLcMxk.js": "core-DAZLcMxk-20261202-r79b.js"
+    "core-DAZLcMxk.js": "core-DAZLcMxk-20261202-r79b.js",
+    "guide-comealone.js": "guide-comealone-20261202-r80.js",
+    "guide-ui-r80.css": "guide-ui-r80.css"
   }
 }
