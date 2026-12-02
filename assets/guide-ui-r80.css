@@ -1,7 +1,7 @@
 /* r80: category marker colors, readable source note, and reservation controls. */
-.map-engine-legend .map-legend-dot.is-restaurant,.map-page-legend .map-legend-dot.is-restaurant{background:#003399!important}
-.map-engine-legend .map-legend-dot.is-cafe,.map-page-legend .map-legend-dot.is-cafe{background:#B36B00!important}
-.map-engine-legend .map-legend-dot.is-event,.map-page-legend .map-legend-dot.is-event{background:#9A2C4E!important}
+.map-engine-legend .map-legend-dot.is-restaurant,.map-page-legend .map-legend-dot.is-restaurant{background:#005CA9!important;border:1.5px solid #ffffff!important}
+.map-engine-legend .map-legend-dot.is-cafe,.map-page-legend .map-legend-dot.is-cafe{background:#0091FF!important;border:1.5px solid #ffffff!important}
+.map-engine-legend .map-legend-dot.is-event,.map-page-legend .map-legend-dot.is-event{background:#0A2540!important;border:1.5px solid #ffffff!important}
 .atlas-osm-credit{display:block;margin:.35rem .6rem;color:var(--muted,#65748a);font-size:.72rem;line-height:1.4}
 .wizard-progress-track{height:12px!important;border:1px solid rgba(255,255,255,.42)!important;border-radius:999px!important;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(10,38,76,.24))!important;box-shadow:inset 0 2px 5px rgba(0,20,55,.24),0 5px 16px rgba(0,35,92,.15)!important;overflow:hidden}
 .wizard-progress-track>span{border-radius:inherit;background:linear-gradient(110deg,#69a8ff,#fff 48%,#1b76e6 68%,#003399)!important;box-shadow:0 2px 9px rgba(0,51,153,.45),inset 0 1px 2px rgba(255,255,255,.75)!important;transition:width .35s ease}
