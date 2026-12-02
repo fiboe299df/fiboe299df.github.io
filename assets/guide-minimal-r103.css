@@ -1,0 +1,87 @@
+/* r103: restrained content hierarchy, explicit price provenance and offline clarity. */
+
+.home-recommendation-list > :nth-child(n + 4),
+.home-recommendations > .home-recommendation:nth-of-type(n + 4) {
+  display: none !important;
+}
+
+.home-recommendations {
+  margin-top: 24px !important;
+}
+
+.home-recommendations .home-recommendation,
+.hsev-page .hsev-card-minimal {
+  box-shadow: none !important;
+}
+
+.hsev-page .hsev-card-minimal .hsev-card-image {
+  width: 64px !important;
+  height: 64px !important;
+}
+
+.hsev-page .hsev-card-minimal .hsev-card-category {
+  margin-bottom: 2px !important;
+  font-size: 11px !important;
+  letter-spacing: .035em;
+  opacity: .78;
+}
+
+.hsev-page .hsev-card-minimal .hsev-card-footer {
+  align-items: end !important;
+  gap: 8px 12px !important;
+}
+
+.hsev-page .hsev-price-block {
+  display: inline-flex;
+  flex: 1 1 150px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.hsev-page .hsev-price-block .hsev-price {
+  color: var(--guide-text) !important;
+  font-weight: 650 !important;
+}
+
+.hsev-page .hsev-price-status {
+  color: var(--guide-muted);
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.hsev-page .hsev-price-needs-check .hsev-price {
+  color: var(--guide-muted) !important;
+  font-weight: 500 !important;
+}
+
+.hsev-page .hsev-card-details {
+  white-space: nowrap;
+}
+
+.hsev-page .hsev-card-credit {
+  flex-basis: 100%;
+  width: fit-content;
+  font-size: 11px !important;
+  opacity: .8;
+}
+
+.offline-banner {
+  font-weight: 650;
+}
+
+@media (max-width: 640px) {
+  .home-recommendations {
+    margin-top: 20px !important;
+  }
+
+  .hsev-page .hsev-card-minimal .hsev-card-image {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .hsev-page .hsev-card-details {
+    min-height: 44px;
+  }
+}

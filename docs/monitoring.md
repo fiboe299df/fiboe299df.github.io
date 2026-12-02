@@ -10,7 +10,7 @@ GitHub-Zeitpläne laufen auf dem Default-Branch und können bei hoher Last versp
 
 Quellen: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows und https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs (gelesen 01.12.2026).
 
-Offline können Einstieg und bereits besuchte Code-/Bildinhalte sowie die lokalen Stadtteilgrenzen verfügbar sein. Bilder werden auf 64, Code-/Shell-Einträge auf 180, feste Datendateien auf 12 Cache-Einträge begrenzt. Fremde Vektorkacheln, Live-Events und Anbieterformulare werden nicht pauschal offline gespeichert. Ein Cache ist keine Aktualitäts- oder Vollständigkeitsgarantie.
+Offline werden Einstieg, Restaurants, Cafés, Events, Reservierung und Karte als App-Shell vorgeladen. Bereits besuchte Code-/Bildinhalte sowie die lokalen Stadtteilgrenzen bleiben ebenfalls verfügbar. Bilder werden auf 64, Code-/Shell-Einträge auf 180, feste Datendateien auf 12 Cache-Einträge begrenzt. Fremde Vektorkacheln, Live-Events und Anbieterformulare werden nicht pauschal offline gespeichert. Auf der Kartenseite weist der Guide deshalb ausdrücklich darauf hin, dass die Basiskarte offline nicht verfügbar ist; die lokale Ortsliste bleibt nutzbar. Ein Cache ist keine Aktualitäts- oder Vollständigkeitsgarantie.
 
 ## Halbstündlicher zentraler Event-Refresh
 

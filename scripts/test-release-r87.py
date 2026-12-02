@@ -19,9 +19,11 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v60", "Manifest service worker")
+check(manifest["serviceWorker"] == "v61", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v60-shell" in sw and "v60-data" in sw, "Cache invalidation")
+check("v61-shell" in sw and "v61-data" in sw, "Cache invalidation")
+for route in ('"/restaurants/"', '"/cafes/"', '"/events/"', '"/reservieren/"', '"/karte/"'):
+    check(route in sw, f"Offline app shell: {route}")
 entries = set()
 for route in ("", "restaurants/", "cafes/", "events/", "reservieren/", "karte/", "404.html"):
     path = ROOT / (route if route.endswith(".html") else route + "index.html")
@@ -29,6 +31,7 @@ for route in ("", "restaurants/", "cafes/", "events/", "reservieren/", "karte/",
     entry = re.search(r'<script[^>]+src="/assets/([^"]+)"', html)[1]
     entries.add(entry)
     check("guide-system-r87.css" in html, f"Styles on {route}")
+    check("guide-minimal-r103.css" in html, f"Minimal release styles on {route}")
     check("hsv-corporate-design.css" not in html, f"No competing corporate overrides on {route}")
 check(entries == {"index-DAZLcMxk-guide-r87.js"}, "One HTML entry")
 
@@ -61,7 +64,8 @@ check("hsevJsx(MinimalEventCard" in events, "Shared compact card used")
 card = (ASSETS / "guide-event-card-built-r87.js").read_text()
 for contract in ("onOpenEvent(event)", "onToggleFavorite('event', event.id)", "'aria-pressed': saved",
                  "onError: () => setFailedImage", "image.credit", "event.sourceLabel",
-                 "safeEventUrl(event.sourceUrl)", "Preis nicht angegeben"):
+                 "safeEventUrl(event.sourceUrl)", "Preis nicht angegeben", "hsev-price-status",
+                 "Beim Veranstalter prüfen", "Details & Tickets"):
     check(contract in card, f"Event card contract: {contract}")
 check("loading: 'lazy'" not in card, "Visible card images are eager")
 map_name = next(name for name in modules if name.startswith("InteractiveMap-"))
@@ -73,6 +77,8 @@ check("Karte erneut laden" in engine, "Map retry retained")
 check("Standortfreigabe" in engine, "Location consent retained")
 check("hsv-guide-favorites-v1" in entry_text, "Existing local favourites retained")
 check('className:"seasonal-hat"' in entry_text, "Christmas hat retained")
+check('Q?"Offline · Basiskarte nicht verfügbar, Ortsliste bleibt nutzbar"' in entry_text,
+      "Map-specific offline fallback")
 detail = (ASSETS / next(name for name in modules if name.startswith("PlaceDetail-"))).read_text()
 check("Nach unten wischen für weitere Infos" in detail, "Menu label")
 css = (ASSETS / "guide-system-r87.css").read_text()
@@ -80,6 +86,12 @@ for contract in ("repeat(2, minmax(0, 1fr))", "@media (max-width: 799px)",
                  "prefers-reduced-motion", "--guide-target: 44px", "--guide-muted:",
                  ".hsev-card-minimal", ".home-recommendation"):
     check(contract in css, f"Layout contract: {contract}")
+minimal_css = (ASSETS / "guide-minimal-r103.css").read_text()
+for contract in (".hsev-price-status", ".hsev-price-needs-check", "nth-child(n + 4)",
+                 ".hsev-card-details", "@media (max-width: 640px)"):
+    check(contract in minimal_css, f"Minimal layout contract: {contract}")
+check('store(SHELL_CACHE, path, response.clone())' in sw, "Navigation cached by route")
+check('caches.match(request, { ignoreSearch: true })' in sw, "Offline route fallback")
 
 # Execute the actual theme module with blocked and normal storage and media changes.
 theme_tests = r"""

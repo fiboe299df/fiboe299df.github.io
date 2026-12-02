@@ -1,9 +1,12 @@
 const CACHE_PREFIX = "hsv-player-guide-intern-";
-const SHELL_CACHE = `${CACHE_PREFIX}v60-shell`;
-const IMAGE_CACHE = `${CACHE_PREFIX}v60-images`;
-const DATA_CACHE = `${CACHE_PREFIX}v60-data`;
+const SHELL_CACHE = `${CACHE_PREFIX}v61-shell`;
+const IMAGE_CACHE = `${CACHE_PREFIX}v61-images`;
+const DATA_CACHE = `${CACHE_PREFIX}v61-data`;
 const ACTIVE_CACHES = [SHELL_CACHE, IMAGE_CACHE, DATA_CACHE];
-const APP_SHELL = ["/", "/manifest.webmanifest", "/pwa-icon-192.png", "/pwa-icon-512.png"];
+const APP_SHELL = [
+  "/", "/restaurants/", "/cafes/", "/events/", "/reservieren/", "/karte/",
+  "/manifest.webmanifest", "/pwa-icon-192.png", "/pwa-icon-512.png"
+];
 const LIMITS = { [SHELL_CACHE]: 180, [IMAGE_CACHE]: 64, [DATA_CACHE]: 12 };
 
 async function store(cacheName, request, response) {
@@ -60,10 +63,13 @@ self.addEventListener("fetch", (event) => {
     event.respondWith((async () => {
       try {
         const response = await fetch(request);
-        if (response.ok) event.waitUntil(store(SHELL_CACHE, "/", response.clone()));
+        if (response.ok) event.waitUntil(store(SHELL_CACHE, path, response.clone()));
         return response;
       } catch {
-        return await caches.match("/") || new Response("Der Guide ist offline noch nicht gespeichert.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+        return await caches.match(request, { ignoreSearch: true })
+          || await caches.match(path)
+          || await caches.match("/")
+          || new Response("Der Guide ist offline noch nicht gespeichert.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }
     })());
     return;

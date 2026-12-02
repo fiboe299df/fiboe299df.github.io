@@ -11,6 +11,11 @@ export function MinimalEventCard({
   const sourceUrl = safeEventUrl(event.sourceUrl);
   const place = [event.venue, event.district].filter(Boolean).join(' · ') || 'Ort nicht angegeben';
   const date = event.dateISO === today ? 'Heute' : displayDate(event.dateISO);
+  const price = priceText(event).replace('Preis unbekannt', 'Preis nicht angegeben');
+  const priceNeedsCheck = /preis (?:nicht angegeben|beim veranstalter)/i.test(price);
+  const priceStatus = priceNeedsCheck
+    ? 'Beim Veranstalter prüfen'
+    : event.isFree ? 'Offizielle Quellenangabe' : 'Preis aus Originalquelle';
   return j.jsxs('article', {
     className: 'hsev-card hsev-card-minimal',
     children: [
@@ -59,9 +64,13 @@ export function MinimalEventCard({
       j.jsxs('div', {
         className: 'hsev-card-footer',
         children: [
-          j.jsx('span', {
-            className: 'hsev-price',
-            children: priceText(event).replace('Preis unbekannt', 'Preis nicht angegeben')
+          j.jsxs('span', {
+            className: `hsev-price-block${priceNeedsCheck ? ' hsev-price-needs-check' : ''}`,
+            'aria-label': `${price}. ${priceStatus}.`,
+            children: [
+              j.jsx('span', { className: 'hsev-price', children: price }),
+              j.jsx('small', { className: 'hsev-price-status', children: priceStatus })
+            ]
           }),
           j.jsx('button', {
             type: 'button', className: 'hsev-card-details',
@@ -69,7 +78,7 @@ export function MinimalEventCard({
             'aria-label': `Details zu ${event.title || 'diesem Event'}`,
             onClick: () => onOpenEvent(event),
             children: j.jsxs(j.Fragment, {
-              children: ['Details', j.jsx(Icon, { name: 'arrow', size: 16 })]
+              children: ['Details & Tickets', j.jsx(Icon, { name: 'arrow', size: 16 })]
             })
           }),
           sourceUrl && j.jsxs('a', {
