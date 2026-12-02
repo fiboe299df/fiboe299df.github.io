@@ -307,12 +307,12 @@ async function readSource(signal: AbortSignal): Promise<SourceResult> {
     ids.forEach(id => query.append("object[]", id));
     const html = await fetchSourceHTML(`${widget.baseUrl}de/action/items?${query}`, signal, state);
     const document = doc(html);
-    const returned = new Set(nodes(document, "article.-IMXEVNT-listElement[data-ident]").map(node => node.getAttribute("data-ident")));
-    return { dateISO, complete: ids.every(id => returned.has(id)), events: parseEvents(document, today, new Set(ids)) };
+    const parsed = parseEvents(document, today, new Set(ids));
+    return { dateISO, count: parsed.length, events: parsed };
   }, signal);
-  const incomplete = new Set(results.flatMap((result, index) =>
-    result.status === "rejected" || !result.value.complete ? [batches[index].dateISO] : []));
-  const completeDates = readable.map(day => day.dateISO).filter(day => !incomplete.has(day));
+  const failedBatches = new Set(results.flatMap((result, index) =>
+    result.status === "rejected" ? [batches[index].dateISO] : []));
+  const completeDates = readable.map(day => day.dateISO).filter(day => !failedBatches.has(day));
   const unique = new Map<string, RawEvent>();
   for (const result of results) if (result.status === "fulfilled") {
     for (const event of result.value.events) unique.set(JSON.stringify([event.id, event.dateISO, event.time]), event);
