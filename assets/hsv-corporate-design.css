@@ -1,13 +1,19 @@
 /* ==========================================================================
-   HSV CORPORATE DESIGN SYSTEM – PREMIUM EDITION
+   HSV CORPORATE DESIGN SYSTEM – PREMIUM EDITION (v2.0)
    Offizielles Digital-Designsystem für den HSV Spieler- & Hamburg-Guide
-   Farben: HSV Core Blue (#005CA9), Deep Navy (#10243B), Midnight (#0A1421)
+   Farben: 
+     - HSV Core Blue (#005CA9)
+     - HSV Sky / Ice Blue (#0091FF)
+     - HSV Deep Midnight Navy (#0A2540 / #10243B)
+     - HSV Stadium Dark Mode (#0A1421 / #132A40)
    Stilrichtung: Premium Luxury · Modern Sports · Glassmorphism · WCAG 2.2 AA
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700;800&family=Roboto+Slab:wght@600;700&display=swap');
 
-/* --- 1. DESIGN TOKENS (LIGHT & DEFAULT) --- */
+/* ==========================================================================
+   1. DESIGN TOKENS (LIGHT & DEFAULT)
+   ========================================================================== */
 :root,
 html[data-theme="light"],
 .guide-root[data-theme="light"],
@@ -16,7 +22,10 @@ html[data-theme="light"],
   --hsv-blue: #005CA9;
   --hsv-blue-hover: #004B8A;
   --hsv-blue-subtle: #DCEAF5;
+  --hsv-blue-cyan: #0091FF;
   --hsv-navy-deep: #10243B;
+  --hsv-navy-midnight: #0A2540;
+  --hsv-steel-blue: #193B5B;
   --hsv-black: #080B10;
   --hsv-white: #FFFFFF;
   --hsv-hanse-red: #DA251D;
@@ -25,31 +34,31 @@ html[data-theme="light"],
   /* App Theme Variables: Light Mode */
   --bg: #F1F5F9;
   --bg-2: #E2E8F0;
-  --surface: rgba(255, 255, 255, 0.88);
+  --surface: rgba(255, 255, 255, 0.90);
   --surface-solid: #FFFFFF;
   --surface-soft: rgba(241, 245, 249, 0.85);
-  --topbar: rgba(255, 255, 255, 0.92);
+  --topbar: rgba(255, 255, 255, 0.94);
   --text: #10243B;
   --muted: #52677B;
   --line: rgba(16, 36, 59, 0.12);
   --line-strong: rgba(16, 36, 59, 0.22);
-  
+
   --blue: #005CA9;
   --blue-deep: #10243B;
-  --blue-bright: #006ecb;
+  --blue-bright: #0077D6;
   --blue-soft: #DCEAF5;
   --blue-softer: #EDF5FB;
   --on-blue: #FFFFFF;
-  
+
   --success: #10B981;
   --danger: #DA251D;
   --rating-gold: #F59E0B;
   --rating-gold-deep: #D97706;
   --rating-glow: rgba(245, 158, 11, 0.20);
-  
+
   --focus-ring: #005CA9;
-  --focus-ring-soft: rgba(0, 92, 169, 0.18);
-  
+  --focus-ring-soft: rgba(0, 92, 169, 0.20);
+
   --shadow: 0 20px 40px -15px rgba(16, 36, 59, 0.10), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
   --shadow-sm: 0 8px 20px -8px rgba(16, 36, 59, 0.08), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
   --shadow-card: 0 10px 30px -10px rgba(16, 36, 59, 0.08), 0 1px 0 rgba(255, 255, 255, 0.95) inset;
@@ -57,200 +66,384 @@ html[data-theme="light"],
   --radius: 18px;
 }
 
-/* --- 2. DESIGN TOKENS (DARK MODE) --- */
+/* ==========================================================================
+   2. DESIGN TOKENS (DARK MODE)
+   ========================================================================== */
 html[data-theme="dark"],
 .guide-root[data-theme="dark"],
 .app-frame[data-theme="dark"] {
   --bg: #0A1421;
   --bg-2: #10243B;
-  --surface: rgba(19, 42, 64, 0.72);
+  --surface: rgba(19, 42, 64, 0.75);
   --surface-solid: #132A40;
   --surface-soft: rgba(25, 59, 91, 0.65);
-  --topbar: rgba(10, 20, 33, 0.92);
+  --topbar: rgba(10, 20, 33, 0.94);
   --text: #FFFFFF;
   --muted: #8EA9BF;
   --line: rgba(220, 234, 245, 0.14);
-  --line-strong: rgba(220, 234, 245, 0.24);
-  
+  --line-strong: rgba(220, 234, 245, 0.25);
+
   --blue: #005CA9;
   --blue-deep: #132A40;
   --blue-bright: #388de0;
   --blue-soft: rgba(0, 92, 169, 0.25);
   --blue-softer: rgba(0, 92, 169, 0.15);
   --on-blue: #FFFFFF;
-  
-  --success: #10B981;
-  --danger: #EF4444;
+
+  --success: #34D399;
+  --danger: #F87171;
   --rating-gold: #FBBF24;
   --rating-gold-deep: #F59E0B;
   --rating-glow: rgba(251, 191, 36, 0.22);
-  
-  --focus-ring: #388de0;
-  --focus-ring-soft: rgba(56, 141, 224, 0.25);
-  
-  --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(220, 234, 245, 0.08) inset;
-  --shadow-sm: 0 12px 28px -14px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(220, 234, 245, 0.06) inset;
-  --shadow-card: 0 12px 36px -12px rgba(0, 0, 0, 0.80), 0 1px 0 rgba(220, 234, 245, 0.12) inset;
-  --shadow-action: 0 14px 28px -10px rgba(0, 92, 169, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+  --focus-ring: #60A5FA;
+  --focus-ring-soft: rgba(96, 165, 250, 0.28);
+
+  --shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.50), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  --shadow-sm: 0 8px 24px -8px rgba(0, 0, 0, 0.40), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --shadow-card: 0 14px 34px -10px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  --shadow-action: 0 12px 28px -8px rgba(0, 92, 169, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.20);
 }
 
-/* --- 3. PREMIUM TYPOGRAFIE --- */
-h1, h2, h3,
-.hero-card h2,
-.hero-card-label,
-.home-search-card h2,
-.brand-tagline,
-.eyebrow,
-.event-day-badge,
-.hero-badge {
-  font-family: 'Roboto Condensed', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  letter-spacing: -0.015em;
-}
-
-h1, .hero-card h2 {
+/* ==========================================================================
+   3. TYPOGRAFIE-HARMONISIERUNG
+   ========================================================================== */
+h1, h2, h3, .brand-title, .hero-title, .section-title, .atlas-heading h1 {
+  font-family: 'Roboto Condensed', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  letter-spacing: -0.025em;
   font-weight: 700;
-  text-transform: none;
 }
 
-/* --- 4. GLASSMORPHISM CARDS & PANELS --- */
-.hero-card,
-.home-search-card,
-.home-map-card,
+/* ==========================================================================
+   4. KACHELN & CARDS: VERSCHIEDENE HSV-BLAUTÖNE (HELL & DUNKEL)
+   ========================================================================== */
+/* Basis-Glassmorphism für alle Kacheln */
 .new-place-card,
-.access-card,
-.menu-external-card,
+.event-tile,
 .home-area-card,
-.filter-menu-popover,
-.atlas-suggestion-dialog {
-  border-radius: var(--radius, 18px) !important;
+.home-map-card,
+.home-search-card,
+.atlas-result,
+.place-card,
+.card,
+.access-card,
+.menu-external-card {
+  border-radius: 18px !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.22s ease, 
+              background 0.22s ease !important;
 }
 
-html[data-theme="dark"] :is(.hero-card, .home-search-card, .home-map-card, .new-place-card, .access-card, .home-area-card) {
-  background: rgba(19, 42, 64, 0.72) !important;
-  border: 1px solid rgba(220, 234, 245, 0.14) !important;
-  box-shadow: 0 14px 35px -10px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(220, 234, 245, 0.1) inset !important;
+/* --- LIGHT MODE: 4 Nuancierte HSV-Blautöne im Rhythmus --- */
+html[data-theme="light"] .new-place-card:nth-child(4n+1),
+html[data-theme="light"] .event-tile:nth-child(4n+1),
+html[data-theme="light"] .home-area-card:nth-child(4n+1),
+html[data-theme="light"] .atlas-result:nth-child(4n+1),
+html[data-theme="light"] .card:nth-child(4n+1) {
+  /* Ton 1: HSV Royal Classic */
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(228, 240, 252, 0.88)) !important;
+  border: 1px solid rgba(0, 92, 169, 0.22) !important;
+  box-shadow: 0 10px 28px -10px rgba(0, 92, 169, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 
-html[data-theme="dark"] :is(.hero-card, .home-search-card, .home-map-card, .new-place-card, .home-area-card):hover {
-  border-color: rgba(0, 92, 169, 0.5) !important;
-  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 92, 169, 0.25), 0 1px 0 rgba(220, 234, 245, 0.15) inset !important;
+html[data-theme="light"] .new-place-card:nth-child(4n+2),
+html[data-theme="light"] .event-tile:nth-child(4n+2),
+html[data-theme="light"] .home-area-card:nth-child(4n+2),
+html[data-theme="light"] .atlas-result:nth-child(4n+2),
+html[data-theme="light"] .card:nth-child(4n+2) {
+  /* Ton 2: HSV Cyan Sky Ice */
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(220, 244, 255, 0.88)) !important;
+  border: 1px solid rgba(0, 145, 255, 0.22) !important;
+  box-shadow: 0 10px 28px -10px rgba(0, 145, 255, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 
-html[data-theme="light"] :is(.hero-card, .home-search-card, .home-map-card, .new-place-card, .access-card, .home-area-card) {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border: 1px solid rgba(16, 36, 59, 0.12) !important;
-  box-shadow: 0 10px 30px -10px rgba(16, 36, 59, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset !important;
+html[data-theme="light"] .new-place-card:nth-child(4n+3),
+html[data-theme="light"] .event-tile:nth-child(4n+3),
+html[data-theme="light"] .home-area-card:nth-child(4n+3),
+html[data-theme="light"] .atlas-result:nth-child(4n+3),
+html[data-theme="light"] .card:nth-child(4n+3) {
+  /* Ton 3: HSV Steel Ocean */
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(226, 237, 248, 0.88)) !important;
+  border: 1px solid rgba(25, 59, 91, 0.20) !important;
+  box-shadow: 0 10px 28px -10px rgba(25, 59, 91, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 
-html[data-theme="light"] :is(.hero-card, .home-search-card, .home-map-card, .new-place-card, .home-area-card):hover {
-  border-color: rgba(0, 92, 169, 0.4) !important;
-  box-shadow: 0 16px 36px -10px rgba(0, 92, 169, 0.15), 0 1px 0 rgba(255, 255, 255, 1) inset !important;
+html[data-theme="light"] .new-place-card:nth-child(4n+4),
+html[data-theme="light"] .event-tile:nth-child(4n+4),
+html[data-theme="light"] .home-area-card:nth-child(4n+4),
+html[data-theme="light"] .atlas-result:nth-child(4n+4),
+html[data-theme="light"] .card:nth-child(4n+4) {
+  /* Ton 4: HSV Deep Navy Subtle */
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(216, 232, 250, 0.88)) !important;
+  border: 1px solid rgba(16, 36, 59, 0.22) !important;
+  box-shadow: 0 10px 28px -10px rgba(16, 36, 59, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 
-/* --- 5. BUTTONS & ACTIONS (HSV CORE BLUE) --- */
-.atlas-button.atlas-primary,
+/* --- DARK MODE: 4 Nuancierte HSV-Blautöne im Rhythmus --- */
+html[data-theme="dark"] .new-place-card:nth-child(4n+1),
+html[data-theme="dark"] .event-tile:nth-child(4n+1),
+html[data-theme="dark"] .home-area-card:nth-child(4n+1),
+html[data-theme="dark"] .atlas-result:nth-child(4n+1),
+html[data-theme="dark"] .card:nth-child(4n+1) {
+  /* Ton 1: HSV Deep Royal Night */
+  background: linear-gradient(155deg, rgba(16, 36, 59, 0.85), rgba(10, 22, 38, 0.90)) !important;
+  border: 1px solid rgba(0, 92, 169, 0.40) !important;
+  box-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+}
+
+html[data-theme="dark"] .new-place-card:nth-child(4n+2),
+html[data-theme="dark"] .event-tile:nth-child(4n+2),
+html[data-theme="dark"] .home-area-card:nth-child(4n+2),
+html[data-theme="dark"] .atlas-result:nth-child(4n+2),
+html[data-theme="dark"] .card:nth-child(4n+2) {
+  /* Ton 2: HSV Cyan Midnight Glow */
+  background: linear-gradient(155deg, rgba(10, 38, 64, 0.85), rgba(7, 24, 44, 0.90)) !important;
+  border: 1px solid rgba(0, 145, 255, 0.38) !important;
+  box-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(0, 145, 255, 0.15) !important;
+}
+
+html[data-theme="dark"] .new-place-card:nth-child(4n+3),
+html[data-theme="dark"] .event-tile:nth-child(4n+3),
+html[data-theme="dark"] .home-area-card:nth-child(4n+3),
+html[data-theme="dark"] .atlas-result:nth-child(4n+3),
+html[data-theme="dark"] .card:nth-child(4n+3) {
+  /* Ton 3: HSV Stadium Steel Navy */
+  background: linear-gradient(155deg, rgba(20, 42, 65, 0.85), rgba(12, 26, 42, 0.90)) !important;
+  border: 1px solid rgba(142, 169, 191, 0.32) !important;
+  box-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-theme="dark"] .new-place-card:nth-child(4n+4),
+html[data-theme="dark"] .event-tile:nth-child(4n+4),
+html[data-theme="dark"] .home-area-card:nth-child(4n+4),
+html[data-theme="dark"] .atlas-result:nth-child(4n+4),
+html[data-theme="dark"] .card:nth-child(4n+4) {
+  /* Ton 4: HSV Ultra Midnight Stadium */
+  background: linear-gradient(155deg, rgba(12, 28, 48, 0.90), rgba(6, 14, 25, 0.95)) !important;
+  border: 1px solid rgba(56, 141, 224, 0.35) !important;
+  box-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Hover-Effekt für alle Kacheln */
+.new-place-card:hover,
+.event-tile:hover,
+.home-area-card:hover,
+.atlas-result:hover,
+.card:hover {
+  transform: translateY(-3px) !important;
+  border-color: #005CA9 !important;
+  box-shadow: 0 18px 40px -12px rgba(0, 92, 169, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+}
+
+html[data-theme="dark"] .new-place-card:hover,
+html[data-theme="dark"] .event-tile:hover,
+html[data-theme="dark"] .home-area-card:hover,
+html[data-theme="dark"] .atlas-result:hover,
+html[data-theme="dark"] .card:hover {
+  border-color: #388de0 !important;
+  box-shadow: 0 18px 45px -10px rgba(0, 92, 169, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+
+/* ==========================================================================
+   5. ALLE BUTTONS: KONSISTENTE ABSTÄNDE & TOUCH-LAYOUT
+   ========================================================================== */
+/* Alle Action- und Button-Container mit sauberem Gap */
+.atlas-tools,
+.atlas-heading,
+.atlas-category-chips,
+.atlas-detail-primary-actions,
+.atlas-detail-secondary-actions,
+.form-actions,
+.detail-actions,
+.hero-actions,
+.map-actions,
+.map-explorer-actions,
+.map-mobile-card-actions,
+.map-page-detail-actions,
+.menu-frame-actions,
+.menu-inline-actions,
+.not-found-actions,
+.reservation-form-actions,
+.reservation-item-actions,
+.reservation-picked-actions,
+.reservation-success-actions,
+.featured-event-actions,
+.wizard-actions,
+.dialog-actions,
+.button-group,
+.button-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  align-items: center !important;
+}
+
+/* Freistehende nebeneinanderliegende Buttons */
+button + button,
+a.button-primary + a.button-secondary,
+a.button-secondary + a.button-primary,
+.atlas-button + .atlas-button,
+.button-primary + .button-secondary,
+.button-secondary + .button-primary {
+  margin-left: 12px;
+}
+
+/* In Flexbox-Containern mit gap Margin zurücksetzen gegen Doppel-Abstand */
+:is([style*="display: flex"], [style*="display:flex"], [class*="actions"], [class*="group"], [class*="chips"]) > button + button,
+:is([style*="display: flex"], [style*="display:flex"], [class*="actions"], [class*="group"], [class*="chips"]) > a + a,
+:is([style*="display: flex"], [style*="display:flex"], [class*="actions"], [class*="group"], [class*="chips"]) > .atlas-button + .atlas-button {
+  margin-left: 0 !important;
+}
+
+/* Button Basis-Design & Radius */
+.button-primary,
+.button-secondary,
+.atlas-button,
 .atlas-primary,
-button.is-primary,
-.btn-primary,
-.primary-button,
-a.atlas-button.atlas-primary {
-  background: #005CA9 !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+button[type="submit"],
+.btn-primary {
   border-radius: 12px !important;
-  font-family: 'Roboto Condensed', -apple-system, sans-serif !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.02em !important;
-  box-shadow: 0 8px 20px -6px rgba(0, 92, 169, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
-  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+  font-weight: 700 !important;
+  transition: all 0.18s ease !important;
 }
 
-.atlas-button.atlas-primary:hover,
-button.is-primary:hover,
-.btn-primary:hover,
-.primary-button:hover {
-  background: #004B8A !important;
+.button-primary,
+.atlas-primary {
+  background: linear-gradient(135deg, #005CA9, #004B8A) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  box-shadow: 0 4px 14px rgba(0, 92, 169, 0.35) !important;
+}
+
+.button-primary:hover,
+.atlas-primary:hover {
+  background: linear-gradient(135deg, #006ecb, #005CA9) !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 12px 26px -6px rgba(0, 92, 169, 0.65), 0 0 20px rgba(0, 92, 169, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 6px 20px rgba(0, 92, 169, 0.45) !important;
 }
 
-.atlas-button.atlas-primary:active,
-button.is-primary:active {
-  transform: translateY(1px) scale(0.98) !important;
+.button-secondary {
+  background: rgba(220, 234, 245, 0.50) !important;
+  color: #005CA9 !important;
+  border: 1px solid rgba(0, 92, 169, 0.25) !important;
 }
 
-/* Secondary & Filter Buttons */
-.filter-menu-button,
-.atlas-button:not(.atlas-primary),
-.date-today-button {
-  border-radius: 12px !important;
-  transition: all 180ms ease !important;
+html[data-theme="dark"] .button-secondary {
+  background: rgba(19, 42, 64, 0.70) !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(220, 234, 245, 0.20) !important;
 }
 
-html[data-theme="dark"] .filter-menu-button,
-html[data-theme="dark"] .atlas-button:not(.atlas-primary) {
-  background: rgba(25, 59, 91, 0.6) !important;
-  border: 1px solid rgba(220, 234, 245, 0.16) !important;
-  color: #FFFFFF !important;
+/* Wizard Stepper Abstände */
+.wizard-guest-stepper {
+  gap: 16px !important;
+}
+.wizard-guest-stepper > button {
+  margin: 0 !important;
 }
 
-html[data-theme="dark"] .filter-menu-button:hover,
-html[data-theme="dark"] .atlas-button:not(.atlas-primary):hover {
-  background: rgba(0, 92, 169, 0.35) !important;
-  border-color: rgba(0, 92, 169, 0.6) !important;
-}
-
-/* --- 6. NAVIGATION & TOPBAR --- */
-.topbar {
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border-bottom: 1px solid var(--line) !important;
-}
-
-.bottom-nav {
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border-top: 1px solid var(--line) !important;
-}
-
-/* --- 7. BADGES, TAGS & STATUS --- */
-.hero-badge,
-.detail-tags span,
-.event-day-badge,
-.menu-format-badge {
-  font-family: 'Roboto Condensed', -apple-system, sans-serif !important;
-  font-weight: 600 !important;
-  border-radius: 8px !important;
-}
-
-/* Volkspark / Matchday Live Badges */
-.badge-live,
-.badge-matchday,
-.tag-hsv-spot {
+/* ==========================================================================
+   6. KARTEN MAP: 3 VERSCHIEDENE HSV-BLAU MARKERPUNKTE
+   ========================================================================== */
+/* 1. Restaurants: HSV Core Club Blue (#005CA9) */
+.map-pin--restaurant .map-pin-dot,
+.map-legend-dot.is-restaurant,
+.map-engine-legend .map-legend-dot.is-restaurant,
+.map-page-legend .map-legend-dot.is-restaurant,
+.atlas-map-legend span:has(.is-restaurant) .map-legend-dot {
   background: #005CA9 !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(0, 92, 169, 0.45), 0 4px 10px rgba(0, 30, 80, 0.35) !important;
 }
 
-/* --- 8. FOCUS STATES (BARRIEREFREIHEIT WCAG 2.2 AA) --- */
-:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--focus-ring, #005CA9) !important;
+/* 2. Cafés: HSV Bright / Ice Cyan Blue (#0091FF) */
+.map-pin--cafe .map-pin-dot,
+.map-legend-dot.is-cafe,
+.map-engine-legend .map-legend-dot.is-cafe,
+.map-page-legend .map-legend-dot.is-cafe,
+.atlas-map-legend span:has(.is-cafe) .map-legend-dot {
+  background: #0091FF !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(0, 145, 255, 0.45), 0 4px 10px rgba(0, 30, 80, 0.35) !important;
+}
+
+/* 3. Events: HSV Midnight / Deep Stadium Navy Blue (#0A2540) */
+.map-pin--event .map-pin-dot,
+.map-legend-dot.is-event,
+.map-engine-legend .map-legend-dot.is-event,
+.map-page-legend .map-legend-dot.is-event,
+.atlas-map-legend span:has(.is-event) .map-legend-dot {
+  background: #0A2540 !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.70), 0 4px 10px rgba(0, 15, 40, 0.50) !important;
+}
+
+/* Ausgewählte Marker-Zustände */
+.map-pin.is-selected .map-pin-dot {
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #005CA9, 0 8px 18px rgba(0, 20, 60, 0.45) !important;
+}
+.map-pin--cafe.is-selected .map-pin-dot {
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #0091FF, 0 8px 18px rgba(0, 20, 60, 0.45) !important;
+}
+.map-pin--event.is-selected .map-pin-dot {
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #60A5FA, 0 8px 18px rgba(0, 20, 60, 0.45) !important;
+}
+
+/* ==========================================================================
+   7. KARTEN MAP: HINTERGRUND-FARBE FÜR HELL & DUNKEL
+   ========================================================================== */
+/* Light Mode: Sanftes HSV-Stadion-Ice */
+.app-frame[data-section="map"] .atlas,
+.app-frame[data-section="map"] .atlas .atlas-map,
+.interactive-map,
+.interactive-map-canvas,
+.maplibregl-map {
+  background: #EEF4FB !important;
+}
+
+/* Dark Mode: Tiefes HSV-Mitternachts-Navy */
+html[data-theme="dark"] .app-frame[data-section="map"] .atlas,
+html[data-theme="dark"] .app-frame[data-section="map"] .atlas .atlas-map,
+html[data-theme="dark"] .interactive-map,
+html[data-theme="dark"] .interactive-map-canvas,
+html[data-theme="dark"] .maplibregl-map {
+  background: #0A1421 !important;
+}
+
+/* Atlas Sidebar Glassmorphism */
+.app-frame[data-section="map"] .atlas .atlas-sidebar {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+html[data-theme="dark"] .app-frame[data-section="map"] .atlas .atlas-sidebar {
+  background: rgba(10, 20, 33, 0.94) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+/* Map Legende Glassmorphism */
+.app-frame[data-section="map"] .atlas .atlas-map-legend {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(0, 92, 169, 0.20) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(0, 30, 80, 0.12) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+html[data-theme="dark"] .app-frame[data-section="map"] .atlas .atlas-map-legend {
+  background: rgba(10, 20, 33, 0.92) !important;
+  border: 1px solid rgba(220, 234, 245, 0.18) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Focus & Tastatur-Nav */
+:focus-visible {
+  outline: 2px solid var(--focus-ring) !important;
   outline-offset: 2px !important;
-}
-
-/* --- 9. SUBTILES RAUTEN-AKZENT-GLOW --- */
-.home-hero::after,
-.hero-card::after {
-  content: "";
-  position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 140px;
-  height: 140px;
-  background: radial-gradient(circle, rgba(0, 92, 169, 0.18) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
 }
