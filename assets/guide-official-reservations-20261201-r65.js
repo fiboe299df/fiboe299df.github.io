@@ -170,11 +170,11 @@ function ReservationForm({formRef, selection, method, errors, formError, snapsho
         ]}),
         jsx.jsxs('div', {className: 'hsv-reservation-form__field hsv-reservation-form__field--appointment', children: [
           jsx.jsx('label', {htmlFor: fieldIds.time, children: 'Wunschzeit'}),
-          jsx.jsx(HSVTimeInput, {...accessibility('time', 'hsv-reservation-time-help'), step: 60, value: selection.time, onChange: event => onChange('time', event.target.value)}), fieldError('time')
+          jsx.jsxs(HSVSelect, {...accessibility('time', 'hsv-reservation-time-help'), value: selection.time, onChange: event => onChange('time', event.target.value), children: [jsx.jsx('option', {value: '', children: 'Zeit auswählen'}), ...Array.from({length: 59}, (_, index) => { const total = 480 + index * 15; const value = `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`; return jsx.jsx('option', {value, children: value}, value); })]}), fieldError('time')
         ]}),
         jsx.jsxs('div', {className: 'hsv-reservation-form__field hsv-reservation-form__field--appointment', children: [
           jsx.jsx('label', {htmlFor: fieldIds.guests, children: 'Personen'}),
-          jsx.jsx(HSVSelect, {...accessibility('guests'), value: selection.guests, onChange: event => onChange('guests', event.target.value), children: Array.from({length: 20}, (_, index) => jsx.jsx('option', {value: index + 1, children: index + 1}, index + 1))}), fieldError('guests')
+          jsx.jsxs('div', {className: 'hsv-reservation-guests-stepper', role: 'group', 'aria-label': 'Personenzahl einstellen', children: [jsx.jsx('button', {type: 'button', className: 'hsv-reservation-guests-stepper__button', onClick: () => onChange('guests', String(Math.max(1, Number(selection.guests) - 1))), disabled: Number(selection.guests) <= 1, 'aria-label': 'Eine Person weniger', children: '−'}), jsx.jsxs('span', {className: 'hsv-reservation-guests-stepper__value', children: [jsx.jsx('strong', {children: selection.guests}), jsx.jsx('small', {children: Number(selection.guests) === 1 ? 'Person' : 'Personen'})]}), jsx.jsx('button', {type: 'button', className: 'hsv-reservation-guests-stepper__button', onClick: () => onChange('guests', String(Math.min(20, Number(selection.guests) + 1))), disabled: Number(selection.guests) >= 20, 'aria-label': 'Eine Person mehr', children: '+'})]}), fieldError('guests')
         ]})
       ]}),
       jsx.jsx('p', {id: 'hsv-reservation-time-help', className: 'hsv-reservation-form__hint', children: 'Hamburger Ortszeit (MEZ/MESZ). Wunschzeit, keine bestätigte Verfügbarkeit.'}),

@@ -155,3 +155,25 @@ Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren
 - [x] Geöffnetes Preis-/Sterne-/Stadtteil-Dropdown auf kleinen Viewports als viewport-sicheres, fest positioniertes Filterfenster darstellen; es darf die Dokumentbreite nicht mehr vergrößern oder die Seite seitlich verschieben.
 - [x] Zwei-spaltige Auswahloptionen, ausreichende Innenabstände, sichtbare Mehrfachauswahl und gut erreichbarer Fertig-Schalter erhalten. Desktop-/Tablet-Popover unverändert kompakt lassen.
 - [x] Restaurants und Cafés bei 390 und 320 Pixeln sowie die Gesamtregression auf 1440, 820, 390 und 320 Pixeln geprüft; keine JavaScript-Fehler oder Überläufe; Service Worker auf v46 angehoben.
+
+## Menüdialog-Übersicht · r75 · 02.12.2026
+- [x] Beim Öffnen einer Menükarte 4–6 kompakte, belegte Fakten als Iconzeile anzeigen: Standort, Bewertung, Öffnungszeiten, Vorschauseiten, strukturierte Gerichte und offizielle Quelle nur bei vorhandenen Daten.
+- [x] Bei tatsächlich vertikal scrollbarerer mobiler Originalvorschau oder weiteren strukturierten Menüseiten einen dezenten, zugänglichen Hinweis „Nach unten wischen für weitere Gerichte“ unter der Karte anzeigen; bei kurzen Karten keinen dauerhaften Hinweis zeigen.
+- [x] Light-/Darkmode, Desktop, Tablet, Handy und 320-Pixel-Ansicht ohne abgeschnittene Fakten oder horizontale Überläufe prüfen; Menüwechsel, Originalkartenlink, Zurück/Schließen und Tastaturbedienung erhalten.
+- [x] Release auf 20261202-r75 und Service Worker v47 angehoben.
+
+## Startseite, Kartenmarker und Reservierungsfortschritt · r76 · 02.12.2026
+- [x] Startseite mit klarerer Hierarchie, kompakteren Einstiegen und responsiver zweispaltiger Desktop-/einspaltiger Handystruktur übersichtlicher gestalten.
+- [x] Kartenmarker farblich eindeutig nach Restaurant, Café und Event unterscheiden; Legende, Darkmode-Kontrast und vorhandene Markerlogik erhalten.
+- [x] Den vorhandenen Reservierungswizard professioneller als sichtbaren Fortschritt in drei Schritten darstellen; Validierung, externe Buchungswege und keine Verfügbarkeitszusage unverändert erhalten.
+
+## Reservierungssteuerung · r77 · 02.12.2026
+- [x] Personenzahl mit sichtbaren Minus-/Plus-Schaltflächen von 1 bis 8 steuern; vorhandene Validierung und Übergänge erhalten.
+- [x] Wunschzeit als einheitliches Dropdown mit festen 15-Minuten-Werten von 08:00 bis 22:30 darstellen; keine freien oder ungerasterten Zeiten zulassen.
+- [x] Responsive, tastaturbedienbare und Darkmode-kontrastreiche Darstellung ohne horizontale Überläufe prüfen; Service Worker auf v49 angehoben.
+
+## Release r78 – Reservierungsformular sichtbar vereinheitlicht
+- [x] Sichtbare Reservierungsroute auf gemeinsames Zeit-Dropdown mit festen 15-Minuten-Schritten von 08:00 bis 22:30 umgestellt.
+- [x] Personenanzahl als Plus-/Minus-Stepper mit Grenzen 1–8 umgesetzt.
+- [x] Bestehenden Drei-Schritte-Ablauf, Validierung und externe Buchungswege erhalten.
+- [ ] Nach Browserprüfung nach `origin/main` pushen.

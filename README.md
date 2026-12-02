@@ -105,3 +105,15 @@ Die Restaurant- und Café-Filter stehen nun in einer gemeinsamen, kompakt hervor
 
 ## Mobile-Dropdown-Nachtrag · Release r74 · 02.12.2026
 Das geöffnete Filter-Dropdown bleibt auf kleinen Bildschirmen nun als viewport-sicheres Filterfenster innerhalb der sichtbaren Breite und erzeugt keinen horizontalen Überlauf mehr. Die Auswahloptionen stehen kompakt zweispaltig, Mehrfachauswahl und Fertig-Schalter bleiben erhalten; Desktop und Tablet verwenden weiterhin das kompakte Popover. Die Prüfungen für Restaurants und Cafés bei 390/320 Pixeln sowie die Gesamtregression verliefen ohne JavaScript-Fehler. Der Service Worker verwendet v46.
+
+## Menüdialog-Übersicht · Release r75 · 02.12.2026
+Beim Öffnen einer Menükarte zeigt der Guide nun eine kompakte Iconzeile mit bis zu sechs tatsächlich belegten Informationen: Standort, Bewertung, Öffnungszeiten, Vorschauseiten, strukturierte Gerichte und offizielle Quelle. Unter langen mobilen Originalvorschauen beziehungsweise bei weiteren strukturierten Menüseiten erscheint nur dann der dezente Hinweis „Nach unten wischen für weitere Gerichte“. Die bestehende Menü-, Quellen-, Seitenwechsel-, Originalkarten- und Tastaturbedienung bleibt erhalten; der Service Worker verwendet v47.
+
+## Startseite, Kartenmarker und Reservierungsfortschritt · Release r76 · 02.12.2026
+Die Startseite ist klarer gegliedert und auf kleinen Bildschirmen kompakter. Kartenmarker unterscheiden Restaurants (HSV-Blau), Cafés (Amber) und Events (Bordeaux) eindeutig; die vorhandene Legende und Darkmode-Kontraste bleiben erhalten. Der Reservierungswizard zeigt seinen vorhandenen Ablauf nun als klaren professionellen Fortschritt in drei Schritten, ohne Buchungs- oder Verfügbarkeitslogik zu verändern. Der Service Worker verwendet v48.
+
+## Reservierungssteuerung · Release r77 · 02.12.2026
+Die Personenzahl wird jetzt mit klaren Minus-/Plus-Schaltflächen eingestellt. Die Wunschzeit ist ein gemeinsames Dropdown mit festen 15-Minuten-Schritten, beispielsweise 17:00, 17:15, 17:30, 17:45 und 18:00. Der Drei-Schritte-Ablauf, die externe Weiterleitung und der Hinweis auf Wunschzeiten statt Live-Verfügbarkeit bleiben unverändert; der Service Worker verwendet v49.
+
+### Release 20261202-r78
+Das sichtbare Reservierungsformular verwendet nun ein gemeinsames Zeit-Dropdown mit festen 15-Minuten-Schritten (08:00–22:30) sowie eine kompakte Personensteuerung per Minus-/Plus-Schaltflächen mit 1–8 Personen. Der Drei-Schritte-Ablauf und die bestehenden offiziellen Buchungswege bleiben erhalten.
