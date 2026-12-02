@@ -58,11 +58,18 @@
   }
 }
 
+/* Dashboard: four navigation tiles in two columns at every viewport size. */
+.home-minimal .home-area-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
 /* Tablet and desktop: compact, consistent three-column topic navigation. */
 @media (min-width: 700px) {
-  .home-area-grid,
   .hsv-topic-dashboard .hsv-topic-dashboard__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .home-area-grid,
+  .hsv-topic-dashboard .hsv-topic-dashboard__grid {
     grid-auto-rows: minmax(176px, auto) !important;
     gap: 12px !important;
   }

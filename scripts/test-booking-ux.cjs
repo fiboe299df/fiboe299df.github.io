@@ -39,6 +39,8 @@ assert.ok(css.includes('width: 36px !important'));
 assert.ok(css.includes('width: 56px !important'));
 assert.ok(css.includes('@media (min-width: 700px)'));
 assert.ok(css.includes('grid-template-columns: repeat(3, minmax(0, 1fr)) !important'));
+assert.ok(/\.home-minimal \.home-area-grid\s*\{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\) !important;/.test(css),
+  'Dashboard keeps its four tiles in two columns');
 run(`rankInput = [
   {id:'low',name:'Low',rating:{score:4.2,count:1000}},
   {id:'high',name:'High',rating:{score:4.9,count:30}},
