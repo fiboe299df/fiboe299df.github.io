@@ -1,0 +1,46 @@
+/* r95: tactile icon lift and scale feedback on touch/press. */
+.home-area-grid .home-area-card,
+.hsv-topic-dashboard .hsv-topic-dashboard__tile {
+  touch-action: manipulation;
+}
+
+.home-area-grid .home-area-icon,
+.hsv-topic-dashboard .hsv-topic-dashboard__glass {
+  transform-origin: 50% 12% !important;
+  transition:
+    transform 170ms cubic-bezier(.2, .9, .25, 1.35),
+    filter 170ms ease !important;
+  pointer-events: none;
+}
+
+.home-area-grid .home-area-card:active .home-area-icon,
+.hsv-topic-dashboard .hsv-topic-dashboard__tile:active .hsv-topic-dashboard__glass {
+  transform: translate(-50%, -10px) scale(1.08) !important;
+  filter: drop-shadow(4px 9px 8px rgba(0, 31, 70, .28));
+}
+
+@media (hover: hover) {
+  .home-area-grid .home-area-card:active .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile:active .hsv-topic-dashboard__glass {
+    transform: translate(-50%, -9px) scale(1.06) !important;
+  }
+}
+
+@media (max-width: 799px) {
+  .home-area-grid .home-area-card:active .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile:active .hsv-topic-dashboard__glass {
+    transform: translate(-50%, -8px) scale(1.1) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-area-grid .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass {
+    transition: none !important;
+  }
+
+  .home-area-grid .home-area-card:active .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile:active .hsv-topic-dashboard__glass {
+    transform: translateX(-50%) scale(1.03) !important;
+  }
+}
