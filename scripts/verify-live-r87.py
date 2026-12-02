@@ -19,7 +19,7 @@ paths += ["assets/" + name for name in manifest["moduleGraph"]]
 def check(path):
     url_path = "/" if path == "index.html" else "/" + path
     req = urllib.request.Request(
-        f"{SITE}{url_path}?guide_release=r87",
+        f"{SITE}{url_path}?guide_release=r87&verify={time.time_ns()}",
         headers={"Cache-Control": "no-cache", "User-Agent": "HSV-Guide-Release-Verification/1.0"}
     )
     try:
