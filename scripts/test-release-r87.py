@@ -19,9 +19,9 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v61", "Manifest service worker")
+check(manifest["serviceWorker"] == "v62", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v61-shell" in sw and "v61-data" in sw, "Cache invalidation")
+check("v62-shell" in sw and "v62-data" in sw, "Cache invalidation")
 for route in ('"/restaurants/"', '"/cafes/"', '"/events/"', '"/reservieren/"', '"/karte/"'):
     check(route in sw, f"Offline app shell: {route}")
 entries = set()

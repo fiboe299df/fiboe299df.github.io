@@ -22,11 +22,27 @@ export function MinimalEventCard({
       j.jsx('div', {
         className: 'hsev-card-image',
         title: showImage && image.credit ? `Bild: ${image.credit}` : undefined,
-        children: showImage ? j.jsx('img', {
-          src: image.src, alt: image.alt || '', width: 80, height: 80,
+        children: [
+          showImage ? j.jsx('img', {
+          src: image.src, alt: image.alt || '', width: 640, height: 360,
           decoding: 'async', referrerPolicy: 'no-referrer',
           onError: () => setFailedImage(image.src)
-        }) : j.jsx(Icon, { name: 'calendar', size: 28 })
+        }) : j.jsx('div', {
+          className: 'hsev-card-placeholder',
+          children: j.jsx(Icon, { name: 'calendar', size: 64 })
+        }),
+          j.jsx('span', {
+            className: 'hsev-card-glass', 'aria-hidden': true,
+            children: j.jsx(Icon, { name: 'calendar', size: 30 })
+          }),
+          j.jsx('span', {
+            className: 'hsev-card-photo-label',
+            children: showImage ? 'VERANSTALTUNGSBILD' : 'KEIN BILD VERFÜGBAR'
+          }),
+          event.dateISO === today && j.jsx('span', {
+            className: 'hsev-card-date-badge', children: 'Heute'
+          })
+        ]
       }),
       j.jsxs('div', {
         className: 'hsev-card-body',
