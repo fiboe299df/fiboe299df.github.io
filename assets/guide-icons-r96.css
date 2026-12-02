@@ -1,0 +1,34 @@
+/* r96: hook tabs visibly overflow the card's top edge, matching the reference. */
+.home-area-grid .home-area-card,
+.hsv-topic-dashboard .hsv-topic-dashboard__tile {
+  overflow: visible !important;
+}
+
+.home-area-grid .home-area-icon,
+.hsv-topic-dashboard .hsv-topic-dashboard__glass {
+  top: -32px !important;
+  background:
+    radial-gradient(ellipse 32px 28px at 88% 15%, #06395f 0 55%, #0a5386 58%, transparent 61%),
+    linear-gradient(180deg, rgba(255, 255, 255, .22) 0 2%, transparent 10%),
+    linear-gradient(180deg, #18b9ed 0%, #0798dd 45%, #0875c6 100%) !important;
+  filter: drop-shadow(3px 7px 6px rgba(0, 31, 70, .22));
+}
+
+@media (max-width: 799px) {
+  .home-area-grid .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass {
+    top: -16px !important;
+    background:
+      radial-gradient(ellipse 16px 14px at 88% 15%, #06395f 0 55%, #0a5386 58%, transparent 61%),
+      linear-gradient(180deg, rgba(255, 255, 255, .22) 0 2%, transparent 10%),
+      linear-gradient(180deg, #18b9ed 0%, #0798dd 45%, #0875c6 100%) !important;
+    filter: drop-shadow(2px 5px 4px rgba(0, 31, 70, .2));
+  }
+}
+
+@media (max-width: 380px) {
+  .home-area-grid .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass {
+    top: -14px !important;
+  }
+}
