@@ -323,10 +323,10 @@ async function readSource(signal: AbortSignal): Promise<SourceResult> {
     throw new SafeError("Aus der begrenzten Quellauswahl konnten keine passenden Hamburg-Veranstaltungen gelesen werden; das ist kein Nachweis, dass keine stattfinden.");
   }
   if (berlinDay() !== today) throw new SafeError("Während des Abrufs hat der Berliner Kalendertag gewechselt. Bitte erneut laden.");
-  return {
-    events, fetchedAt: state.lastFetchedAt, requestedDates: days, completeDates,
-    error: completeDates.length === 7 ? null : `Für ${7 - completeDates.length} von 7 Tagen ist die begrenzte Quellauswahl nicht vollständig geladen.`,
-  };
+  if (completeDates.length !== days.length) {
+    throw new SafeError(`Für ${days.length - completeDates.length} von ${days.length} Tagen ist die begrenzte Quellauswahl nicht vollständig geladen.`);
+  }
+  return { events, fetchedAt: state.lastFetchedAt, requestedDates: days, completeDates, error: null };
 }
 
 class Database {
@@ -393,9 +393,15 @@ function coverageFor(snapshot: Snapshot, fromCache: boolean): Coverage {
 }
 function needsRefresh(snapshot: Snapshot): boolean {
   const stamp = snapshot.feed?.fetched_at ? Date.parse(snapshot.feed.fetched_at) : NaN;
-  const days = snapshot.feed?.coverage?.requestedDates;
+  const coverage = snapshot.feed?.coverage;
+  const expected = requestedDays();
+  const requested = coverage?.requestedDates;
+  const complete = coverage?.completeDates;
+  const hasCurrentCoverage = Array.isArray(requested) && requested.length === expected.length &&
+    expected.every((day, index) => requested[index] === day) && Array.isArray(complete) &&
+    expected.every(day => complete.includes(day));
   return !snapshot.events.length || !Number.isFinite(stamp) || Date.now() - stamp >= FRESH_MS ||
-    !Array.isArray(days) || days[0] !== berlinDay();
+    !hasCurrentCoverage || !!snapshot.feed?.error;
 }
 function reply(snapshot: Snapshot, options: { fromCache: boolean; stale?: boolean; error?: string; status?: number }): Response {
   const coverage = coverageFor(snapshot, options.fromCache);
