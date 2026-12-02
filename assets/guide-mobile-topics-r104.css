@@ -1,0 +1,52 @@
+/* r104: mobile topic icons use a fixed top zone and can never cover the copy. */
+@media (max-width: 799px) {
+  .hsv-topic-dashboard .hsv-topic-dashboard__grid {
+    grid-auto-rows: minmax(204px, auto) !important;
+  }
+
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    height: auto !important;
+    min-height: 204px !important;
+    padding: 112px 12px 12px !important;
+  }
+
+  .hsv-topic-dashboard .hsv-topic-dashboard__thumbnail {
+    position: absolute !important;
+    inset: 12px auto auto 12px !important;
+    margin: 0 !important;
+  }
+
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass {
+    position: absolute !important;
+    inset: 12px auto auto calc(50% - 42px) !important;
+    margin: 0 !important;
+  }
+
+  .hsv-topic-dashboard .hsv-topic-dashboard__copy {
+    position: relative !important;
+    z-index: 4 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .hsv-topic-dashboard .hsv-topic-dashboard__grid {
+    grid-auto-rows: minmax(196px, auto) !important;
+  }
+
+  .hsv-topic-dashboard .hsv-topic-dashboard__tile {
+    min-height: 196px !important;
+    padding-top: 106px !important;
+  }
+
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass {
+    inset-inline-start: calc(50% - 39px) !important;
+  }
+}

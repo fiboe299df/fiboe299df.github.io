@@ -32,6 +32,7 @@ for route in ("", "restaurants/", "cafes/", "events/", "reservieren/", "karte/",
     entries.add(entry)
     check("guide-system-r87.css" in html, f"Styles on {route}")
     check("guide-minimal-r103.css" in html, f"Minimal release styles on {route}")
+    check("guide-mobile-topics-r104.css" in html, f"Mobile topic repair on {route}")
     check("hsv-corporate-design.css" not in html, f"No competing corporate overrides on {route}")
 check(entries == {"index-DAZLcMxk-guide-r87.js"}, "One HTML entry")
 
@@ -92,6 +93,11 @@ for contract in (".hsev-price-status", ".hsev-price-needs-check", "nth-child(n +
     check(contract in minimal_css, f"Minimal layout contract: {contract}")
 check('store(SHELL_CACHE, path, response.clone())' in sw, "Navigation cached by route")
 check('caches.match(request, { ignoreSearch: true })' in sw, "Offline route fallback")
+mobile_topics = (ASSETS / "guide-mobile-topics-r104.css").read_text()
+for contract in ("display: flex !important", "padding: 112px 12px 12px !important",
+                 "inset: 12px auto auto calc(50% - 42px) !important",
+                 "z-index: 4 !important", "@media (max-width: 380px)"):
+    check(contract in mobile_topics, f"Mobile topic contract: {contract}")
 
 # Execute the actual theme module with blocked and normal storage and media changes.
 theme_tests = r"""
