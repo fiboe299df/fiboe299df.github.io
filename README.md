@@ -89,3 +89,7 @@ Die Kartenansicht unterstützt nun den Darkmode auch bei Kartenfläche, Ladezust
 
 ## Kartenansicht-Nachtrag · Release r70 · 02.12.2026
 Das kompakte Symbol unten rechts auf der Karte wurde entfernt. Der Darkmode färbt nun auch den tatsächlichen MapLibre-Kartenstil dunkel ein – einschließlich Hintergrund, Wasser-, Land- und Beschriftungsflächen – statt nur das Kartenmenü zu verändern. Der Lightmode bleibt erhalten; der Service Worker verwendet v42.
+
+
+## Restaurant-/Café-Euro-Darkmode-Nachtrag · Release r71 · 02.12.2026
+Die Euro-Zeichen in den Restaurant- und Café-Übersichtskacheln erhalten im Darkmode eine dunkle, kontrastreiche Preisfläche mit heller Schrift, sichtbarem Ton-Rahmen und Schatten. Lightmode, Preiswerte, Kachelbedienung, Daten und der bestehende r65-Importgraph bleiben unverändert. Restaurants und Cafés wurden in Dark- und Lightmode bei 390 Pixeln geprüft; die responsive Regression auf 1440, 820, 390 und 320 Pixeln lief ohne Fehler oder horizontale Überläufe. Der Service Worker verwendet v43.

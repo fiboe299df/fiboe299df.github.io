@@ -127,3 +127,13 @@ html body .app-frame .seasonal-hat {
   border-radius: 4px;
   box-shadow: 0 0 0 1px rgba(11, 37, 71, .14), 0 4px 9px -6px rgba(3, 31, 68, .6);
 }
+
+/* r71: readable euro price chips on restaurant and cafe overview tiles in dark mode. */
+html[data-theme="dark"] body .place-grid .place-tile .place-tile-price,
+html[data-theme="dark"] body .place-tile-visual .place-tile-price {
+  background: rgba(7, 24, 42, .92) !important;
+  color: #f4f8ff !important;
+  border: 1px solid color-mix(in srgb, var(--tone, #89bcff) 68%, #dcecff) !important;
+  box-shadow: 0 4px 10px -6px rgba(0, 0, 0, .8), inset 0 1px rgba(255,255,255,.14);
+  text-shadow: 0 1px 2px rgba(0,0,0,.5);
+}

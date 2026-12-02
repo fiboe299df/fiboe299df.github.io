@@ -135,3 +135,8 @@ Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren
 - [x] Das kompakte Symbol unten rechts auf der Karte entfernen.
 - [x] Im Darkmode den tatsächlichen MapLibre-Kartenstil mit dunklem Hintergrund, Wasser-, Land- und Beschriftungsfarben laden; Bedienflächen und Kartenmenü kontrastreich erhalten.
 - [x] Lightmode, Kartenfunktion sowie Responsive-Regressionslauf auf 1440, 820, 390 und 320 Pixeln geprüft; Service Worker auf v42 angehoben.
+
+## Restaurant-/Café-Euro-Darkmode-Nachtrag · r71 · 02.12.2026
+- [x] Euro-Zeichen in den Restaurant- und Café-Übersichtskacheln im Darkmode mit dunkler Preisfläche, heller Schrift, sichtbarem Ton-Rahmen und Schatten kontrastreich darstellen.
+- [x] Lightmode, vorhandene Preiswerte, Daten, Kachelbedienung und übrige Designs unverändert erhalten.
+- [x] Dark-/Lightmode auf `/restaurants` und `/cafes` bei 390 Pixeln sowie die responsive Regression auf 1440, 820, 390 und 320 Pixeln ohne JavaScript-Fehler oder horizontale Überläufe geprüft; Service Worker auf v43 angehoben.
