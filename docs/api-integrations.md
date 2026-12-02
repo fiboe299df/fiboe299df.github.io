@@ -47,3 +47,41 @@ Vor einem produktiven Ticketmaster-Einsatz sind ein gültiger Key, die Providerb
 Die Kartenansicht verwendet die vorhandene Supabase-Edge-Function `osm-places`; Overpass wird nicht aus dem Browser aufgerufen. Der Client cached Orte lokal 24 Stunden und behält den letzten gespeicherten Datensatz bei Abruffehlern. Die Edge Function begrenzt Ergebnisse auf 300 Orte, nutzt einen 1-Stunden-Funktionscache, 12-Sekunden-Timeout und 30-Sekunden-Limit pro IP. Kartenansicht weist `© OpenStreetMap-Mitwirkende` und ODbL aus; Detailquellen verlinken auf den Betrieb oder den OSM-Datensatz.
 
 Der optionale Hamburg-Feed `https://comealone.app/feed/v1/city/hamburg.json` wird zusätzlich zum bestehenden zentralen Feed geladen. Ein lokaler Cache gilt 15 Minuten; bei Netzwerk-, HTTP- oder JSON-Fehlern bleibt letzter gespeicherter Feed erhalten. Eventfakten werden nur mit Original-Eventlink eingebunden, Cover nur über HTTPS. Zusammenfassungen und Coverbilder sind gemäß Feed-Dokumentation Come Alone / Meet & Mint unter CC BY 4.0 zu attribuieren. Event-Fakten oder Medien Dritter können abweichenden Bedingungen unterliegen; maßgeblich bleibt die jeweilige Quellenlizenz. Bei einem Feedfehler bleiben die bisherigen zentralen Events sichtbar und werden nicht ersetzt.
+
+## Bestandsaufnahme und kostenlose Optionen
+
+Diese Übersicht beschreibt den Repository-Code, nicht einen neuen Live-Test der
+Anbieter oder ihrer Zugangsdaten. Tarifdetails und Nutzungsrechte müssen vor einer
+Aktivierung aktuell beim Anbieter geprüft werden. Durch diese UI-Änderung werden
+keine neuen APIs, kostenpflichtigen Tarife oder Backend-Dienste aktiviert.
+
+| Bereich | Bereits vorhanden | Empfehlung bei möglichst 0 € Zusatzkosten |
+| --- | --- | --- |
+| Karte | MapLibre, OpenFreeMap, Hamburger Stadtteil-Geometrien; OSM-Orte über `osm-places` | Bestehende Kombination behalten. MapLibre ist die Darstellungsbibliothek, nicht der Datenanbieter. OSM/Overpass mit Quellenangabe, Cache und begrenzten Abrufen nutzen; keine garantierte Verfügbarkeit öffentlicher Server. |
+| Hamburg-Events | `hsv-event-feed` über das vorhandene Supabase-Projekt; serverseitiger Abruf von Hamburg/Infomax-HTML, keine zugesicherte offene Veranstalter-API | Vorhandenen Feed behalten, Abdeckungs- und Aktualitätshinweise erhalten. Quellen- und Bildrechte beachten. |
+| Zusätzliche Events | Come-Alone-JSON-Feed im Client mit Cache und Lizenzhinweisen | Bestehenden Feed nutzen; Lizenz und Ursprungslinks erhalten. Nicht jedes Event enthält Preise. |
+| Ticketmaster | Serverfunktion vorbereitet, ohne Key deaktiviert; kein belegter aktiver Ticketmaster-Clientabruf | Discovery API als optionale Ergänzung nach Registrierung und Prüfung des kostenlosen Kontingents; Key nur serverseitig. Liefert begrenzte Event-/Preisdaten, keine allgemeine Restaurantbuchung. |
+| Tische und Buchungen | Drei bestätigte OpenTable-Links, offizielle Betriebsformulare, ein bestätigtes Zenchef-Gruppenwidget | Offizielle Links/erlaubte Widgets behalten. Das bloße Verlinken erfordert keine eigene Buchungs-API, sagt aber nichts über Gebühren des Betriebs/Anbieters aus. Für echte Live-Tische gibt es keine allgemein offene, garantiert kostenlose Universal-API. |
+| Buchungs-APIs | OpenTable-Funktion ist nur ein gesperrter Platzhalter, selbst mit Token noch nicht implementiert | OpenTable, TheFork, Zenchef oder resmio nur nach Partner-/Restaurantfreigabe und Vertragsprüfung integrieren. Keine unbelegten kostenlosen Live-Buchungen versprechen. |
+| Bewertungen | Gespeicherte Guide-Werte und gesondert gekennzeichnete Nutzerangaben; keine Live-Bewertungs-API | Bestehende Werte mit Herkunft und Datum behalten. Keine allgemeine freie API für vollständige aktuelle Google-/Tripadvisor-Bewertungen. Google Places ist bewusst deaktiviert; mögliche Freikontingente sind kein garantiert kostenfreier Betrieb. |
+| Restaurantpreise | Verifizierte Originalkarten/PDFs, strukturierte Menüauszüge und Preisniveau | Originalquellen mit Stand weiterverwenden. Keine allgemeine offene Gratis-API für aktuelle vollständige Speisekartenpreise. €€ ist kein konkreter Gerichtpreis. |
+| Eventpreise | Quellenpreise, beim Ticketmaster-Adapter optional `priceRanges` | Nur tatsächlich gelieferte Preise zeigen; Gebühren, Verfügbarkeit und Endpreis beim Anbieter prüfen. Fehlende Werte bleiben unbekannt. |
+| Adresssuche/Routing (optional) | Keine neue Integration durch diese Änderung | Für seltene bewusste Adresssuchen Nominatim nur gemäß Policy; öffentlicher Dienst ist nicht für Client-Autocomplete gedacht. Für Routing etwa openrouteservice mit geprüftem Gratis-Kontingent oder eigene Infrastruktur, nicht als unbegrenzt kostenlos zusichern. |
+
+### Offizielle Prüfquellen
+
+- [OpenFreeMap](https://openfreemap.org/)
+- [MapLibre](https://maplibre.org/)
+- [OSM-Lizenz](https://www.openstreetmap.org/copyright)
+- [Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API)
+- [Nominatim-Nutzungsregeln](https://operations.osmfoundation.org/policies/nominatim/)
+- [Ticketmaster Discovery API](https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/)
+- [OpenTable-Entwicklerzugang](https://docs.opentable.com/)
+- [Google Places: Nutzung und Abrechnung](https://developers.google.com/maps/documentation/places/web-service/usage-and-billing)
+- [openrouteservice-Pläne](https://openrouteservice.org/plans/)
+
+Die sechs sichtbaren Reservierungs-Ortskarten werden aus der aktuellen Suche und
+den Filtern anhand gespeicherter Guide-Sterne absteigend sortiert; bei Gleichstand
+entscheidet die gespeicherte Bewertungsanzahl, danach der Name. Das ist keine
+anbieterübergreifend verifizierte Live-Rangliste. Alle weiteren Treffer bleiben
+im aufklappbaren Bereich erreichbar.

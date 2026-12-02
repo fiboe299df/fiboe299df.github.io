@@ -58,6 +58,13 @@ function bookingAction(booking) {
   return 'Zur Restaurantwebsite';
 }
 
+function rankBookingPlaces(items) {
+  return [...items].sort((a, b) =>
+    (Number(b.rating?.score) || 0) - (Number(a.rating?.score) || 0)
+    || (Number(b.rating?.count) || 0) - (Number(a.rating?.count) || 0)
+    || a.name.localeCompare(b.name, 'de'));
+}
+
 function PlacePhoto({place}) {
   const [failed, setFailed] = React.useState(false);
   return jsx.jsx('span', {className: 'booking-place-photo', 'aria-hidden': true,
@@ -70,10 +77,17 @@ function PlacePhoto({place}) {
 function PlacePicker({value, onChange, error}) {
   const [query, setQuery] = React.useState('');
   const [expanded, setExpanded] = React.useState(!value);
+  const skipSearchFocus = React.useRef(false);
   const selected = places.find(place => place.id === value);
   const matches = places.filter(place => `${place.name} ${place.area}`.toLocaleLowerCase('de')
     .includes(query.trim().toLocaleLowerCase('de')));
-  return jsx.jsxs('div', {className: 'booking-place-picker', children: [
+  return jsx.jsxs('div', {className: 'booking-place-picker', onKeyDown: event => {
+    if (event.key === 'Escape') {
+      event.preventDefault(); setExpanded(false);
+      skipSearchFocus.current = !selected;
+      focusSoon(() => document.getElementById(selected ? 'booking-place-selected' : fieldIds.placeId)?.focus());
+    }
+  }, children: [
     jsx.jsx('input', {type: 'hidden', name: 'placeId', value}),
     selected && jsx.jsxs('button', {
       type: 'button', id: 'booking-place-selected', className: 'booking-place-option', 'aria-expanded': expanded,
@@ -85,10 +99,19 @@ function PlacePicker({value, onChange, error}) {
     jsx.jsx('input', {id: fieldIds.placeId, type: 'search', value: query,
       placeholder: 'Name oder Stadtteil suchen …', 'aria-label': 'Restaurant oder Café suchen',
       'aria-invalid': !!error, 'aria-describedby': error ? `${fieldIds.placeId}-error` : undefined,
-      'aria-controls': 'booking-place-results', onFocus: () => setExpanded(true),
+      'aria-controls': 'booking-place-results', onFocus: () => {
+        if (!skipSearchFocus.current) setExpanded(true);
+        skipSearchFocus.current = false;
+      },
       onChange: event => { setQuery(event.target.value); setExpanded(true); }}),
     jsx.jsxs('div', {id: 'booking-place-results', hidden: !expanded,
       className: 'booking-place-results', children: [
+        jsx.jsx('button', {type: 'button', className: 'booking-place-close',
+          onClick: () => {
+            setExpanded(false);
+            skipSearchFocus.current = !selected;
+            focusSoon(() => document.getElementById(selected ? 'booking-place-selected' : fieldIds.placeId)?.focus());
+          }, children: 'Auswahl schließen'}),
         jsx.jsx('p', {role: 'status', children: `${matches.length} passende Orte`}),
         ...matches.map(place => jsx.jsxs('button', {
           type: 'button', className: 'booking-place-option', 'aria-pressed': value === place.id,
@@ -101,6 +124,45 @@ function PlacePicker({value, onChange, error}) {
               jsx.jsx('span', {children: place.area})]})]
         }, place.id))
       ]})
+  ]});
+}
+
+function OfficialBookingCard({place, selected, onSelect}) {
+  const booking = officialBookings[place.id];
+  const isOpenTable = booking?.provider === "OpenTable";
+  const routeLabel = bookingChannels.find(option => option.value === bookingChannel(place)).label;
+  const menu = (officialMenus[place.id] || menuIndex[place.id])?.links?.[0];
+  const phone = place.phone ? `tel:${place.phone.replace(/\s+/g, "")}` : null;
+  const email = place.email ? `mailto:${place.email}` : null;
+  return jsx.jsxs('article', {id: `book-${place.id}`, className: `official-booking-card${selected ? ' is-selected' : ''}`, children: [
+    jsx.jsxs('div', {className: 'official-booking-card__intro', children: [
+      jsx.jsx(PlacePhoto, {place}),
+      jsx.jsxs('div', {children: [
+        jsx.jsxs('div', {className: 'official-booking-card__head', children: [
+          jsx.jsx('span', {children: `${'focus' in place ? 'Café' : 'Restaurant'} · ${place.area}`}),
+          jsx.jsx('span', {className: 'official-booking-card__price', children: place.price || 'Preis unbekannt'})
+        ]}),
+        jsx.jsx('h2', {children: place.name})
+      ]})
+    ]}),
+    place.rating ? jsx.jsx(RatingStars, {...place.rating, size: 14}) : jsx.jsx('p', {className: 'official-booking-card__muted', children: 'Bewertung nicht hinterlegt'}),
+    jsx.jsx('p', {className: 'official-bookings__route', children: routeLabel}),
+    jsx.jsxs('div', {className: 'official-booking-card__actions', children: [
+      booking ? jsx.jsx(ExternalLink, {href: booking.url, primary: true, children: isOpenTable ? 'OpenTable ↗' : 'Reservieren ↗'}) : place.website ? jsx.jsx(ExternalLink, {href: place.website, primary: true, children: 'Website ↗'}) : phone ? jsx.jsx(ExternalLink, {href: phone, primary: true, children: 'Anrufen'}) : null,
+      jsx.jsx('button', {type: 'button', className: 'hsv-reservation-form__button hsv-reservation-form__button--secondary hsv-reservation-form__card-select', onClick: () => onSelect(place.id), children: 'Auswählen'})
+    ]}),
+    jsx.jsxs('details', {className: 'official-booking-card__details', children: [
+      jsx.jsx('summary', {children: 'Kontakt & Details'}),
+      jsx.jsx('p', {className: 'official-booking-card__address', children: place.address}),
+      jsx.jsx('p', {className: 'official-booking-card__note', children: booking?.note || (booking ? `Offizieller Buchungsweg über ${booking.provider}.` : 'Reservierungsmöglichkeiten bitte auf der Betriebswebsite oder direkt beim Betrieb prüfen.')}),
+      isOpenTable && jsx.jsx('small', {className: 'official-bookings__availability', children: 'Verfügbarkeit und Buchungsbestätigung erhältst du bei OpenTable. Kein Live-Inventar im Guide.'}),
+      jsx.jsxs('div', {className: 'official-booking-card__actions', children: [
+        menu && jsx.jsx(ExternalLink, {href: menu.url, children: 'Karte & Preise ↗'}),
+        phone && jsx.jsx(ExternalLink, {href: phone, children: 'Anrufen'}),
+        email && jsx.jsx(ExternalLink, {href: email, children: 'E-Mail'})
+      ]}),
+      !menu && jsx.jsx('small', {className: 'official-booking-card__muted', children: 'Keine aktuelle offizielle Onlinekarte belegt. Preise bitte direkt erfragen.'})
+    ]})
   ]});
 }
 
@@ -357,7 +419,7 @@ export default function OfficialReservations() {
       const form = formRef.current;
       const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       form?.scrollIntoView({block: "start", behavior: reduceMotion ? "auto" : "smooth"});
-      form?.elements.namedItem("placeId")?.focus({preventScroll: true});
+      document.getElementById(fieldIds.placeId)?.focus({preventScroll: true});
     });
   }
   function selectPlace(placeId) {
@@ -408,7 +470,10 @@ export default function OfficialReservations() {
     counts[bookingChannel(place)]++;
     return counts;
   }, {all: 0, opentable: 0, business: 0, contact: 0});
-  const items = matchingPlaces.filter(place => channel === "all" || bookingChannel(place) === channel);
+  const items = rankBookingPlaces(matchingPlaces.filter(place => channel === "all" || bookingChannel(place) === channel));
+  const renderCard = place => jsx.jsx(OfficialBookingCard, {
+    place, selected: place.id === selection.placeId, onSelect: selectPlace
+  }, place.id);
 
   return jsx.jsxs(jsx.Fragment, {children: [
     jsx.jsx("div", {className: "official-bookings__heading", children: jsx.jsx("h1", {children: "Reservierung"})}),
@@ -427,39 +492,18 @@ export default function OfficialReservations() {
         jsx.jsxs("label", {children: [jsx.jsx("span", {children: "Buchungsweg"}), jsx.jsx(HSVSelect, {value: channel, onChange: event => setChannel(event.target.value), children: bookingChannels.map(option => jsx.jsx("option", {value: option.value, children: `${option.label} (${channelCounts[option.value]})`}, option.value))})]})
       ]}),
       jsx.jsx("p", {className: "official-bookings__count", "aria-live": "polite", "aria-atomic": "true", children: `${items.length} ${items.length === 1 ? "Ort" : "Orte"} · Links öffnen extern · keine Buchung im Guide`}),
-      jsx.jsx("div", {className: "official-bookings__grid", children: items.map(place => {
-        const booking = officialBookings[place.id];
-        const isOpenTable = booking?.provider === "OpenTable";
-        const routeLabel = bookingChannels.find(option => option.value === bookingChannel(place)).label;
-        const menu = (officialMenus[place.id] || menuIndex[place.id])?.links?.[0];
-        const phone = place.phone ? `tel:${place.phone.replace(/\s+/g, "")}` : null;
-        const email = place.email ? `mailto:${place.email}` : null;
-        return jsx.jsxs('article', {id: `book-${place.id}`, className: `official-booking-card${place.id === selection.placeId ? ' is-selected' : ''}`, children: [
-          jsx.jsxs('div', {className: 'official-booking-card__head', children: [
-            jsx.jsx('span', {children: `${'focus' in place ? 'Café' : 'Restaurant'} · ${place.area}`}),
-            jsx.jsx('span', {className: 'official-booking-card__price', children: place.price || 'Preis unbekannt'})
-          ]}),
-          jsx.jsx('h2', {children: place.name}),
-          place.rating ? jsx.jsx(RatingStars, {...place.rating, size: 14}) : jsx.jsx('p', {className: 'official-booking-card__muted', children: 'Bewertung nicht hinterlegt'}),
-          jsx.jsx('p', {className: 'official-bookings__route', children: routeLabel}),
-          jsx.jsxs('div', {className: 'official-booking-card__actions', children: [
-            booking ? jsx.jsx(ExternalLink, {href: booking.url, primary: true, children: isOpenTable ? 'OpenTable ↗' : 'Reservieren ↗'}) : place.website ? jsx.jsx(ExternalLink, {href: place.website, primary: true, children: 'Website ↗'}) : phone ? jsx.jsx(ExternalLink, {href: phone, primary: true, children: 'Anrufen'}) : null,
-            jsx.jsx('button', {type: 'button', className: 'hsv-reservation-form__button hsv-reservation-form__button--secondary hsv-reservation-form__card-select', onClick: () => selectPlace(place.id), children: 'Auswählen'})
-          ]}),
-          jsx.jsxs('details', {className: 'official-booking-card__details', children: [
-            jsx.jsx('summary', {children: 'Kontakt & Details'}),
-            jsx.jsx('p', {className: 'official-booking-card__address', children: place.address}),
-            jsx.jsx('p', {className: 'official-booking-card__note', children: booking?.note || (booking ? `Offizieller Buchungsweg über ${booking.provider}.` : place.website ? 'Kein separates Buchungsformular verifiziert. Reservierungsmöglichkeiten bitte auf der Betriebswebsite oder direkt beim Betrieb prüfen.' : 'Kein offizielles Online-Buchungssystem verifiziert. Bitte direkt beim Betrieb anfragen.')}),
-            isOpenTable && jsx.jsx('small', {className: 'official-bookings__availability', children: 'Verfügbarkeit und Buchungsbestätigung erhältst du bei OpenTable. Kein Live-Inventar im Guide.'}),
-            jsx.jsxs('div', {className: 'official-booking-card__actions', children: [
-              menu && jsx.jsx(ExternalLink, {href: menu.url, children: 'Karte & Preise ↗'}),
-              phone && jsx.jsx(ExternalLink, {href: phone, children: 'Anrufen'}),
-              email && jsx.jsx(ExternalLink, {href: email, children: 'E-Mail'})
-            ]}),
-            !menu && jsx.jsx('small', {className: 'official-booking-card__muted', children: 'Keine aktuelle offizielle Onlinekarte belegt. Preise bitte direkt erfragen.'})
-          ]})
-        ]}, place.id);
-      })}),
+      jsx.jsx('p', {className: 'official-bookings__ranking', children: 'Die 6 bestbewerteten Orte dieser Auswahl · gespeicherte Guide-Bewertungen, keine Live-Rangliste.'}),
+      jsx.jsx("div", {className: "official-bookings__grid", children: items.slice(0, 6).map(renderCard)}),
+      items.length > 6 && jsx.jsxs('details', {className: 'official-bookings__more', key: `${search}-${kind}-${channel}`,
+        onKeyDown: event => {
+          if (event.key === 'Escape') {
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector('summary')?.focus();
+          }
+        }, children: [
+          jsx.jsx('summary', {children: `Weitere ${items.length - 6} Orte anzeigen`}),
+          jsx.jsx('div', {className: 'official-bookings__grid', children: items.slice(6).map(renderCard)})
+        ]}),
       items.length === 0 && jsx.jsx("p", {role: "status", children: "Keine passenden Orte gefunden. Bitte Suche oder Filter ändern."}),
       jsx.jsx("p", {className: "official-bookings__foot", children: "€-Symbole bezeichnen das Preisniveau, keinen Menüpreis. Konkrete Preise stehen in den Originalkarten oder im Buchungssystem. Die drei ergänzten Google-Werte sind Nutzerangaben vom 01.12.2026, nicht live verifiziert. Michelin-Auszeichnungen sind davon unabhängig. Kontaktlinks versenden keine Anfrage automatisch."})
     ]})

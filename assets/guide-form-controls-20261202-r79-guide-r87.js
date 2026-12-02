@@ -101,6 +101,12 @@ export function popupPosition(rect, viewport, preferredHeight = 360, preferredWi
 }
 
 function assignRef(ref, value) { if (typeof ref === 'function') ref(value); else if (ref) ref.current = value; }
+function keepOptionVisible(list, option) {
+  if (!list || !option) return;
+  const box = list.getBoundingClientRect(), item = option.getBoundingClientRect();
+  if (item.top < box.top + 6) list.scrollTop -= box.top + 6 - item.top;
+  else if (item.bottom > box.bottom - 6) list.scrollTop += item.bottom - box.bottom + 6;
+}
 function useValue(props, initial) {
   const [local, setLocal] = React.useState(() => props.defaultValue ?? initial);
   const controlled = props.value !== undefined;
@@ -200,6 +206,11 @@ function usePopup(open, trigger, popup, close, preferredHeight = 360, preferredW
       const width = viewport?.width || win.innerWidth, height = viewport?.height || win.innerHeight;
       const offsetLeft = viewport?.offsetLeft || 0, offsetTop = viewport?.offsetTop || 0;
       const rect = anchor.getBoundingClientRect();
+      // Do not leave a detached menu floating over unrelated content on scroll.
+      if (rect.bottom <= offsetTop || rect.top >= offsetTop + height) {
+        close(false);
+        return;
+      }
       const box = popupPosition({ left: rect.left - offsetLeft, top: rect.top - offsetTop, bottom: rect.bottom - offsetTop, width: rect.width },
         { width, height }, preferredHeight, preferredWidth);
       Object.assign(node.style, { width: `${box.width}px`, left: `${box.left + offsetLeft}px`, top: `${box.top + offsetTop}px`, maxHeight: `${box.maxHeight}px` });
@@ -249,7 +260,10 @@ export const HSVSelect = React.forwardRef(function HSVSelect(props, forwardedRef
   React.useEffect(() => {
     if (open) setActive(selected >= 0 && !options[selected].disabled && !options[selected].hidden ? selected : nextOption(options, -1, 1));
   }, [value, props.children]);
-  React.useEffect(() => { if (open && active >= 0) popup.current?.querySelector(`[data-option-index="${active}"]`)?.scrollIntoView({ block: 'nearest' }); }, [open, active, host]);
+  React.useEffect(() => {
+    if (open && active >= 0) keepOptionVisible(popup.current,
+      popup.current?.querySelector(`[data-option-index="${active}"]`));
+  }, [open, active, host]);
   function begin(direction = 1, boundary) {
     if (props.disabled || props.readOnly) return;
     setActive(boundary ? nextOption(options, -1, direction, boundary)

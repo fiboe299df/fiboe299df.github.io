@@ -19,9 +19,9 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v64", "Manifest service worker")
+check(manifest["serviceWorker"] == "v65", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v64-shell" in sw and "v64-data" in sw, "Cache invalidation")
+check("v65-shell" in sw and "v65-data" in sw, "Cache invalidation")
 icon_motion = (ASSETS / "guide-icons-r101.css").read_text()
 check("rotate(" not in icon_motion, "Home and topic icons stay straight during interaction")
 for route in ('"/restaurants/"', '"/cafes/"', '"/events/"', '"/reservieren/"', '"/karte/"'):

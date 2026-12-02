@@ -37,4 +37,28 @@ const css = fs.readFileSync('assets/guide-mobile-topics-r104.css', 'utf8');
 assert.ok(css.includes('inset: 12px 12px auto auto !important'));
 assert.ok(css.includes('width: 36px !important'));
 assert.ok(css.includes('width: 56px !important'));
-console.log('25 booking UX and mobile-topic checks passed (including summer/winter Berlin time).');
+assert.ok(css.includes('@media (min-width: 700px)'));
+assert.ok(css.includes('grid-template-columns: repeat(3, minmax(0, 1fr)) !important'));
+run(`rankInput = [
+  {id:'low',name:'Low',rating:{score:4.2,count:1000}},
+  {id:'high',name:'High',rating:{score:4.9,count:30}},
+  {id:'tie',name:'Tie',rating:{score:4.9,count:100}},
+  {id:'unknown',name:'Unknown'}
+]`);
+assert.equal(run('rankBookingPlaces(rankInput)[0].id'), 'tie');
+assert.equal(run('rankBookingPlaces(rankInput)[1].id'), 'high');
+assert.equal(run('rankBookingPlaces(rankInput)[3].id'), 'unknown');
+assert.equal(run('rankInput[0].id'), 'low', 'Ranking does not mutate editorial source');
+for (const contract of ['items.slice(0, 6).map(renderCard)', 'items.slice(6).map(renderCard)',
+  'official-booking-card__intro', 'official-bookings__more']) assert.ok(ui.includes(contract), contract);
+const controls = fs.readFileSync('assets/guide-form-controls-20261202-r79-guide-r87.js', 'utf8');
+vm.runInContext(controls.slice(controls.indexOf('function keepOptionVisible('), controls.indexOf('function useValue(')), ctx);
+run(`list = {scrollTop:100,getBoundingClientRect:()=>({top:100,bottom:300})};
+  option = {getBoundingClientRect:()=>({top:320,bottom:364})};
+  keepOptionVisible(list,option)`);
+assert.equal(run('list.scrollTop'), 170);
+run(`option = {getBoundingClientRect:()=>({top:80,bottom:124})}; keepOptionVisible(list,option)`);
+assert.equal(run('list.scrollTop'), 144);
+assert.ok(!controls.includes("scrollIntoView({ block: 'nearest' })"), 'Dropdown never scrolls page to hovered item');
+assert.ok(controls.includes('rect.bottom <= offsetTop'), 'Detached popup closes when trigger leaves viewport');
+console.log('Booking UX, top-six ranking, dropdown scrolling and responsive topic checks passed.');
