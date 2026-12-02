@@ -11,3 +11,9 @@ GitHub-Zeitpläne laufen auf dem Default-Branch und können bei hoher Last versp
 Quellen: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows und https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs (gelesen 01.12.2026).
 
 Offline können Einstieg und bereits besuchte Code-/Bildinhalte sowie die lokalen Stadtteilgrenzen verfügbar sein. Bilder werden auf 64, Code-/Shell-Einträge auf 180, feste Datendateien auf 12 Cache-Einträge begrenzt. Fremde Vektorkacheln, Live-Events und Anbieterformulare werden nicht pauschal offline gespeichert. Ein Cache ist keine Aktualitäts- oder Vollständigkeitsgarantie.
+
+## Halbstündlicher zentraler Event-Refresh
+
+Die Migration `20261202120000_hsv_event_refresh_cron.sql` plant im bestätigten Supabase-Projekt alle 30 Minuten einen GET-Aufruf der vorhandenen Edge Function `hsv-event-feed`. Der Aufruf nutzt nur die öffentliche Projektkennung aus Supabase Vault. Service-Role-Schlüssel werden weder im Cronjob noch im Browser gespeichert. Die Edge Function entscheidet selbst anhand des 20-Minuten-Frischefensters, ob ein Quellabruf nötig ist, schützt ihn mit einer 90-Sekunden-Lease und veröffentlicht nur vollständig validierte Snapshots atomar. Bei einem Fehler bleibt der letzte konsistente Stand erhalten und wird als `stale` gekennzeichnet.
+
+Der tägliche GitHub-Health-Check validiert zusätzlich den zentralen Feed: HTTP/CORS, nichtleere Ereignisliste, höchstens 90 Minuten altes `updatedAt`, vollständige Sieben-Tage-Abdeckung sowie fehlende `stale`-/Fehlerkennzeichen. Der Check selbst darf einen fälligen Refresh auslösen und wartet deshalb bis zu 50 Sekunden auf den Feed. Cron-Ausführungen und HTTP-Antworten können in Supabase über `cron.job_run_details` und `net._http_response` geprüft werden.

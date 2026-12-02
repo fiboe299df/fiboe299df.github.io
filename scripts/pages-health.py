@@ -17,16 +17,19 @@ from zoneinfo import ZoneInfo
 
 SITE = "https://hsv-guide.github.io"
 EVENT_SOURCE = "https://hamburgwhl.infomaxnet.de/veranstaltungsausgabe.html"
+EVENT_FEED = "https://gtfkvsbtmtboakvuwfpa.supabase.co/functions/v1/hsv-event-feed"
+EVENT_PUBLISHABLE_KEY = "sb_publishable_u932IPfRqbeILSHTmEE0Cg_F8Vi-16I"
 HEADERS = {"User-Agent": "HSV-Guide-Source-Health/1.0 (+https://hsv-guide.github.io/)", "Accept-Encoding": "identity"}
 
 
-def request(url, method="GET", limit=4_000_000, cors=False):
+def request(url, method="GET", limit=4_000_000, cors=False, extra_headers=None, timeout=18):
     headers = dict(HEADERS)
+    headers.update(extra_headers or {})
     if cors:
         headers["Origin"] = SITE
     req = urllib.request.Request(url, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=18) as response:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
             return response.status, response.geturl(), dict(response.headers), response.read(limit).decode("utf-8", "replace") if method != "HEAD" else ""
     except urllib.error.HTTPError as error:
         return error.code, error.geturl(), dict(error.headers), ""
@@ -91,6 +94,47 @@ def live_health(base):
             raise ValueError("Invalid district geometry")
     verify(base + "/data/hamburg-districts.geojson", validate=check_districts)
     verify(base + "/sw.js", validate=lambda body: None if expected_sw and f"{expected_sw}-shell" in body else (_ for _ in ()).throw(ValueError("Unexpected service worker version")))
+
+    def check_event_feed(body):
+        payload = json.loads(body)
+        events = payload.get("events")
+        updated_at = payload.get("updatedAt")
+        coverage = payload.get("coverage") or {}
+        if not isinstance(events, list) or not events:
+            raise ValueError("Central event feed has no event snapshot")
+        if not isinstance(updated_at, str):
+            raise ValueError("Central event feed has no update timestamp")
+        updated = dt.datetime.fromisoformat(updated_at.replace("Z", "+00:00"))
+        age = dt.datetime.now(dt.timezone.utc) - updated.astimezone(dt.timezone.utc)
+        if age > dt.timedelta(minutes=90):
+            raise ValueError(f"Central event feed is stale by {int(age.total_seconds() // 60)} minutes")
+        requested = coverage.get("requestedDates")
+        complete = coverage.get("completeDates")
+        missing = coverage.get("missingDates")
+        if not isinstance(requested, list) or len(requested) != 7:
+            raise ValueError("Central event feed does not cover seven requested days")
+        if not isinstance(complete, list) or not isinstance(missing, list) or missing:
+            raise ValueError("Central event feed coverage is incomplete")
+        if payload.get("stale") is True or payload.get("error"):
+            raise ValueError("Central event feed reports stale or failed data")
+
+    try:
+        status, final, headers, body = request(
+            EVENT_FEED,
+            cors=True,
+            extra_headers={"apikey": EVENT_PUBLISHABLE_KEY, "Cache-Control": "no-cache"},
+            timeout=50,
+        )
+        if status != 200:
+            raise ValueError(f"HTTP {status}")
+        allow = next((v for k, v in headers.items() if k.lower() == "access-control-allow-origin"), "")
+        if allow not in ("*", SITE):
+            raise ValueError("CORS missing for central event feed")
+        check_event_feed(body)
+        feed = json.loads(body)
+        results.append({"url": EVENT_FEED, "status": status, "state": "ok", "note": f"{len(feed['events'])} events; updated {feed['updatedAt']}"})
+    except Exception as error:
+        results.append({"url": EVENT_FEED, "state": "broken", "note": str(error)})
     if shell:
         paths = sorted(set(re.findall(r'(?:src|href)="(/assets/[^" ]+\.(?:js|css))"', shell)))
         if not paths:
