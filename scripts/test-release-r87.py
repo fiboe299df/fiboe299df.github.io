@@ -19,9 +19,11 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v62", "Manifest service worker")
+check(manifest["serviceWorker"] == "v63", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v62-shell" in sw and "v62-data" in sw, "Cache invalidation")
+check("v63-shell" in sw and "v63-data" in sw, "Cache invalidation")
+icon_motion = (ASSETS / "guide-icons-r101.css").read_text()
+check("rotate(" not in icon_motion, "Home and topic icons stay straight during interaction")
 for route in ('"/restaurants/"', '"/cafes/"', '"/events/"', '"/reservieren/"', '"/karte/"'):
     check(route in sw, f"Offline app shell: {route}")
 entries = set()
