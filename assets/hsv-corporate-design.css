@@ -140,46 +140,91 @@ h1, h2, h3, .brand-title, .hero-title, .section-title, .atlas-heading h1 {
 /* --- LIGHT MODE: 4 Nuancierte HSV-Blautöne im Rhythmus --- */
 html[data-theme="light"] .new-place-card:nth-child(4n+1),
 html[data-theme="light"] .event-tile:nth-child(4n+1),
-html[data-theme="light"] .home-area-card:nth-child(4n+1),
 html[data-theme="light"] .atlas-result:nth-child(4n+1),
 html[data-theme="light"] .card:nth-child(4n+1) {
   /* Ton 1: HSV Royal Classic */
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(228, 240, 252, 0.88)) !important;
-  border: 1px solid rgba(0, 92, 169, 0.22) !important;
-  box-shadow: 0 10px 28px -10px rgba(0, 92, 169, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  background: linear-gradient(155deg, #EBF3FC, #D8E9F9) !important;
+  border: 1px solid rgba(0, 92, 169, 0.28) !important;
+  box-shadow: 0 10px 28px -10px rgba(0, 92, 169, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 
 html[data-theme="light"] .new-place-card:nth-child(4n+2),
 html[data-theme="light"] .event-tile:nth-child(4n+2),
-html[data-theme="light"] .home-area-card:nth-child(4n+2),
 html[data-theme="light"] .atlas-result:nth-child(4n+2),
 html[data-theme="light"] .card:nth-child(4n+2) {
-  /* Ton 2: HSV Cyan Sky Ice */
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(220, 244, 255, 0.88)) !important;
-  border: 1px solid rgba(0, 145, 255, 0.22) !important;
-  box-shadow: 0 10px 28px -10px rgba(0, 145, 255, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  /* Ton 2: HSV Cyan Sky */
+  background: linear-gradient(155deg, #E6F6FF, #CEEEFF) !important;
+  border: 1px solid rgba(0, 145, 255, 0.28) !important;
+  box-shadow: 0 10px 28px -10px rgba(0, 145, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 
 html[data-theme="light"] .new-place-card:nth-child(4n+3),
 html[data-theme="light"] .event-tile:nth-child(4n+3),
-html[data-theme="light"] .home-area-card:nth-child(4n+3),
 html[data-theme="light"] .atlas-result:nth-child(4n+3),
 html[data-theme="light"] .card:nth-child(4n+3) {
   /* Ton 3: HSV Steel Ocean */
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(226, 237, 248, 0.88)) !important;
-  border: 1px solid rgba(25, 59, 91, 0.20) !important;
-  box-shadow: 0 10px 28px -10px rgba(25, 59, 91, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  background: linear-gradient(155deg, #EAF0F6, #D3DFEC) !important;
+  border: 1px solid rgba(25, 59, 91, 0.28) !important;
+  box-shadow: 0 10px 28px -10px rgba(25, 59, 91, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 
 html[data-theme="light"] .new-place-card:nth-child(4n+4),
 html[data-theme="light"] .event-tile:nth-child(4n+4),
-html[data-theme="light"] .home-area-card:nth-child(4n+4),
 html[data-theme="light"] .atlas-result:nth-child(4n+4),
 html[data-theme="light"] .card:nth-child(4n+4) {
   /* Ton 4: HSV Deep Navy Subtle */
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(216, 232, 250, 0.88)) !important;
-  border: 1px solid rgba(16, 36, 59, 0.22) !important;
-  box-shadow: 0 10px 28px -10px rgba(16, 36, 59, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  background: linear-gradient(155deg, #E7EDF5, #CFDAE8) !important;
+  border: 1px solid rgba(16, 36, 59, 0.28) !important;
+  box-shadow: 0 10px 28px -10px rgba(16, 36, 59, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* --- HOME AREA HERO CARDS: Klare, differenzierte HSV-Blautöne mit 100% Kontrast --- */
+.home-area-card {
+  color: #ffffff !important;
+}
+.home-area-card .home-area-copy strong,
+.home-area-card .home-area-copy span {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+}
+.home-area-card .home-area-icon {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+html[data-theme="light"] .home-area-card:nth-child(4n+1),
+.home-area-card:nth-child(4n+1) {
+  /* Restaurants: HSV Primary Blue */
+  background: linear-gradient(145deg, #005CA9, #003F75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 14px 28px -12px rgba(0, 92, 169, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+}
+
+html[data-theme="light"] .home-area-card:nth-child(4n+2),
+.home-area-card:nth-child(4n+2) {
+  /* Cafés: HSV Vibrant Cyan Sky */
+  background: linear-gradient(145deg, #007CE6, #005CA9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 14px 28px -12px rgba(0, 124, 230, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+}
+
+html[data-theme="light"] .home-area-card:nth-child(4n+3),
+.home-area-card:nth-child(4n+3) {
+  /* Events: HSV Steel Ocean Blue */
+  background: linear-gradient(145deg, #0A335C, #061F38) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 14px 28px -12px rgba(10, 51, 92, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+html[data-theme="light"] .home-area-card:nth-child(4n+4),
+.home-area-card:nth-child(4n+4) {
+  /* Reservieren: HSV Deep Luxury Navy */
+  background: linear-gradient(145deg, #10243B, #071626) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  box-shadow: 0 14px 28px -12px rgba(16, 36, 59, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
 }
 
 /* --- DARK MODE: 4 Nuancierte HSV-Blautöne im Rhythmus --- */
