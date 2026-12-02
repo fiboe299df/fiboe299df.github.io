@@ -101,3 +101,7 @@ Restaurants und Cafés verfügen nun zusätzlich über getrennte Filter für Pre
 
 ## Filtergruppen-UI-Nachtrag · Release r73 · 02.12.2026
 Die Restaurant- und Café-Filter stehen nun in einer gemeinsamen, kompakt hervorgehobenen Gesamtgruppe. Preis, Sternebewertung und Stadtteil unterstützen Mehrfachauswahl; Werte innerhalb einer Gruppe werden als Oder-Auswahl, verschiedene Filtergruppen als Und-Auswahl verarbeitet. Die Dropdown-Abstände und aktiven Zustände wurden optimiert, und beim Öffnen eines Filters schließt sich das zuvor geöffnete Menü. Desktop-, Handy- und 320-Pixel-Prüfungen liefen ohne Überlauf oder JavaScript-Fehler. Der Service Worker verwendet v45.
+
+
+## Mobile-Dropdown-Nachtrag · Release r74 · 02.12.2026
+Das geöffnete Filter-Dropdown bleibt auf kleinen Bildschirmen nun als viewport-sicheres Filterfenster innerhalb der sichtbaren Breite und erzeugt keinen horizontalen Überlauf mehr. Die Auswahloptionen stehen kompakt zweispaltig, Mehrfachauswahl und Fertig-Schalter bleiben erhalten; Desktop und Tablet verwenden weiterhin das kompakte Popover. Die Prüfungen für Restaurants und Cafés bei 390/320 Pixeln sowie die Gesamtregression verliefen ohne JavaScript-Fehler. Der Service Worker verwendet v46.

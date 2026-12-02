@@ -192,3 +192,23 @@ html[data-theme="dark"] body .place-tile-visual .place-tile-price {
   .place-filter-group > .filter-menu { flex: 1 1 calc(50% - 6px); }
   .place-filter-group > .filter-menu .filter-menu-button { min-height: 44px; }
 }
+
+/* r74: keep an opened filter inside the mobile viewport instead of widening the page. */
+@media (max-width: 560px) {
+  .place-filter-group .filter-menu-popover {
+    position: fixed !important;
+    top: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: min(58vh, 420px) !important;
+    overflow-y: auto;
+    border-radius: 20px;
+    box-shadow: 0 24px 70px -24px rgba(0, 0, 0, .85), 0 0 0 1px rgba(126, 190, 255, .18);
+  }
+  .place-filter-group .filter-menu-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

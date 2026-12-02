@@ -150,3 +150,8 @@ Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren
 - [x] Restaurant- und Café-Filter als eine kompakte, klar hervorgehobene Gesamtgruppe darstellen; Preis, Sterne, Stadtteil sowie Küche beziehungsweise Schwerpunkt bleiben sichtbar zusammengehörig.
 - [x] Mehrfachauswahl für Preis, Sternebewertung und Stadtteil ermöglichen; Werte innerhalb einer Filtergruppe wirken als Oder-Auswahl, verschiedene Filtergruppen gemeinsam als Und-Auswahl.
 - [x] Dropdown-Abstände, aktive Hervorhebung und responsive Breiten optimieren; beim Öffnen eines Filters schließen alle anderen Filtermenüs automatisch. Desktop, Handy und 320-Pixel-Ansicht ohne horizontale Überläufe geprüft; Service Worker auf v45 angehoben.
+
+## Mobile-Dropdown-Nachtrag · r74 · 02.12.2026
+- [x] Geöffnetes Preis-/Sterne-/Stadtteil-Dropdown auf kleinen Viewports als viewport-sicheres, fest positioniertes Filterfenster darstellen; es darf die Dokumentbreite nicht mehr vergrößern oder die Seite seitlich verschieben.
+- [x] Zwei-spaltige Auswahloptionen, ausreichende Innenabstände, sichtbare Mehrfachauswahl und gut erreichbarer Fertig-Schalter erhalten. Desktop-/Tablet-Popover unverändert kompakt lassen.
+- [x] Restaurants und Cafés bei 390 und 320 Pixeln sowie die Gesamtregression auf 1440, 820, 390 und 320 Pixeln geprüft; keine JavaScript-Fehler oder Überläufe; Service Worker auf v46 angehoben.
