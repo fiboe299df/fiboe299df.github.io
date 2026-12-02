@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# The application is a prebuilt static export with no dependency manifest.
+# Cache the preview tool without adding application dependencies.
+pnpm dlx vite@6.4.1 --version

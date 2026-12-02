@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec pnpm dlx vite@6.4.1 --host 0.0.0.0 --port "${PORT:?PORT is required}" --strictPort

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/../.."
+# This repository contains the production export, not its original build source.
+# Stage only public site files; never include repository or backend setup.
+mkdir -p dist
+find dist -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+cp -R assets images data cafes events karte reservieren restaurants dist/
+cp index.html 404.html hsv-logo.jpg manifest.webmanifest pwa-icon-192.png \
+  pwa-icon-512.png pwa-icon-maskable-512.png robots.txt sw.js \
+  .nojekyll _redirects manus-routes.json dist/
+test -f dist/index.html
