@@ -1,0 +1,43 @@
+/* r90: stronger pictogram scale while preserving card copy and touch spacing. */
+@media (min-width: 800px) {
+  .home-area-grid .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass {
+    width: clamp(104px, 9vw, 132px) !important;
+    height: clamp(104px, 9vw, 132px) !important;
+    padding: 16px !important;
+    border-radius: 28px !important;
+  }
+
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass svg {
+    width: clamp(64px, 6vw, 82px) !important;
+    height: clamp(64px, 6vw, 82px) !important;
+  }
+}
+
+@media (max-width: 799px) {
+  .home-area-grid .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  .home-area-grid .home-area-icon { padding: 8px !important; }
+
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass svg {
+    width: 34px !important;
+    height: 34px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-area-grid .home-area-icon,
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass {
+    width: 50px !important;
+    height: 50px !important;
+  }
+
+  .hsv-topic-dashboard .hsv-topic-dashboard__glass svg {
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
