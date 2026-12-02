@@ -93,3 +93,7 @@ Das kompakte Symbol unten rechts auf der Karte wurde entfernt. Der Darkmode fär
 
 ## Restaurant-/Café-Euro-Darkmode-Nachtrag · Release r71 · 02.12.2026
 Die Euro-Zeichen in den Restaurant- und Café-Übersichtskacheln erhalten im Darkmode eine dunkle, kontrastreiche Preisfläche mit heller Schrift, sichtbarem Ton-Rahmen und Schatten. Lightmode, Preiswerte, Kachelbedienung, Daten und der bestehende r65-Importgraph bleiben unverändert. Restaurants und Cafés wurden in Dark- und Lightmode bei 390 Pixeln geprüft; die responsive Regression auf 1440, 820, 390 und 320 Pixeln lief ohne Fehler oder horizontale Überläufe. Der Service Worker verwendet v43.
+
+
+## Restaurant-/Café-Filter-Nachtrag · Release r72 · 02.12.2026
+Restaurants und Cafés verfügen nun zusätzlich über getrennte Filter für Preisstufe, Mindest-Sternebewertung und Stadtteil. Die Filter sind mit Küche beziehungsweise Schwerpunkt, Suche, Favoriten und Themen kombinierbar; Optionen für Stadtteile und vorhandene Preis-/Bewertungsdaten werden aus den kuratierten Ortsdaten gebildet. Die Seiten wurden bei 390 Pixeln interaktiv ohne JavaScript-Fehler geprüft. Der Service Worker verwendet v44.

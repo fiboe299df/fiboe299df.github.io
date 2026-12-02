@@ -140,3 +140,8 @@ Diese neuere Anweisung ersetzt die frühere Punktliniengestaltung; die früheren
 - [x] Euro-Zeichen in den Restaurant- und Café-Übersichtskacheln im Darkmode mit dunkler Preisfläche, heller Schrift, sichtbarem Ton-Rahmen und Schatten kontrastreich darstellen.
 - [x] Lightmode, vorhandene Preiswerte, Daten, Kachelbedienung und übrige Designs unverändert erhalten.
 - [x] Dark-/Lightmode auf `/restaurants` und `/cafes` bei 390 Pixeln sowie die responsive Regression auf 1440, 820, 390 und 320 Pixeln ohne JavaScript-Fehler oder horizontale Überläufe geprüft; Service Worker auf v43 angehoben.
+
+## Restaurant-/Café-Filter-Nachtrag · r72 · 02.12.2026
+- [x] Restaurants und Cafés um getrennte Filter für Preisstufe, Mindest-Sternebewertung und Stadtteil erweitern; bestehende Küchen-/Schwerpunkt-, Suche-, Favoriten- und Themenfilter bleiben kombinierbar.
+- [x] Preisoptionen, Sterne-Schwellenwerte und tatsächlich vorhandene Stadtteile aus den kuratierten Ortsdaten ableiten; fehlende Angaben nicht erfinden.
+- [x] Beide Seiten bei 390 Pixeln interaktiv geprüft, einschließlich Filteroptionen, kombinierter Reduktion, Rücksetzlogik, JavaScript-Fehlern und Kachelbedienung; Service Worker auf v44 angehoben.
