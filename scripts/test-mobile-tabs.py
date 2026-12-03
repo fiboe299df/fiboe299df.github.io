@@ -8,8 +8,8 @@ app = (root / "assets" / release["assets"]["index-DAZLcMxk.js"]).read_text()
 css = (root / "assets/guide-system-r87.css").read_text().split("/* Mobile/PWA tab labels:")[1]
 assert 'V.key==="restaurants"?"Essen"' in app
 assert 'grid-template-columns: repeat(5, minmax(0, 1fr))' in css
-assert 'clamp(11.5pt, 1.041667rem, 12.5pt)' in css
-assert 'clamp(11.5pt, min(1.041667rem, 27cqi), 12.5pt)' in css
+assert 'clamp(11.5pt, 1rem, 12.5pt)' in css
+assert 'clamp(11.5pt, min(1rem, 27cqi), 12.5pt)' in css
 assert 'white-space: nowrap' in css and 'overflow: visible' in css
 assert 'font-weight: 600' in css and 'font-weight: 700' in css
 assert 'height: 40px' in css and 'padding: 2px' in css
