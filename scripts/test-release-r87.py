@@ -19,9 +19,9 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v76", "Manifest service worker")
+check(manifest["serviceWorker"] == "v77", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v76-shell" in sw and "v76-data" in sw, "Cache invalidation")
+check("v77-shell" in sw and "v77-data" in sw, "Cache invalidation")
 map_controls = (ASSETS / "guide-mobile-map-controls-r105.css").read_text()
 check('@media (min-width: 761px)' in map_controls and
       'inset: 12px 12px auto auto !important' in map_controls,
@@ -72,7 +72,9 @@ check(react_roots == list(entries), "Only one React root in complete runtime gra
 entry_text = (ASSETS / next(iter(entries))).read_text()
 check("subscribeGuideTheme(c)" in entry_text, "System-theme subscription")
 check("localStorage.setItem(n0,f)" not in entry_text, "No automatic persistence of system preference")
-check("guide-theme-choice" in entry_text, "Manual system/light/dark selection")
+check("GuideThemePicker" in entry_text and
+      "guide-theme-choice" in (ASSETS / "guide-theme-r87.js").read_text(),
+      "Branded manual system/light/dark selection")
 check('setGuideThemePreference(f==="dark"?"light":"dark")' in entry_text, "Manual toggle persistence")
 
 event_name = next(name for name in modules if name.startswith("guide-events-page-"))

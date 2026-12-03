@@ -93,7 +93,7 @@ html, html[data-theme] {
   gap: var(--guide-space-2);
 }
 .guide-theme-settings label { font-size: 14px; color: var(--guide-text); }
-.guide-theme-settings select {
+.guide-theme-settings .guide-appearance {
   width: 100%;
   padding: var(--guide-space-2) var(--guide-space-3);
   border: 1px solid var(--guide-control-border);
@@ -101,8 +101,76 @@ html, html[data-theme] {
   background: var(--guide-card);
   color: var(--guide-text);
   font: inherit;
-  font-size: 16px;
+  font-size: 14px;
+  box-sizing: border-box;
 }
+.guide-appearance summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 44px;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+.guide-appearance summary::-webkit-details-marker { display: none; }
+.guide-appearance summary strong { margin-left: auto; color: var(--guide-link); }
+.guide-appearance fieldset {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 8px 0 0;
+  padding: 8px 0 0;
+  border: 0;
+  border-top: 1px solid var(--guide-border);
+}
+.guide-appearance .guide-appearance__option {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--guide-border);
+  border-radius: 10px;
+  background: var(--guide-page);
+  color: var(--guide-text);
+  cursor: pointer;
+}
+.guide-appearance__option > svg { flex: 0 0 22px; color: var(--guide-link); }
+.guide-appearance__option > span { flex: 1; min-width: 0; }
+.guide-appearance__option :is(strong, small) { display: block; font-size: 14px; line-height: 1.45; }
+.guide-appearance__option small { color: var(--guide-muted); }
+.guide-appearance__option input { flex: 0 0 20px; width: 20px; accent-color: var(--guide-blue); }
+.guide-appearance__option:has(input:checked) { border-color: var(--guide-link); }
+.guide-appearance__option:focus-within { outline: 3px solid var(--guide-focus); outline-offset: 2px; }
+.guide-sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.guide-detail-recovery-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center;
+  padding: 16px; background: #07182acc;
+}
+.guide-detail-recovery {
+  box-sizing: border-box; width: min(100%, 680px); max-height: calc(100dvh - 32px);
+  overflow-y: auto; padding: clamp(18px, 4vw, 32px);
+  border: 1px solid var(--guide-border); border-radius: 16px;
+  background: var(--guide-card); color: var(--guide-text);
+  font-size: 16px; line-height: 1.55; overflow-wrap: anywhere;
+}
+.guide-detail-recovery h2 { margin: 0 0 16px; font-size: clamp(24px, 5vw, 32px); line-height: 1.2; }
+.guide-detail-recovery__kicker { color: var(--guide-link); font-weight: 700; }
+.guide-detail-recovery dl > div { margin-block: 10px; }
+.guide-detail-recovery dt { color: var(--guide-muted); font-size: 14px; }
+.guide-detail-recovery dd { margin: 0; }
+.guide-detail-recovery :is(a, button) {
+  display: flex; align-items: center; min-height: 44px; padding: 8px 12px;
+  margin-block: 8px; border: 1px solid var(--guide-control-border); border-radius: 10px;
+  background: var(--guide-card); color: var(--guide-link); font: inherit;
+}
+.guide-detail-recovery button { background: var(--guide-blue-dark); color: #fff; cursor: pointer; }
+.guide-detail-recovery :is(a, button):focus-visible { outline: 3px solid var(--guide-focus); outline-offset: 3px; }
 /* Existing seasonal SVG hat, garland and snow remain intact. */
 .seasonal-hat { pointer-events: none; }
 .topbar-actions { gap: var(--guide-space-2); }

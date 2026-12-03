@@ -1,6 +1,6 @@
 {
   "release": "guide-r87",
-  "serviceWorker": "v76",
+  "serviceWorker": "v77",
   "assets": {
     "guide-form-controls.js": "guide-form-controls-20261202-r83-guide-r87.js",
     "Cafes-dZ7G8YPa.js": "Cafes-dZ7G8YPa-20261202-r79-guide-r87.js",
@@ -119,6 +119,7 @@
     "guide-refinements-zdMR-g3s-20261202-r83-guide-r87.js",
     "guide-supabase-events-20261201-r65-guide-r87.js",
     "guide-theme-r87.js",
+    "guide-detail-recovery-r87.js",
     "guide-topic-dashboard-20261202-r79-guide-r87.js",
     "hr-4BrNRqrl-20261201-r65-guide-r87.js",
     "index-D37EO5Ka-20261202-r79-guide-r87.js",
