@@ -1,0 +1,6 @@
+/* On phones, keep only the current opening status and rating in the menu's top facts row. */
+@media (max-width: 760px) {
+  .menu-dialog-facts > .menu-dialog-fact:not(.menu-dialog-fact-hours):not(.menu-dialog-fact-rating) {
+    display: none !important;
+  }
+}
