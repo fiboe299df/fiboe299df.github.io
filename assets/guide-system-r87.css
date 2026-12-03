@@ -941,3 +941,136 @@ html body :is(.official-bookings__filters, .reservation-filter-bar) .filter-menu
   html body .official-bookings__filters { grid-template-columns: minmax(0, 1fr) 56px; }
   html body .official-bookings__filters > label:first-child { grid-column: 1 / -1; width: 100%; }
 }
+
+/* Bar icons: user's HSV glass reference, scaled to existing navigation targets.
+ * Layered highlight also works on SVG boxes, without extra DOM or hit targets. */
+:root {
+  --guide-bar-glass: linear-gradient(135deg, #ffffff59, transparent 38%, transparent 72%, #ffffff14),
+    linear-gradient(145deg, rgba(20, 190, 245, .96) 0%, rgba(0, 133, 220, .97) 48%, rgba(0, 75, 180, .99) 100%);
+  --guide-bar-glass-shadow: 0 6px 10px rgba(0, 38, 90, .22),
+    0 2px 5px rgba(0, 40, 100, .18),
+    inset 0 1px 2px rgba(255, 255, 255, .65),
+    inset 0 -2px 3px rgba(0, 30, 100, .25);
+}
+html body :is(.topbar-actions .icon-button, .info-bar .info-bar-icon,
+  .info-bar .info-bar-theme-toggle, .bottom-nav .bottom-link > svg,
+  .app-footer p > svg, .app-footer .footer-logout > svg) {
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, .42) !important;
+  border-radius: 12px !important;
+  background: var(--guide-bar-glass) !important;
+  color: #ffffff !important;
+  box-shadow: var(--guide-bar-glass-shadow) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+html[data-theme="dark"] body {
+  --guide-bar-glass-shadow: 0 6px 12px rgba(0, 0, 0, .36),
+    0 2px 5px rgba(0, 20, 60, .3),
+    inset 0 1px 2px rgba(255, 255, 255, .65),
+    inset 0 -2px 3px rgba(0, 30, 100, .25);
+}
+html body .topbar-actions .icon-button,
+html body .info-bar :is(.info-bar-icon, .info-bar-theme-toggle) {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-grid;
+  place-items: center;
+}
+html body :is(.topbar-actions .icon-button, .info-bar-icon, .info-bar-theme-toggle) > svg {
+  width: 24px;
+  height: 24px;
+  color: #ffffff !important;
+  filter: drop-shadow(0 2px 2px rgba(0, 30, 80, .25));
+}
+html body .bottom-nav .bottom-link > svg {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  border-radius: 9px !important;
+}
+html body .app-footer p > svg,
+html body .app-footer .footer-logout > svg {
+  display: inline-block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  vertical-align: middle;
+  border-radius: 9px !important;
+}
+html body :is(.topbar-actions .icon-button, .info-bar-theme-toggle):hover {
+  border-color: #ffffff !important;
+}
+html body .topbar-actions .icon-button:is(.is-active, .is-open, [aria-expanded="true"]) {
+  outline: 2px solid var(--guide-link);
+  outline-offset: 2px;
+}
+html body :is(.topbar-actions .icon-button, .info-bar-theme-toggle, .bottom-link):focus-visible {
+  outline: 3px solid var(--guide-focus) !important;
+  outline-offset: 3px;
+}
+
+/* Readable source/info strips and footer on phone, tablet and desktop. */
+html body .info-bar {
+  height: auto;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+}
+html body .info-bar .info-bar-copy {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 100%;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+html body .info-bar .info-bar-kicker {
+  color: var(--guide-link);
+  font-size: 14px !important;
+  line-height: 1.5;
+  letter-spacing: .07em;
+}
+html body .info-bar .info-bar-copy strong {
+  color: var(--guide-text);
+  font-size: 18px !important;
+  line-height: 1.4;
+}
+html body .info-bar .info-bar-copy p {
+  color: var(--guide-muted);
+  font-size: 16px !important;
+  line-height: 1.6;
+}
+html body .info-bar .info-bar-copy :is(a, code) {
+  font-size: inherit;
+  color: var(--guide-link);
+}
+html body .info-bar .info-bar-action .button-secondary {
+  min-height: 44px;
+  font-size: 14px !important;
+  white-space: normal;
+}
+html body .app-footer {
+  height: auto;
+  gap: 12px;
+  color: var(--guide-muted);
+  font-size: 16px;
+}
+html body .app-footer p {
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+html body .app-footer p a { color: var(--guide-link); }
+html body .app-footer :is(.footer-top, .footer-logout) {
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--guide-link);
+  font-size: 14px;
+  white-space: normal;
+}

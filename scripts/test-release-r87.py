@@ -19,9 +19,26 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v90", "Manifest service worker")
+check(manifest["serviceWorker"] == "v91", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v90-shell" in sw and "v90-data" in sw, "Cache invalidation")
+check("v91-shell" in sw and "v91-data" in sw, "Cache invalidation")
+bar_styles = (ASSETS / "guide-system-r87.css").read_text()
+bar_styles = bar_styles[bar_styles.index("/* Bar icons: user's HSV glass reference"):]
+check("rgba(20, 190, 245, .96)" in bar_styles and "blur(18px)" in bar_styles,
+      "Bar icons use supplied blue glass gradient and blur")
+check(all(selector in bar_styles for selector in
+          (".topbar-actions .icon-button", ".info-bar .info-bar-icon",
+           ".bottom-nav .bottom-link > svg", ".app-footer p > svg")),
+      "Glass treatment scoped to top, bottom and info bar icons")
+check('html[data-theme="dark"] body' in bar_styles and
+      "outline: 3px solid var(--guide-focus)" in bar_styles,
+      "Bar glass supports dark theme and visible keyboard focus")
+check(re.search(r'\.info-bar \.info-bar-copy p \{[^}]*font-size: 16px !important;', bar_styles),
+      "Info strip body text enlarged to 16px including compact strips")
+check(re.search(r'\.info-bar \.info-bar-copy strong \{[^}]*font-size: 18px !important;', bar_styles),
+      "Info strip heading enlarged to 18px")
+check("overflow-wrap: anywhere" in bar_styles and "min-height: 44px" in bar_styles,
+      "Bar copy wraps and interactive controls retain touch targets")
 map_controls = (ASSETS / "guide-mobile-map-controls-r105.css").read_text()
 check('@media (min-width: 761px)' in map_controls and
       'inset: 12px 12px auto auto !important' in map_controls,
