@@ -8,8 +8,8 @@ app = (root / "assets" / release["assets"]["index-DAZLcMxk.js"]).read_text()
 css = (root / "assets/guide-system-r87.css").read_text().split("/* Mobile/PWA tab labels:")[1]
 assert 'V.key==="restaurants"?"Essen"' in app
 assert 'grid-template-columns: repeat(5, minmax(0, 1fr))' in css
-assert 'clamp(13pt, 1.083333rem, 22px)' in css
-assert 'clamp(11.05pt,' in css  # 13pt * .85
+assert 'clamp(11.5pt, 1.041667rem, 12.5pt)' in css
+assert 'clamp(11.5pt, min(1.041667rem, 27cqi), 12.5pt)' in css
 assert 'white-space: nowrap' in css and 'overflow: visible' in css
 assert 'font-weight: 600' in css and 'font-weight: 700' in css
 assert 'height: 40px' in css and 'padding: 2px' in css
@@ -27,5 +27,5 @@ def contrast(a, b):
 
 for fg, bg in (("344f6b", "e2f1ff"), ("dce7f5", "123a64"), ("ffffff", "1263bf")):
     assert contrast(fg, bg) >= 4.5, (fg, bg)
-print("Mobile tabs: labels, five equal columns, 13pt/85% sizing, contrast, icons and safe-area contracts passed.")
+print("Mobile tabs: labels, five equal columns, 11.5–12.5pt sizing, contrast, icons and safe-area contracts passed.")
 print("Browser font scaling is supported; native iOS Dynamic Type categories do not exist in this web app.")

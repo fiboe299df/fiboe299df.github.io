@@ -1095,8 +1095,8 @@ html body .app-footer :is(.footer-top, .footer-logout) {
   white-space: normal;
 }
 
-/* Mobile/PWA tab labels: 13pt preferred, 85% floor on narrow phones.
- * Relative sizing follows browser text preferences, capped near xxxLarge.
+/* Mobile/PWA tab labels: 11.5–12.5pt responsive sizing.
+ * Relative sizing follows browser text preferences within the requested range.
  * Container units provide the web equivalent of single-line shrink-to-fit. */
 @media (max-width: 760px) {
   html body .bottom-nav {
@@ -1135,8 +1135,8 @@ html body .app-footer :is(.footer-top, .footer-logout) {
     overflow: visible;
     text-overflow: clip;
     white-space: nowrap;
-    font-size: clamp(13pt, 1.083333rem, 22px);
-    font-size: clamp(11.05pt, min(clamp(13pt, 1.083333rem, 22px), 27cqi), 22px);
+    font-size: clamp(11.5pt, 1.041667rem, 12.5pt);
+    font-size: clamp(11.5pt, min(1.041667rem, 27cqi), 12.5pt);
     line-height: 1.15;
     font-weight: inherit;
     letter-spacing: 0;
