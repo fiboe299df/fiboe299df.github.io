@@ -19,9 +19,25 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v75", "Manifest service worker")
+check(manifest["serviceWorker"] == "v76", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v75-shell" in sw and "v75-data" in sw, "Cache invalidation")
+check("v76-shell" in sw and "v76-data" in sw, "Cache invalidation")
+map_controls = (ASSETS / "guide-mobile-map-controls-r105.css").read_text()
+check('@media (min-width: 761px)' in map_controls and
+      'inset: 12px 12px auto auto !important' in map_controls,
+      "Desktop/tablet map actions at top right")
+check('width: 44px !important' in map_controls and 'height: 44px !important' in map_controls,
+      "Compact desktop map actions retain touch targets")
+check('html[data-theme="dark"] body .map-engine-controls' in map_controls and
+      '--map-control-surface: #18263b' in map_controls and
+      'color: var(--map-control-ink) !important' in map_controls,
+      "Map action surfaces and icons follow explicit theme")
+check('button:focus-visible' in map_controls and 'outline: 3px solid' in map_controls,
+      "Map action keyboard focus remains visible")
+check('inset: auto 10px 30px auto !important' in map_controls and
+      'flex-direction: row !important' in map_controls and
+      'width: 38px !important' in map_controls,
+      "Mobile map action placement and sizing unchanged")
 icon_motion = (ASSETS / "guide-icons-r101.css").read_text()
 check("rotate(" not in icon_motion, "Home and topic icons stay straight during interaction")
 for route in ('"/restaurants/"', '"/cafes/"', '"/events/"', '"/reservieren/"', '"/karte/"'):

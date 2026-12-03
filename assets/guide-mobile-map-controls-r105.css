@@ -1,4 +1,60 @@
-/* r105: keep mobile map actions compact and away from the top filter/menu area. */
+/* Map actions: theme-aware on all devices, compact top-right on desktop/tablet.
+ * Mobile placement, dimensions and horizontal arrangement remain unchanged. */
+html body .map-engine-controls {
+  --map-control-surface: #ffffff;
+  --map-control-ink: #003399;
+  --map-control-line: #c5d0e0;
+  --map-control-hover: #eaf0fa;
+  background: var(--map-control-surface) !important;
+  border-color: var(--map-control-line) !important;
+  color: var(--map-control-ink) !important;
+}
+
+html[data-theme="dark"] body .map-engine-controls {
+  --map-control-surface: #18263b;
+  --map-control-ink: #c4dcff;
+  --map-control-line: #526783;
+  --map-control-hover: #293e5b;
+  color-scheme: dark;
+}
+
+html body .map-engine-controls button {
+  background: transparent !important;
+  color: var(--map-control-ink) !important;
+}
+
+html body .map-engine-controls button:hover:not(:disabled) {
+  background: var(--map-control-hover) !important;
+}
+
+html body .map-engine-controls button:focus-visible {
+  outline: 3px solid var(--map-control-ink) !important;
+  outline-offset: -3px;
+}
+
+@media (min-width: 761px) {
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls {
+    inset: 12px 12px auto auto !important;
+    flex-direction: column !important;
+    gap: 0;
+    padding: 2px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 14px rgba(11, 35, 73, .2) !important;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls button {
+    width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    border-radius: 8px !important;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls button svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
 @media (max-width: 760px) {
   .map-engine-controls {
     inset: auto 10px 30px auto !important;
@@ -7,7 +63,7 @@
     gap: 2px;
     padding: 3px !important;
     border-radius: 12px !important;
-    background: color-mix(in srgb, var(--guide-card, #fff) 92%, transparent) !important;
+    background: var(--map-control-surface, #fff) !important;
     box-shadow: 0 4px 14px rgba(11, 35, 73, .18) !important;
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
