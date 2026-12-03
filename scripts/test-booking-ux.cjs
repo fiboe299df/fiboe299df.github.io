@@ -47,6 +47,12 @@ for (const label of ['Meine Events', 'Weitere Filter']) {
 }
 assert.ok(events.includes(": 'Kategorie',"), 'Category icon has a descriptive tooltip');
 const eventCSS = fs.readFileSync('assets/guide-system-r87.css', 'utf8');
+const desktopControls = eventCSS.slice(eventCSS.indexOf('/* Tablet/desktop: view selection first'));
+assert.ok(desktopControls.includes('@media (min-width: 700px)'), 'Inline event controls are tablet/desktop only');
+assert.match(desktopControls, /\.hsev-view-switch \{[^}]*grid-column: 1;[^}]*grid-row: 1;/,
+  'View controls remain on the left');
+assert.match(desktopControls, /\.hsev-action-row \{[^}]*grid-column: 2;[^}]*grid-row: 1;/,
+  'Filter icons sit beside Calendar in the same row');
 assert.match(eventCSS, /\.hsev-action-row \{[^}]*display: grid;[^}]*repeat\(3, minmax\(0, 1fr\)\)/,
   'Event filter controls occupy equal columns');
 assert.match(eventCSS, /\.hsev-action-row :is\(\.hsev-categories[^}]*padding: 0;[^}]*overflow: visible;/,

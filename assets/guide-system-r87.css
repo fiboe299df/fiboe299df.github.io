@@ -630,3 +630,22 @@ html body .hsev-page .hsev-action-row :is(.hsev-category-panel, .hsev-filter-pan
   margin: 0;
   overflow-x: hidden;
 }
+
+/* Tablet/desktop: view selection first, compact filter icons beside Calendar.
+ * Below 700px the existing two-row mobile layout is unchanged. */
+@media (min-width: 700px) {
+  html body .hsev-page > .hsev-toolbar {
+    grid-template-columns: minmax(0, 1fr) 184px;
+    column-gap: 16px;
+  }
+  html body .hsev-page > .hsev-toolbar > .hsev-view-switch {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  html body .hsev-page > .hsev-toolbar > .hsev-action-row {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: repeat(3, 56px);
+  }
+}
