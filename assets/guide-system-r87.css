@@ -800,12 +800,42 @@ html body .filter-menu[data-filter-kind] .filter-menu-button:focus-visible {
 }
 html body .place-filter-group {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(44px, 56px));
+  justify-content: center;
+  align-items: center;
+  gap: clamp(4px, 1.5vw, 8px);
 }
-html body .place-filter-group > .filter-menu[data-filter-kind] { position: static; }
+html body .place-filter-group > .filter-menu[data-filter-kind] {
+  position: static;
+  width: 100%;
+  min-width: 0;
+}
+html body .place-filter-group > .filter-menu[data-filter-kind] .filter-menu-button { width: 100%; }
+@media (min-width: 700px) {
+  html body .place-filter-group {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  html body .place-filter-group > .filter-menu[data-filter-kind] .filter-menu-button {
+    height: 64px;
+    min-height: 64px;
+  }
+}
+@media (max-width: 699px) {
+  /* Keep the explanatory text available to the grid's aria-describedby. */
+  html body .hsv-topic-dashboard[data-topic-kind="places"] > .hsv-topic-dashboard__help {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 html body .place-filter-group .filter-menu-popover {
   left: 0;
   right: auto;

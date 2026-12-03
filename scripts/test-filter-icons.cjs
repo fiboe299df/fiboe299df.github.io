@@ -59,4 +59,13 @@ assert.ok(css.includes('.filter-menu-button[data-active="true"]::after'),'Active
 assert.ok(css.includes('width: 56px;')&&css.includes('outline: 3px solid var(--guide-focus)'),'Touch targets and focus rings retained');
 const bookings=fs.readFileSync('assets/guide-official-reservations-20261202-r79-guide-r87.js','utf8');
 assert.equal((bookings.match(/jsx\.jsx\(IconFilterMenu/g)||[]).length,2,'Booking list filters use the same icon component');
+assert.match(css, /html body \.place-filter-group \{[^}]*repeat\(4, minmax\(44px, 56px\)\)[^}]*justify-content: center;/,
+  'Mobile: four compact filter icons are centered');
+assert.match(css, /@media \(min-width: 700px\) \{\s*html body \.place-filter-group \{[^}]*repeat\(4, minmax\(0, 1fr\)\)/,
+  'Tablet and desktop: four equally wide filter buttons');
+assert.match(css, /@media \(max-width: 699px\) \{[^}]*data-topic-kind="places"[^}]*clip-path: inset\(50%\)/,
+  'Only mobile place-topic help text is visually hidden');
+const topics=fs.readFileSync('assets/guide-topic-dashboard-20261202-r79-guide-r87.js','utf8');
+assert.ok(topics.includes("'data-topic-kind': noun === 'Termine' ? 'events' : 'places'"),
+  'Event help is not affected by the restaurant/cafe change');
 console.log('Icon filters: mappings, gold star, accessible state, open/reset/multi/single selection and booking integration passed.');

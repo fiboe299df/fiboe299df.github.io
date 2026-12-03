@@ -150,7 +150,8 @@ export function TopicDashboard({
     ? ({ 'Guide-Orte': 'Guide-Ort', 'Guide-Cafés': 'Guide-Café', Termine: 'Termin' }[noun] || noun)
     : noun;
   return jsxs('section', {
-    className: 'hsv-topic-dashboard', 'aria-labelledby': `${id}-title`, children: [
+    className: 'hsv-topic-dashboard', 'data-topic-kind': noun === 'Termine' ? 'events' : 'places',
+    'aria-labelledby': `${id}-title`, children: [
       jsxs('div', { className: 'hsv-topic-dashboard__heading', children: [
         jsx('h2', { id: `${id}-title`, className: 'hsv-topic-dashboard__title', children: title }),
         activeKey && jsx('button', {
