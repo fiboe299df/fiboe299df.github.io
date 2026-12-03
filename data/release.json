@@ -1,6 +1,6 @@
 {
-  "release": "guide-r91",
-  "serviceWorker": "v78",
+  "release": "guide-r92",
+  "serviceWorker": "v79",
   "assets": {
     "guide-form-controls.js": "guide-form-controls-20261202-r83-guide-r87.js",
     "Cafes-dZ7G8YPa.js": "Cafes-dZ7G8YPa-20261202-r79-guide-r87.js",
@@ -78,7 +78,8 @@
     "hsv-dropdowns-20261203-r90": "hsv-dropdowns-20261203-r90.js",
     "index-DAZLcMxk-20261203-r91-guide-r91": "index-DAZLcMxk-20261203-r91-guide-r91.js",
     "core-DAZLcMxk-20261203-r91-guide-r91": "core-DAZLcMxk-20261203-r91-guide-r91.js",
-    "MapPage-CkuufOui-20261203-r91-guide-r91": "MapPage-CkuufOui-20261203-r91-guide-r91.js"
+    "MapPage-CkuufOui-20261203-r91-guide-r91": "MapPage-CkuufOui-20261203-r91-guide-r91.js",
+    "guide-mobile-tune.css": "guide-mobile-tune-r106.css"
   },
   "moduleGraph": [
     "Cafes-dZ7G8YPa-20261202-r79-guide-r87.js",
