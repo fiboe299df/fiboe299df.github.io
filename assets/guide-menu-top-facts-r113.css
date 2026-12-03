@@ -1,0 +1,39 @@
+/* Phone-only details for the menu facts and rating filter. */
+@media (max-width: 760px) {
+  .menu-dialog-facts > .menu-dialog-fact:not(.menu-dialog-fact-hours):not(.menu-dialog-fact-rating) {
+    display: none !important;
+  }
+
+  .menu-dialog-fact-rating > span > strong {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 8px;
+  }
+
+  .menu-dialog-rating-value {
+    font-size: 22px !important;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .menu-dialog-fact-hours > span > strong {
+    max-width: 100%;
+    white-space: pre-line !important;
+    overflow-wrap: anywhere;
+    line-height: 1.3 !important;
+  }
+
+  .filter-rating-number {
+    color: #173b68;
+    font-size: 14px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  html[data-theme="dark"] .filter-rating-number {
+    color: #f1f5fb;
+  }
+}

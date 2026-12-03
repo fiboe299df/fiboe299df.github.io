@@ -19,9 +19,9 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v77", "Manifest service worker")
+check(manifest["serviceWorker"] == "v90", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v77-shell" in sw and "v77-data" in sw, "Cache invalidation")
+check("v90-shell" in sw and "v90-data" in sw, "Cache invalidation")
 map_controls = (ASSETS / "guide-mobile-map-controls-r105.css").read_text()
 check('@media (min-width: 761px)' in map_controls and
       'inset: 12px 12px auto auto !important' in map_controls,
@@ -46,14 +46,14 @@ entries = set()
 for route in ("", "restaurants/", "cafes/", "events/", "reservieren/", "karte/", "404.html"):
     path = ROOT / (route if route.endswith(".html") else route + "index.html")
     html = path.read_text()
-    entry = re.search(r'<script[^>]+src="/assets/([^"]+)"', html)[1]
+    entry = re.search(r'<script(?=[^>]*type="module")[^>]+src="/assets/([^"]+)"', html)[1]
     entries.add(entry)
     check("guide-system-r87.css" in html, f"Styles on {route}")
     check("guide-minimal-r103.css" in html, f"Minimal release styles on {route}")
     check("guide-mobile-topics-r104.css" in html, f"Mobile topic repair on {route}")
     check("guide-mobile-map-controls-r105.css" in html, f"Mobile map controls on {route}")
     check("hsv-corporate-design.css" not in html, f"No competing corporate overrides on {route}")
-check(entries == {"index-DAZLcMxk-guide-r87.js"}, "One HTML entry")
+check(entries == {manifest["assets"]["index-DAZLcMxk.js"]}, "One HTML entry")
 
 react_roots = []
 for name in modules:

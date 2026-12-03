@@ -1,0 +1,116 @@
+/* r108 mobile polish: live opening status, gold rating filters and a proper lower-left map menu. */
+
+/* Keep status visible briefly; the companion timer removes the whole status node after three seconds. */
+html body .app-frame[data-section="map"] .atlas .atlas-data-status {
+  display: flex !important;
+}
+
+/* Render rating thresholds as gold, proportionally filled stars while retaining button labels for AT. */
+.filter-rating-stars {
+  position: relative;
+  display: inline-block;
+  color: #b9c5d5;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.filter-rating-stars::before {
+  content: "★★★★★";
+}
+
+.filter-rating-stars::after {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--rating-fill, 0%);
+  overflow: hidden;
+  color: #e3ad24;
+  content: "★★★★★";
+  white-space: nowrap;
+}
+
+html[data-theme="dark"] .filter-rating-stars {
+  color: #64748b;
+}
+
+@media (max-width: 760px) {
+  .menu-dialog-fact-hours > span > strong {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  /* Single burger trigger at the lower-left; the remaining actions open above it. */
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls {
+    inset: auto auto calc(28px + env(safe-area-inset-bottom)) 12px !important;
+    left: 12px !important;
+    right: auto !important;
+    bottom: calc(28px + env(safe-area-inset-bottom)) !important;
+    z-index: 30 !important;
+    flex-direction: column-reverse !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    border: 1px solid var(--map-control-line, #c5d0e0) !important;
+    border-radius: 13px !important;
+    background: var(--map-control-surface, #fff) !important;
+    box-shadow: 0 6px 20px rgba(0, 25, 66, .24) !important;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls > button:not(.map-engine-menu-toggle) {
+    display: none !important;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls.is-open > button:not(.map-engine-menu-toggle) {
+    display: flex !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 9px !important;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls .map-engine-menu-toggle {
+    display: flex !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 9px !important;
+    background: var(--map-control-hover, #eaf0fa) !important;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls button svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-menu-icon {
+    position: relative;
+    display: block;
+    width: 19px;
+    height: 13px;
+    border-top: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-menu-icon::after {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    width: 100%;
+    border-top: 2px solid currentColor;
+    content: "";
+  }
+}
+
+@media (max-width: 380px) {
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls {
+    left: 8px !important;
+    right: auto !important;
+  }
+}

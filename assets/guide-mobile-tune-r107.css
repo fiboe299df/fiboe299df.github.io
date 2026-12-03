@@ -1,0 +1,150 @@
+/* r107 mobile refinements: hours + gold stars, readable address and expandable map controls. */
+@media (max-width: 760px) {
+  /* Use hours and rating as the compact key facts; fall back to menu content if unavailable. */
+  .menu-dialog-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-bottom: 7px !important;
+  }
+
+  .menu-dialog-facts > .menu-dialog-fact {
+    display: none !important;
+    min-height: 44px !important;
+    padding: 5px 7px !important;
+    gap: 5px !important;
+    align-items: center !important;
+  }
+
+  .menu-dialog-facts > .menu-dialog-fact-rating,
+  .menu-dialog-facts > .menu-dialog-fact-hours {
+    display: flex !important;
+  }
+
+  .menu-dialog-facts:not(:has(> .menu-dialog-fact-hours)) > .menu-dialog-fact-pages,
+  .menu-dialog-facts:not(:has(> .menu-dialog-fact-rating)) > .menu-dialog-fact-pages {
+    display: flex !important;
+  }
+
+  .menu-dialog-facts:not(:has(> .menu-dialog-fact-rating)):not(:has(> .menu-dialog-fact-hours)):not(:has(> .menu-dialog-fact-pages)) > .menu-dialog-fact-items {
+    display: flex !important;
+  }
+
+  .menu-dialog-facts > .menu-dialog-fact > svg {
+    width: 13px !important;
+    height: 13px !important;
+    margin-top: 0 !important;
+  }
+
+  .menu-dialog-facts > .menu-dialog-fact small {
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+  }
+
+  .menu-dialog-facts > .menu-dialog-fact strong {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+
+  .menu-dialog-fact-rating > svg {
+    fill: #f6bf26 !important;
+    stroke: #d99a00 !important;
+  }
+
+  .menu-dialog-fact-rating .menu-dialog-rating-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    white-space: nowrap;
+  }
+
+  .menu-dialog-fact-rating .menu-dialog-rating-star {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* Let the address in the header wrap instead of being ellipsized. */
+  .menu-dialog-head .menu-dialog-heading {
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+  }
+
+  .menu-dialog-head .menu-mobile-meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.25 !important;
+  }
+
+  .menu-dialog-head .menu-mobile-meta > svg {
+    flex: 0 0 auto !important;
+    margin-top: 1px;
+  }
+
+  /* The compact trigger stays at the lower-right; its controls expand upward. */
+  .app-frame[data-section="map"] .atlas .map-engine-controls {
+    z-index: 12 !important;
+    flex-direction: column-reverse !important;
+    align-items: stretch !important;
+    gap: 2px !important;
+    padding: 3px !important;
+    border-radius: 11px !important;
+  }
+
+  .app-frame[data-section="map"] .atlas .map-engine-menu-toggle {
+    display: flex !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    border-radius: 8px !important;
+  }
+
+  .app-frame[data-section="map"] .atlas .map-engine-controls > button:not(.map-engine-menu-toggle) {
+    display: none !important;
+  }
+
+  .app-frame[data-section="map"] .atlas .map-engine-controls.is-open > button:not(.map-engine-menu-toggle) {
+    display: flex !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    border-radius: 8px !important;
+  }
+
+  .app-frame[data-section="map"] .atlas .map-engine-controls button svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  .app-frame[data-section="map"] .atlas .map-engine-menu-icon {
+    position: relative;
+    display: block;
+    width: 17px;
+    height: 12px;
+    border-top: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+  }
+
+  .app-frame[data-section="map"] .atlas .map-engine-menu-icon::after {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    width: 100%;
+    border-top: 2px solid currentColor;
+    content: "";
+  }
+}
+
+@media (max-width: 380px) {
+  .app-frame[data-section="map"] .atlas .map-engine-controls {
+    right: 8px !important;
+    bottom: 28px !important;
+  }
+}

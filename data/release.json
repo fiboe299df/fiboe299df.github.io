@@ -1,6 +1,6 @@
 {
-  "release": "guide-r87",
-  "serviceWorker": "v77",
+  "release": "guide-r102",
+  "serviceWorker": "v90",
   "assets": {
     "guide-form-controls.js": "guide-form-controls-20261202-r83-guide-r87.js",
     "Cafes-dZ7G8YPa.js": "Cafes-dZ7G8YPa-20261202-r79-guide-r87.js",
@@ -11,7 +11,7 @@
     "InfoBar-BF1CvJuH.js": "InfoBar-BF1CvJuH-20261202-r79-guide-r87.js",
     "InteractiveMap-B98wEXTK.css": "InteractiveMap-B98wEXTK-20261201-r65.css",
     "InteractiveMap-Prb33iW8.js": "InteractiveMap-Prb33iW8-20261202-r86-guide-r87.js",
-    "MapPage-CkuufOui.js": "MapPage-CkuufOui-20261202-r83-guide-r87.js",
+    "MapPage-CkuufOui.js": "MapPage-CkuufOui-20261203-r91-guide-r91.js",
     "MapPage-DbjA3-6G.css": "MapPage-DbjA3-6G-20261201-r65.css",
     "MapPanel-D7s4vhZP.js": "MapPanel-D7s4vhZP-20261202-r79-guide-r87.js",
     "NotFound-Dt1eoI-K.js": "NotFound-Dt1eoI-K-20261202-r79-guide-r87.js",
@@ -49,7 +49,7 @@
     "guide-supabase-events.js": "guide-supabase-events-20261201-r65-guide-r87.js",
     "hr-4BrNRqrl.js": "hr-4BrNRqrl-20261201-r65-guide-r87.js",
     "index-D37EO5Ka.js": "index-D37EO5Ka-20261202-r83-guide-r87.js",
-    "index-DAZLcMxk.js": "index-DAZLcMxk-guide-r87.js",
+    "index-DAZLcMxk.js": "index-DAZLcMxk-20261203-r91-guide-r91.js",
     "index-Dn0eLxP1.css": "index-Dn0eLxP1-20261201-r65.css",
     "it-DQ75smmz.js": "it-DQ75smmz-20261201-r65-guide-r87.js",
     "ja--OJ1oSTB.js": "ja--OJ1oSTB-20261201-r65-guide-r87.js",
@@ -70,10 +70,19 @@
     "guide-events-compact.css": "guide-events-compact-20261201-r65.css",
     "guide-map-compact.css": "guide-map-compact-20261201-r65.css",
     "guide-booking-compact.css": "guide-booking-compact-20261201-r65.css",
-    "core-DAZLcMxk.js": "core-DAZLcMxk-20261202-r83-guide-r87.js",
+    "core-DAZLcMxk.js": "core-DAZLcMxk-20261203-r91-guide-r91.js",
     "guide-comealone.js": "guide-comealone-20261202-r80-guide-r87.js",
     "guide-ui-r80.css": "guide-ui-r80.css",
-    "guide-system.css": "guide-system-r87.css"
+    "guide-system.css": "guide-system-r87.css",
+    "hsv-dropdowns.js": "hsv-dropdowns-20261203-r90.js",
+    "hsv-dropdowns-20261203-r90": "hsv-dropdowns-20261203-r90.js",
+    "index-DAZLcMxk-20261203-r91-guide-r91": "index-DAZLcMxk-20261203-r91-guide-r91.js",
+    "core-DAZLcMxk-20261203-r91-guide-r91": "core-DAZLcMxk-20261203-r91-guide-r91.js",
+    "MapPage-CkuufOui-20261203-r91-guide-r91": "MapPage-CkuufOui-20261203-r91-guide-r91.js",
+    "guide-mobile-tune.css": "guide-mobile-tune-r108.css",
+    "guide-map-status-timeout.js": "guide-map-status-timeout-r111.js",
+    "guide-menu-top-facts.css": "guide-menu-top-facts-r113.css",
+    "guide-map-desktop-zoom.css": "guide-map-desktop-zoom-r114.css"
   },
   "moduleGraph": [
     "Cafes-dZ7G8YPa-20261202-r79-guide-r87.js",
@@ -82,7 +91,6 @@
     "Home-DKklGiRd-20261202-r79-guide-r87.js",
     "InfoBar-BF1CvJuH-20261202-r79-guide-r87.js",
     "InteractiveMap-Prb33iW8-20261202-r86-guide-r87.js",
-    "MapPage-CkuufOui-20261202-r83-guide-r87.js",
     "MapPanel-D7s4vhZP-20261202-r79-guide-r87.js",
     "NotFound-Dt1eoI-K-20261202-r79-guide-r87.js",
     "PlaceDetail-DKu90Hmb-20261202-r86-guide-r87.js",
@@ -124,7 +132,6 @@
     "hr-4BrNRqrl-20261201-r65-guide-r87.js",
     "index-D37EO5Ka-20261202-r79-guide-r87.js",
     "index-D37EO5Ka-20261202-r83-guide-r87.js",
-    "index-DAZLcMxk-guide-r87.js",
     "it-DQ75smmz-20261201-r65-guide-r87.js",
     "ja--OJ1oSTB-20261201-r65-guide-r87.js",
     "maplibre-gl-DmjOsv8O-20261202-r83-guide-r87.js",
@@ -135,6 +142,10 @@
     "pl-DiRfmMGW-20261201-r65-guide-r87.js",
     "pt-B8SmbHXw-20261201-r65-guide-r87.js",
     "tr-Js-Q9Qh2-20261201-r65-guide-r87.js",
-    "zh-BxEHCcCd-20261201-r65-guide-r87.js"
+    "zh-BxEHCcCd-20261201-r65-guide-r87.js",
+    "core-DAZLcMxk-20261203-r91-guide-r91.js",
+    "MapPage-CkuufOui-20261203-r91-guide-r91.js",
+    "hsv-dropdowns-20261203-r90.js",
+    "index-DAZLcMxk-20261203-r91-guide-r91.js"
   ]
 }
