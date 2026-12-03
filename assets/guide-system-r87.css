@@ -1111,12 +1111,13 @@ html body .app-footer :is(.footer-top, .footer-logout) {
     box-sizing: border-box;
     min-width: 0;
     width: 100%;
-    min-height: 60px;
+    min-height: 72px;
     gap: 2px;
     padding: 2px 2px;
-    font-size: clamp(9.35px, 3.2vw, 11px) !important;
+    font-size: clamp(11.05px, 3.4vw, 13px) !important;
     line-height: 1.2;
-    font-weight: 700;
+    font-weight: 600;
+    color: #173b68 !important;
   }
 
   html body .bottom-nav .bottom-link.is-active {
@@ -1126,10 +1127,10 @@ html body .app-footer :is(.footer-top, .footer-logout) {
   }
 
   html body .bottom-nav .bottom-link > svg {
-    flex: 0 0 42px;
-    width: 42px;
-    height: 42px;
-    padding: 7px;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 6px;
     border-radius: 10px !important;
   }
 
