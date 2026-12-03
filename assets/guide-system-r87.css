@@ -1074,3 +1074,63 @@ html body .app-footer :is(.footer-top, .footer-logout) {
   font-size: 14px;
   white-space: normal;
 }
+
+/* Mobile/PWA tab labels: 13pt preferred, 85% floor on narrow phones.
+ * Relative sizing follows browser text preferences, capped near xxxLarge.
+ * Container units provide the web equivalent of single-line shrink-to-fit. */
+@media (max-width: 760px) {
+  html body .bottom-nav {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 2px;
+    height: calc(76px + env(safe-area-inset-bottom, 0px));
+    padding: 4px max(4px, env(safe-area-inset-right, 0px))
+      calc(4px + env(safe-area-inset-bottom, 0px))
+      max(4px, env(safe-area-inset-left, 0px));
+  }
+  html body .bottom-nav .bottom-link {
+    box-sizing: border-box;
+    container-type: inline-size;
+    width: 100%;
+    min-width: 0;
+    min-height: 68px;
+    padding: 2px;
+    gap: 3px;
+    color: #344f6b;
+    font-weight: 600;
+  }
+  html body .bottom-nav .bottom-link > svg {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 7px;
+    border-radius: 11px !important;
+  }
+  html body .bottom-nav .bottom-link > span {
+    display: block;
+    width: max-content;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+    font-size: clamp(13pt, 1.083333rem, 22px);
+    font-size: clamp(11.05pt, min(clamp(13pt, 1.083333rem, 22px), 27cqi), 22px);
+    line-height: 1.15;
+    font-weight: inherit;
+    letter-spacing: 0;
+  }
+  html[data-theme="dark"] body .bottom-nav .bottom-link { color: #dce7f5; }
+  html body .bottom-nav .bottom-link.is-active {
+    color: #ffffff;
+    background: linear-gradient(145deg, #1263bf, #08458f);
+    font-weight: 700;
+  }
+  html body .app-column {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+  html body .offline-banner {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
