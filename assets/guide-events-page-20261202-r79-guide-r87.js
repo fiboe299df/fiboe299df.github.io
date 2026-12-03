@@ -477,7 +477,7 @@ export default function HsevEventsPage({
       hsevJsx('div', {
         className: 'hsev-categories',
         children: hsevJsxs('details', {
-          className: 'hsev-category-details',
+          className: 'hsev-category-details', name: `${componentId}-filter-disclosure`,
           onKeyDown: event => {
             if (event.key === 'Escape') {
               event.currentTarget.open = false;
@@ -504,7 +504,7 @@ export default function HsevEventsPage({
         })
       }),
           hsevJsxs('details', {
-            className: 'hsev-filter-details', ref: filterDetails,
+            className: 'hsev-filter-details', ref: filterDetails, name: `${componentId}-filter-disclosure`,
             onKeyDown: event => {
               if (event.key === 'Escape' && filterDetails.current?.open) {
                 event.preventDefault(); event.stopPropagation();

@@ -46,6 +46,13 @@ for (const label of ['Meine Events', 'Weitere Filter']) {
   assert.ok(events.includes(`title: '${label}'`), `Icon tooltip: ${label}`);
 }
 assert.ok(events.includes(": 'Kategorie',"), 'Category icon has a descriptive tooltip');
+const eventCSS = fs.readFileSync('assets/guide-system-r87.css', 'utf8');
+assert.match(eventCSS, /\.hsev-action-row \{[^}]*display: grid;[^}]*repeat\(3, minmax\(0, 1fr\)\)/,
+  'Event filter controls occupy equal columns');
+assert.match(eventCSS, /\.hsev-action-row :is\(\.hsev-categories[^}]*padding: 0;[^}]*overflow: visible;/,
+  'Category wrapper cannot create a clipped horizontal scroller');
+assert.equal(events.split('name: `${componentId}-filter-disclosure`').length - 1, 2,
+  'Category and additional filters form an exclusive disclosure group');
 assert.ok(css.includes('grid-template-columns: repeat(3, minmax(0, 1fr)) !important'));
 assert.ok(/\.home-minimal \.home-area-grid\s*\{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\) !important;/.test(css),
   'Dashboard keeps its four tiles in two columns');
