@@ -1,6 +1,6 @@
 {
-  "release": "guide-r99",
-  "serviceWorker": "v86",
+  "release": "guide-r100",
+  "serviceWorker": "v87",
   "assets": {
     "guide-form-controls.js": "guide-form-controls-20261202-r83-guide-r87.js",
     "Cafes-dZ7G8YPa.js": "Cafes-dZ7G8YPa-20261202-r79-guide-r87.js",
@@ -81,7 +81,7 @@
     "MapPage-CkuufOui-20261203-r91-guide-r91": "MapPage-CkuufOui-20261203-r91-guide-r91.js",
     "guide-mobile-tune.css": "guide-mobile-tune-r108.css",
     "guide-map-status-timeout.js": "guide-map-status-timeout-r111.js",
-    "guide-menu-top-facts.css": "guide-menu-top-facts-r112.css"
+    "guide-menu-top-facts.css": "guide-menu-top-facts-r113.css"
   },
   "moduleGraph": [
     "Cafes-dZ7G8YPa-20261202-r79-guide-r87.js",
