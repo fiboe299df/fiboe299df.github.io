@@ -95,9 +95,9 @@ html, html[data-theme] {
 .guide-theme-settings label { font-size: 14px; color: var(--guide-text); }
 .guide-theme-settings .guide-appearance {
   width: 100%;
-  padding: 0 6px 6px;
+  padding: 0 4px 4px;
   border: 1px solid var(--guide-control-border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--guide-card);
   color: var(--guide-text);
   font: inherit;
@@ -107,47 +107,47 @@ html, html[data-theme] {
 .guide-appearance summary {
   display: flex;
   align-items: center;
-  min-height: 44px;
-  gap: 6px;
-  padding: 6px 4px;
+  min-height: 40px;
+  gap: 5px;
+  padding: 4px 3px;
   border-bottom: 1px solid var(--guide-border);
   cursor: pointer;
   list-style: none;
 }
 .guide-appearance summary::-webkit-details-marker { display: none; }
-.guide-appearance summary > span:first-child { font-size: 15px; }
-.guide-appearance summary strong { margin-left: auto; color: var(--guide-link); font-size: 16px; }
-.guide-appearance summary > span:last-child { font-size: 16px; line-height: 1; }
+.guide-appearance summary > span:first-child { font-size: 14px; }
+.guide-appearance summary strong { margin-left: auto; color: var(--guide-link); font-size: 15px; }
+.guide-appearance summary > span:last-child { font-size: 15px; line-height: 1; }
 .guide-appearance fieldset {
   display: grid;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
-  margin: 6px 4px 0;
+  margin: 4px 3px 0;
   padding: 0;
   border: 0;
 }
 .guide-appearance .guide-appearance__option {
   display: flex;
   align-items: center;
-  min-height: 44px;
-  gap: 8px;
-  padding: 6px 8px;
+  min-height: 38px;
+  gap: 6px;
+  padding: 4px 6px;
   border: 1px solid var(--guide-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--guide-page-secondary);
   color: var(--guide-text);
   cursor: pointer;
 }
-.guide-appearance__option > svg { flex: 0 0 22px; width: 22px; height: 22px; color: var(--guide-link); }
+.guide-appearance__option > svg { flex: 0 0 18px; width: 18px; height: 18px; color: var(--guide-link); }
 .guide-appearance__option > span { flex: 1; min-width: 0; }
-.guide-appearance__option strong { display: block; font-size: 14px; line-height: 1.3; }
+.guide-appearance__option strong { display: block; font-size: 12px; line-height: 1.3; }
 .guide-appearance__option small { color: var(--guide-muted); }
 .guide-appearance__option input {
   appearance: none;
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
-  min-height: 20px;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
   margin: 0;
   border: 2px solid var(--guide-control-border);
   border-radius: 50%;
