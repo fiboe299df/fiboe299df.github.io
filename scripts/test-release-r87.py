@@ -19,9 +19,9 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v92", "Manifest service worker")
+check(manifest["serviceWorker"] == "v93", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v92-shell" in sw and "v92-data" in sw, "Cache invalidation")
+check("v93-shell" in sw and "v93-data" in sw, "Cache invalidation")
 bar_styles = (ASSETS / "guide-system-r87.css").read_text()
 bar_styles = bar_styles[bar_styles.index("/* Bar icons: user's HSV glass reference"):]
 check("rgba(20, 190, 245, .96)" in bar_styles and "blur(18px)" in bar_styles,
@@ -63,8 +63,8 @@ entries = set()
 for route in ("", "restaurants/", "cafes/", "events/", "reservieren/", "karte/", "404.html"):
     path = ROOT / (route if route.endswith(".html") else route + "index.html")
     html = path.read_text()
-    check('rel="icon" href="/favicon-r92.png" type="image/png" sizes="64x64"' in html,
-          f"Square borderless favicon on {route}")
+    check('rel="icon" href="/favicon-r93.png" type="image/png" sizes="64x64"' in html,
+          f"Glass favicon on {route}")
     entry = re.search(r'<script(?=[^>]*type="module")[^>]+src="/assets/([^"]+)"', html)[1]
     entries.add(entry)
     check("guide-system-r87.css" in html, f"Styles on {route}")
