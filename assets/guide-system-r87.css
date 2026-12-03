@@ -1074,3 +1074,34 @@ html body .app-footer :is(.footer-top, .footer-logout) {
   font-size: 14px;
   white-space: normal;
 }
+
+
+/* Mobile accessibility: keep the lower navigation readable without overflow. */
+@media (max-width: 760px) {
+  html body .bottom-nav {
+    padding-top: 8px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+
+  html body .bottom-nav .bottom-link {
+    min-height: 56px;
+    gap: 4px;
+    padding: 2px 2px;
+    font-size: 11px !important;
+    line-height: 1.2;
+    font-weight: 750;
+  }
+
+  html body .bottom-nav .bottom-link span {
+    max-width: 100%;
+    font-size: inherit !important;
+    line-height: inherit;
+    text-overflow: clip;
+  }
+}
+
+@media (max-width: 380px) {
+  html body .bottom-nav .bottom-link {
+    font-size: 10px !important;
+  }
+}
