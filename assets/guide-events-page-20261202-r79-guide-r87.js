@@ -123,7 +123,55 @@ function hsevWeekend(today) {
 }
 
 function hsevSearchText(value) {
-  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('de-DE');
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('de-DE').replace(/ß/g, 'ss').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+function hsevIsSaved(event, savedIds) {
+  return (event.aliasIds || [String(event.id)]).some(id => savedIds.has(String(id)));
+}
+
+function hsevFilterEvents(events, filters, savedIds, today, position) {
+  const query = hsevSearchText(filters.query).split(' ').filter(Boolean);
+  const quickRange = filters.quick === 'today' ? { from: today, to: today }
+    : filters.quick === 'tomorrow' ? { from: addDays(today, 1), to: addDays(today, 1) }
+      : filters.quick === 'weekend' ? hsevWeekend(today) : null;
+  const from = filters.from || quickRange?.from, to = filters.to || quickRange?.to;
+  const budget = filters.budget !== '' && Number.isFinite(Number(filters.budget))
+    ? Math.max(0, Number(filters.budget)) : null;
+  if (from && to && from > to) return [];
+  return events.filter(event => {
+    if (filters.mine && !hsevIsSaved(event, savedIds)) return false;
+    const text = hsevSearchText([event.title, event.venue, event.area, event.district, event.categoryLabel].filter(Boolean).join(' '));
+    if (query.some(word => !text.includes(word))) return false;
+    if (filters.category && event.categoryKey !== filters.category) return false;
+    if (filters.district && event.district !== filters.district) return false;
+    if (from && (!event.dateISO || event.dateISO < from)) return false;
+    if (to && (!event.dateISO || event.dateISO > to)) return false;
+    if (filters.price && event.priceInfo?.status !== filters.price) return false;
+    if (budget !== null && (!Number.isFinite(event.priceInfo?.amount) || event.priceInfo.amount > budget)) return false;
+    if (filters.family && event.familyStatus !== filters.family) return false;
+    if (filters.environment && event.environment !== filters.environment) return false;
+    if (filters.radius) {
+      const coordinates = hsevExactCoordinates(event);
+      if (!coordinates || !position || hsevDistanceKm(position, coordinates) > Number(filters.radius)) return false;
+    }
+    return true;
+  });
+}
+
+function hsevRecoveryActions(events, filters, savedIds, today, position) {
+  const candidates = [
+    { label: 'Zeitraum aufheben', patch: { quick: 'all', from: '', to: '' }, enabled: filters.quick !== 'all' || filters.from || filters.to },
+    { label: 'Ohne Suchbegriff', patch: { query: '' }, enabled: filters.query.trim() },
+    { label: 'Alle Kategorien', patch: { category: '' }, enabled: filters.category },
+    { label: 'Auch ungemerkte Events', patch: { mine: false }, enabled: filters.mine },
+    { label: 'Weitere Filter aufheben', patch: { district: '', price: '', budget: '', family: '', environment: '', radius: '' },
+      enabled: ['district', 'price', 'budget', 'family', 'environment', 'radius'].some(key => filters[key] !== '') }
+  ];
+  return candidates.filter(item => item.enabled).map(item => ({
+    ...item, count: hsevFilterEvents(events, { ...filters, ...item.patch }, savedIds, today, position).length
+  })).filter(item => item.count > 0).slice(0, 3);
 }
 
 function hsevPriceText(event) {
@@ -223,6 +271,7 @@ export default function HsevEventsPage({
   const [location, setLocation] = r.useState({ status: 'idle', position: null, message: '' });
   const filterDetails = r.useRef(null);
   const filterSummary = r.useRef(null);
+  const toolbar = r.useRef(null);
   const locationRequest = r.useRef(0);
   const listHeading = r.useRef(null);
   const componentId = `hsev-${r.useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -246,6 +295,15 @@ export default function HsevEventsPage({
   r.useEffect(() => {
     setExpanded(false);
   }, [filters, view]);
+
+  r.useEffect(() => {
+    const closePanels = event => {
+      if (toolbar.current?.contains(event.target) || event.target.closest?.('.hsv-form-portal')) return;
+      toolbar.current?.querySelectorAll('details[open]').forEach(details => { details.open = false; });
+    };
+    document.addEventListener('pointerdown', closePanels);
+    return () => document.removeEventListener('pointerdown', closePanels);
+  }, []);
 
   const normalizedEvents = r.useMemo(
     () => normalizeEvents(Array.isArray(events) ? events : [], updatedAt, now),
@@ -272,41 +330,10 @@ export default function HsevEventsPage({
     ? Math.max(0, Number(filters.budget)) : null;
   const hasInvalidDates = !!(filters.from && filters.to && filters.from > filters.to);
   // One existing normalized pipeline: all non-category filters form the tile-count context.
-  const categoryContextEvents = r.useMemo(() => {
-    const query = hsevSearchText(filters.query.trim());
-    return normalizedEvents.filter(event => {
-      if (hasInvalidDates) return false;
-      if (filters.mine && !savedIds.has(String(event.id))) return false;
-      if (query && !hsevSearchText([
-        event.title, event.venue, event.area, event.district, event.categoryLabel
-      ].filter(Boolean).join(' ')).includes(query)) return false;
-      if (filters.district && event.district !== filters.district) return false;
-      const from = filters.from || quickRange?.from;
-      const to = filters.to || quickRange?.to;
-      if ((from || to) && !event.dateISO) return false;
-      if (from && event.dateISO < from) return false;
-      if (to && event.dateISO > to) return false;
-      if (filters.price && event.priceInfo?.status !== filters.price) return false;
-      if (budget !== null) {
-        const amount = event.priceInfo?.status === 'free' ? 0 : event.priceInfo?.amount;
-        if (!Number.isFinite(amount) || amount > budget) return false;
-      }
-      if (filters.family && event.familyStatus !== filters.family) return false;
-      if (filters.environment && event.environment !== filters.environment) return false;
-      if (filters.radius) {
-        const coordinates = hsevExactCoordinates(event);
-        if (!coordinates || !location.position) return false;
-        if (hsevDistanceKm(location.position, coordinates) > Number(filters.radius)) return false;
-      }
-      return true;
-    }).sort((a, b) => {
-      const aDate = Number.isFinite(a.startMs) ? a.startMs
-        : (a.dateISO ? new Date(`${a.dateISO}T00:00:00Z`).getTime() : Infinity);
-      const bDate = Number.isFinite(b.startMs) ? b.startMs
-        : (b.dateISO ? new Date(`${b.dateISO}T00:00:00Z`).getTime() : Infinity);
-      return aDate - bDate || String(a.title || '').localeCompare(String(b.title || ''), 'de');
-    });
-  }, [normalizedEvents, filters, savedIds, today, location.position, budget, hasInvalidDates]);
+  const categoryContextEvents = r.useMemo(
+    () => hsevFilterEvents(normalizedEvents, { ...filters, category: '' }, savedIds, today, location.position),
+    [normalizedEvents, filters, savedIds, today, location.position]
+  );
 
   const filteredEvents = r.useMemo(() => filters.category
     ? categoryContextEvents.filter(event => event.categoryKey === filters.category)
@@ -315,6 +342,13 @@ export default function HsevEventsPage({
     () => createEventTopics(normalizedEvents, categoryContextEvents),
     [normalizedEvents, categoryContextEvents]
   );
+  const recoveryActions = filteredEvents.length ? [] :
+    hsevRecoveryActions(normalizedEvents, filters, savedIds, today, location.position);
+
+  function recoverFilters(patch) {
+    listHeading.current?.focus({ preventScroll: true });
+    setFilters(previous => ({ ...previous, ...patch }));
+  }
 
   function updateFilter(key, value) {
     setFilters(previous => ({ ...previous, [key]: value }));
@@ -365,8 +399,14 @@ export default function HsevEventsPage({
   }
 
   // Views emit an event; the existing guide's favorite store expects ('event', id).
-  const toggleViewFavorite = typeof onToggleFavorite === 'function'
-    ? event => onToggleFavorite('event', event.id) : undefined;
+  const toggleEventFavorite = typeof onToggleFavorite === 'function' ? (_kind, id) => {
+    const event = normalizedEvents.find(item => String(item.id) === String(id));
+    const savedAliases = (event?.aliasIds || [String(id)]).filter(alias => savedIds.has(String(alias)));
+    if (savedAliases.length) savedAliases.forEach(alias => onToggleFavorite('event', alias));
+    else onToggleFavorite('event', id);
+  } : undefined;
+  const toggleViewFavorite = toggleEventFavorite ? event => toggleEventFavorite('event', event.id) : undefined;
+  const viewFavorites = { ...favorites, events: normalizedEvents.filter(event => hsevIsSaved(event, savedIds)).map(event => event.id) };
 
   const categoryLabel = key => EVENT_CATEGORIES.find(category => category.key === key)?.label || key;
   const activeFilters = [];
@@ -404,7 +444,7 @@ export default function HsevEventsPage({
     || (filters.to && !requestedDates.includes(filters.to))
     || (quickRange && (!requestedDates.includes(quickRange.from) || !requestedDates.includes(quickRange.to)))
   );
-  const hiddenSavedCount = [...savedIds].filter(id => !normalizedEvents.some(event => String(event.id) === id)).length;
+  const hiddenSavedCount = [...savedIds].filter(id => !normalizedEvents.some(event => (event.aliasIds || [String(event.id)]).includes(id))).length;
   const loadingMessage = eventsLoading ? 'Eventauswahl wird aktualisiert …'
     : eventsError ? 'Eventauswahl konnte nicht aktualisiert werden.'
       : `${filteredEvents.length} ${filteredEvents.length === 1 ? 'Termin' : 'Termine'} in dieser Auswahl.`;
@@ -464,7 +504,7 @@ export default function HsevEventsPage({
         ]
       }),
       hsevJsxs('div', {
-        className: 'hsev-toolbar', children: [
+        className: 'hsev-toolbar', ref: toolbar, children: [
         hsevJsxs('div', {
           className: 'hsev-action-row', role: 'group', 'aria-label': 'Eventfilter',
           children: [
@@ -496,7 +536,14 @@ export default function HsevEventsPage({
               children: EVENT_CATEGORIES.map(category => hsevJsx('button', {
                 type: 'button', className: 'hsev-category-chip',
                 'aria-pressed': filters.category === category.key,
-                onClick: () => updateFilter('category', filters.category === category.key ? '' : category.key),
+                onClick: event => {
+                  updateFilter('category', filters.category === category.key ? '' : category.key);
+                  const details = event.currentTarget.closest('details');
+                  if (details) {
+                    details.open = false;
+                    details.querySelector('summary')?.focus({ preventScroll: true });
+                  }
+                },
                 children: category.label
               }, category.key))
             })
@@ -625,14 +672,6 @@ export default function HsevEventsPage({
           })
         ]
       }),
-      activeFilters.length > 0 && hsevJsx('div', {
-        className: 'hsev-active-filters', role: 'group', 'aria-label': 'Aktive Filter einzeln entfernen',
-        children: activeFilters.map(filter => hsevJsxs('button', {
-          type: 'button', className: 'hsev-active-chip', onClick: filter.clear,
-          'aria-label': `Filter entfernen: ${filter.label}`,
-          children: [hsevJsx('span', { children: filter.label }), hsevJsx(HsevIcon, { name: 'close', size: 13 })]
-        }, filter.key))
-      }),
       hsevJsxs('div', {
         className: 'hsev-feed-note', children: [
           hsevJsxs('div', {
@@ -682,34 +721,64 @@ export default function HsevEventsPage({
           })
         ]
       }),
+      activeFilters.length > 0 && hsevJsxs('div', {
+        className: 'hsev-active-filters', role: 'group', 'aria-label': 'Aktive Filter einzeln entfernen',
+        children: [
+          hsevJsx('span', { className: 'hsev-filter-total', children: `${activeFilters.length} aktive Filter` }),
+          ...activeFilters.map(filter => hsevJsxs('button', {
+            type: 'button', className: 'hsev-active-chip',
+            onClick: () => { listHeading.current?.focus({ preventScroll: true }); filter.clear(); },
+            'aria-label': `Filter entfernen: ${filter.label}`,
+            children: [hsevJsx('span', { children: filter.label }), hsevJsx(HsevIcon, { name: 'close', size: 13 })]
+          }, filter.key)),
+          hsevJsx('button', { type: 'button', className: 'hsev-text-button',
+            onClick: () => recoverFilters(HSEV_EMPTY_FILTERS), children: 'Alle zurücksetzen' })
+        ]
+      }),
       hsevJsxs('div', {
         className: 'hsev-results', 'aria-busy': !!eventsLoading, 'aria-labelledby': `${componentId}-results`,
         children: [
-          view === 'list' && (visibleEvents.length ? hsevJsx('div', {
+          view === 'list' && visibleEvents.length > 0 && hsevJsx('div', {
             className: 'hsev-event-list', children: visibleEvents.map(event => hsevJsx(MinimalEventCard, {
-              event, saved: savedIds.has(String(event.id)), today, onOpenEvent, onToggleFavorite,
+              event, saved: hsevIsSaved(event, savedIds), today, onOpenEvent, onToggleFavorite: toggleEventFavorite,
               Icon: HsevIcon, priceText: hsevPriceText, displayDate: hsevDisplayDate
             }, event.instanceId || String(event.id)))
-          }) : hsevJsxs('div', {
+          }),
+          !filteredEvents.length && hsevJsxs('div', {
             className: 'hsev-empty', children: [
               hsevJsx(HsevIcon, { name: eventsLoading ? 'refresh' : 'calendar', size: 26, className: eventsLoading ? 'hsev-spinning' : '' }),
               hsevJsx('h3', { className: 'hsev-empty-title', children: eventsLoading ? 'Auswahl wird geladen' : 'Kein passender Termin in dieser Auswahl' }),
               hsevJsx('p', {
                 children: eventsLoading ? 'Wir rufen die vorhandene Eventquelle ab.'
-                  : activeFilters.length ? 'Ändere deine Filter oder erweitere den Zeitraum. Die Auswahl ist kein vollständiger Veranstaltungskalender.'
+                  : hasInvalidDates ? 'Das Enddatum liegt vor dem Startdatum. Korrigiere die Daten oder hebe den Zeitraum auf.'
+                    : filters.mine && !savedIds.size ? 'Du hast noch keine Events gemerkt. Mit dem Herz auf einer Eventkarte kannst du einen Termin speichern. Wähle „Auch ungemerkte Events“, um die Auswahl zu sehen.'
+                  : activeFilters.length ? 'Die folgenden Vorschläge zeigen, welche einzelne Änderung wieder Treffer liefert. Alle übrigen Filter bleiben erhalten. Die Auswahl ist kein vollständiger Veranstaltungskalender.'
                     : 'Versuche es nach einer Aktualisierung erneut. Die Auswahl ist kein vollständiger Veranstaltungskalender.'
               }),
-              activeFilters.length > 0 && hsevJsx('button', {
-                type: 'button', className: 'hsev-secondary-button',
-                onClick: () => setFilters({ ...HSEV_EMPTY_FILTERS }), children: 'Filter zurücksetzen'
+              !eventsLoading && hsevJsxs('div', {
+                className: 'hsev-recovery-actions', children: [
+                  ...recoveryActions.map(action => hsevJsx('button', {
+                    type: 'button', className: 'hsev-secondary-button',
+                    onClick: () => recoverFilters(action.patch),
+                    children: `${action.label} · ${action.count} Treffer`
+                  }, action.label)),
+                  activeFilters.length > 0 && hsevJsx('button', {
+                    type: 'button', className: 'hsev-secondary-button',
+                    onClick: () => recoverFilters(HSEV_EMPTY_FILTERS), children: 'Filter zurücksetzen'
+                  }),
+                  typeof onRefresh === 'function' && hsevJsx('button', {
+                    type: 'button', className: 'hsev-secondary-button',
+                    onClick: () => onRefresh(), children: 'Auswahl aktualisieren'
+                  })
+                ]
               })
             ]
-          })),
-          view === 'map' && hsevJsx(EventMapView, {
-            events: filteredEvents, onOpenEvent, onToggleFavorite: toggleViewFavorite, favorites, coverage
           }),
-          view === 'calendar' && hsevJsx(EventCalendarView, {
-            events: filteredEvents, onOpenEvent, onToggleFavorite: toggleViewFavorite, favorites, coverage
+          filteredEvents.length > 0 && view === 'map' && hsevJsx(EventMapView, {
+            events: filteredEvents, onOpenEvent, onToggleFavorite: toggleViewFavorite, favorites: viewFavorites, coverage
+          }),
+          filteredEvents.length > 0 && view === 'calendar' && hsevJsx(EventCalendarView, {
+            events: filteredEvents, onOpenEvent, onToggleFavorite: toggleViewFavorite, favorites: viewFavorites, coverage
           }),
           view === 'list' && filteredEvents.length > initialLimit && hsevJsxs('div', {
             className: 'hsev-expand-row', children: [

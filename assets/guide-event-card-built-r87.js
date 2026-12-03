@@ -1,5 +1,5 @@
 import { r, j } from './core-DAZLcMxk-20261202-r83-guide-r87.js';
-import { safeEventUrl } from './guide-events-data-20261201-r65-guide-r87.js';
+import { safeEventUrl, formatUpdatedAt } from './guide-events-data-20261201-r65-guide-r87.js';
 
 /* Uses the existing guide rendering primitives, data model and detail dialog. */
 export function MinimalEventCard({
@@ -16,6 +16,11 @@ export function MinimalEventCard({
   const priceStatus = priceNeedsCheck
     ? 'Beim Veranstalter prüfen'
     : event.isFree ? 'Offizielle Quellenangabe' : 'Preis aus Originalquelle';
+  const status = {
+    cancelled: 'Absage gemeldet',
+    postponed: 'Verschiebung gemeldet',
+    rescheduled: 'Neuer Termin gemeldet'
+  }[event.eventStatus];
   return j.jsxs('article', {
     className: 'hsev-card hsev-card-minimal',
     children: [
@@ -67,7 +72,31 @@ export function MinimalEventCard({
               ' · ', event.time || 'Zeit nicht angegeben'
             ]
           }),
-          j.jsx('p', { className: 'hsev-card-place', children: place })
+          j.jsx('p', { className: 'hsev-card-place', children: place }),
+          status && j.jsx('p', {
+            className: 'hsev-event-status', children: `${status} · aktuellen Stand in der Quelle prüfen.`
+          }),
+          j.jsxs('details', {
+            className: 'hsev-event-provenance', children: [
+              j.jsx('summary', {
+                children: `Quellen & Abrufstand${event.sources?.length > 1 ? ` (${event.sources.length})` : ''}`
+              }),
+              j.jsx('ul', {
+                children: (event.sources || [{ label: event.sourceLabel, url: sourceUrl, fetchedAt: event.sourceFetchedAt }])
+                  .map((source, index) => j.jsxs('li', {
+                    children: [
+                      safeEventUrl(source.url) ? j.jsx('a', {
+                        href: safeEventUrl(source.url), target: '_blank', rel: 'noopener noreferrer',
+                        'aria-label': `${source.label || 'Originalquelle'} (neuer Tab)`,
+                        children: source.label || 'Originalquelle'
+                      }) : j.jsx('span', { children: source.label || 'Quelle unbekannt' }),
+                      j.jsx('span', { children: formatUpdatedAt(source.fetchedAt) })
+                    ]
+                  }, `${source.url}-${index}`))
+              }),
+              j.jsx('p', { children: 'Abrufstand ist keine Bestätigung durch den Veranstalter. Ohne Statusmeldung ist die Durchführung nicht bestätigt.' })
+            ]
+          })
         ]
       }),
       j.jsx('button', {

@@ -47,7 +47,7 @@ export function formatUpdatedAt(value) {
 
 export function getPriceInfo(event) {
   const price = clean(event.price);
-  if (/eintritt\s+frei|freier\s+eintritt|kostenlos|gratis|free entry/i.test(price)) {
+  if (/^(?:eintritt\s+frei|freier\s+eintritt|kostenlos|gratis|free entry)[.!]?$/i.test(price)) {
     return { status: 'free', amount: 0 };
   }
   const match = price.match(/(?:^|\s|ab\s)(\d{1,5}(?:[.,]\d{1,2})?)\s*(?:€|EUR\b|Euro\b)/i);
@@ -162,8 +162,14 @@ export function normalizeEvent(event, updatedAt = null) {
     clean([raw.address.postcode || raw.address.postalCode || raw.address.zip, raw.address.city].filter(Boolean).join(' ')),
   ].filter(Boolean).join(', ') : '';
   const address = typeof raw.address === 'string' ? clean(raw.address) : clean(raw.fullAddress) || addressParts || null;
+  const statusValue = comparable(raw.eventStatus || raw.status).replace(/^https?:\/\/schema.org\//, '');
+  const eventStatus = raw.cancelled === true || raw.canceled === true ||
+    ['cancelled', 'canceled', 'eventcancelled', 'abgesagt'].includes(statusValue) ? 'cancelled'
+    : ['postponed', 'eventpostponed', 'verschoben'].includes(statusValue) ? 'postponed'
+      : ['rescheduled', 'eventrescheduled', 'neu terminiert'].includes(statusValue) ? 'rescheduled' : 'unknown';
   return {
-    ...raw, categoryKey, categoryLabel, district, address, coordinates, environment, familyStatus,
+    ...raw, title: clean(raw.title), venue: clean(raw.venue), time: clean(raw.time) || clean(raw.startTime),
+    categoryKey, categoryLabel, district, address, coordinates, environment, familyStatus, eventStatus,
     sourceFetchedAt, sourceUrl: safeEventUrl(raw.sourceUrl),
     organizerUrl: safeEventUrl(raw.organizerUrl), ticketUrl: safeEventUrl(raw.ticketUrl),
     sourceLabel: clean(raw.sourceLabel) || 'Originalquelle',
@@ -172,14 +178,67 @@ export function normalizeEvent(event, updatedAt = null) {
   };
 }
 
+function eventIdentityText(value) {
+  return comparable(value).replace(/ß/g, 'ss').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+function eventSourceKey(value) {
+  const safe = safeEventUrl(value);
+  if (!safe) return '';
+  const url = new URL(safe);
+  url.hash = '';
+  for (const key of [...url.searchParams.keys()]) {
+    if (/^utm_|^(fbclid|gclid)$/i.test(key)) url.searchParams.delete(key);
+  }
+  url.searchParams.sort();
+  return url.href;
+}
+
+function duplicateKey(event) {
+  const venue = eventIdentityText(event.venue);
+  // Never guess a location or equate an unknown time with a known performance.
+  const place = venue ? `venue:${venue}` : `source:${eventSourceKey(event.sourceUrl)}`;
+  if (!venue && !eventSourceKey(event.sourceUrl)) return '';
+  const time = event.startMinutes === null ? `text:${eventIdentityText(event.time)}` : event.startMinutes;
+  return `${eventIdentityText(event.title)}|${event.dateISO}|${time}|${place}`;
+}
+
+function eventCompleteness(event) {
+  return [event.address, event.district, event.ticketUrl, event.organizerUrl,
+    event.images.length, event.priceInfo.status !== 'unknown', event.sourceFetchedAt].filter(Boolean).length;
+}
+
+function mergeDuplicate(first, next) {
+  // Retain one coherent source record; do not invent a composite price/location.
+  const preferred = eventCompleteness(next) > eventCompleteness(first) ? next : first;
+  const sources = [...first.sources, ...next.sources].filter((source, index, all) =>
+    index === all.findIndex(item => item.url === source.url && item.label === source.label));
+  const statuses = [first.eventStatus, next.eventStatus];
+  return {
+    ...preferred,
+    aliasIds: [...new Set([...first.aliasIds, ...next.aliasIds])],
+    sources,
+    eventStatus: ['cancelled', 'postponed', 'rescheduled'].find(status => statuses.includes(status)) || 'unknown',
+  };
+}
+
 export function normalizeEvents(events = [], updatedAt = null, now = new Date(), options = {}) {
-  const ids = new Set(), content = new Set();
-  return (Array.isArray(events) ? events : []).map(event => normalizeEvent(event, updatedAt)).filter(event => {
-    if (!event.id || !event.title || !validDate(event.dateISO)) return false;
-    if (!options.includeEnded && eventEnded(event, now)) return false;
-    const semantic = comparable(`${event.title}|${event.dateISO}|${event.time}|${event.venue}`);
-    if (ids.has(event.instanceId) || content.has(semantic)) return false;
-    ids.add(event.instanceId); content.add(semantic); return true;
-  }).sort((a, b) => a.dateISO.localeCompare(b.dateISO) ||
+  const groups = [], instances = new Map(), content = new Map();
+  for (const raw of (Array.isArray(events) ? events : [])) {
+    const event = normalizeEvent(raw, updatedAt);
+    if (event.id === null || event.id === undefined || !String(event.id).trim() ||
+      !event.title || !validDate(event.dateISO)) continue;
+    if (!options.includeEnded && eventEnded(event, now)) continue;
+    event.aliasIds = [String(event.id)];
+    event.sources = [{ label: event.sourceLabel, url: event.sourceUrl, fetchedAt: event.sourceFetchedAt }];
+    const key = duplicateKey(event);
+    const index = instances.get(event.instanceId) ?? (key ? content.get(key) : undefined);
+    if (index !== undefined) groups[index] = mergeDuplicate(groups[index], event);
+    else groups.push(event);
+    const target = index ?? groups.length - 1;
+    instances.set(event.instanceId, target);
+    if (key) content.set(key, target);
+  }
+  return groups.sort((a, b) => a.dateISO.localeCompare(b.dateISO) ||
     (a.startMs ?? Infinity) - (b.startMs ?? Infinity) || a.title.localeCompare(b.title, 'de'));
 }

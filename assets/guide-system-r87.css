@@ -649,3 +649,86 @@ html body .hsev-page .hsev-action-row :is(.hsev-category-panel, .hsev-filter-pan
     grid-template-columns: repeat(3, 56px);
   }
 }
+
+/* Narrow layouts and expanded source/filter content must remain usable at zoom. */
+html body .hsev-page :is(.hsev-results, .hsev-event-list, .hsev-card-body) { min-width: 0; }
+html body .hsev-page .hsev-results { overflow-anchor: none; }
+html body .hsev-page .hsev-results-title { scroll-margin-top: 96px; }
+html body .hsev-page :is(.hsev-active-filters, .hsev-recovery-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+html body .hsev-page .hsev-active-filters { margin: 0 0 16px; }
+html body .hsev-page .hsev-active-chip {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html body .hsev-page .hsev-filter-total { font-size: 14px; color: var(--guide-muted); }
+html body .hsev-page .hsev-recovery-actions { justify-content: center; margin-top: 16px; }
+html body .hsev-page .hsev-recovery-actions > button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+html body .hsev-page .hsev-event-status {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--guide-control-border);
+  border-radius: 10px;
+  background: var(--guide-page-secondary);
+  color: var(--guide-text);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+html body .hsev-page .hsev-event-provenance {
+  margin-top: 8px;
+  min-width: 0;
+  color: var(--guide-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+html body .hsev-page .hsev-event-provenance > summary {
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+html body .hsev-page .hsev-event-provenance ul { margin: 0; padding-left: 20px; }
+html body .hsev-page .hsev-event-provenance li > span { display: block; }
+html body .hsev-page .hsev-event-provenance a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--guide-link);
+  text-decoration: underline;
+}
+html body .hsev-page .hsev-event-provenance :is(summary, a):focus-visible {
+  outline: 3px solid var(--guide-focus);
+  outline-offset: 2px;
+}
+html body .hsev-page .hsev-action-row :is(.hsev-category-panel, .hsev-filter-panel) {
+  max-height: min(60vh, 560px);
+  max-height: min(60dvh, 560px);
+  scroll-padding-block: 16px;
+}
+@media (min-width: 700px) and (max-width: 849px) {
+  html body .hsev-page > .hsev-toolbar .hsev-mode-button > span { display: none; }
+}
+@media (max-width: 699px) {
+  html body .hsev-page .hsev-quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    overflow: visible;
+  }
+  html body .hsev-page .hsev-quick-button { min-height: 44px; font-size: 14px; }
+}
