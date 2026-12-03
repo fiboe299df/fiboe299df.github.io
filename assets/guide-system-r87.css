@@ -1116,7 +1116,7 @@ html body .app-footer :is(.footer-top, .footer-logout) {
     padding: 2px 2px;
     font-size: clamp(9.35px, 3.2vw, 11px) !important;
     line-height: 1.2;
-    font-weight: 600;
+    font-weight: 700;
   }
 
   html body .bottom-nav .bottom-link.is-active {
