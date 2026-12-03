@@ -732,3 +732,107 @@ html body .hsev-page .hsev-action-row :is(.hsev-category-panel, .hsev-filter-pan
   }
   html body .hsev-page .hsev-quick-button { min-height: 44px; font-size: 14px; }
 }
+
+/* Icon-only filter bars; full labels and selections remain in tooltips and menus. */
+html body .filter-menu[data-filter-kind] {
+  width: 56px;
+  min-width: 56px;
+  flex: 0 0 56px;
+  margin: 0;
+  padding: 0;
+}
+html body .filter-menu[data-filter-kind] .filter-menu-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  min-height: 56px;
+  padding: 12px;
+  gap: 0;
+  border: 1px solid var(--guide-control-border);
+  border-radius: 14px;
+  background: var(--guide-card);
+  color: var(--guide-link);
+}
+html body .filter-menu[data-filter-kind] :is(.filter-menu-label, .filter-menu-value, .filter-menu-chevron),
+html body .place-filter-group > .place-filter-group-label {
+  display: none;
+}
+html body .filter-menu[data-filter-kind] .filter-menu-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+html body .filter-menu[data-filter-kind="rating"] .filter-menu-icon { color: #895d00; }
+html[data-theme="dark"] body .filter-menu[data-filter-kind="rating"] .filter-menu-icon { color: #f3c553; }
+html body .filter-menu[data-filter-kind] .filter-menu-button[data-active="true"]::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--guide-link);
+}
+html body .filter-menu[data-filter-kind] .filter-menu-button[aria-expanded="true"] {
+  border-color: var(--guide-link);
+  background: var(--guide-page-secondary);
+}
+html body .filter-menu[data-filter-kind] .filter-menu-button:focus-visible {
+  outline: 3px solid var(--guide-focus);
+  outline-offset: 3px;
+}
+html body .place-filter-group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+html body .place-filter-group > .filter-menu[data-filter-kind] { position: static; }
+html body .place-filter-group .filter-menu-popover {
+  left: 0;
+  right: auto;
+  width: min(520px, 100%);
+  box-sizing: border-box;
+}
+html body .filter-menu[data-filter-kind] :is(.filter-menu-head, .filter-menu-option, .filter-menu-close) {
+  font-size: 14px;
+}
+html body .filter-menu[data-filter-kind] :is(.filter-menu-option, .filter-menu-close) { min-height: 44px; }
+html body .official-bookings__filters {
+  grid-template-columns: minmax(0, 1fr) 56px 56px;
+  align-items: end;
+  gap: 8px;
+}
+html body :is(.official-bookings__filters, .reservation-filter-bar) .filter-menu-popover {
+  left: auto;
+  right: 0;
+  width: min(520px, calc(100vw - 32px));
+}
+@media (max-width: 699px) {
+  html body .filter-menu[data-filter-kind] .filter-menu-popover {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-height: min(58dvh, 420px) !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 480px) {
+  html body .official-bookings__filters { grid-template-columns: minmax(0, 1fr) 56px; }
+  html body .official-bookings__filters > label:first-child { grid-column: 1 / -1; width: 100%; }
+}

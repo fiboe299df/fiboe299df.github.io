@@ -1,4 +1,5 @@
 import { HSVSelect, HSVDateInput, HSVTimeInput } from "./guide-form-controls-20261202-r79-guide-r87.js";
+import { F as IconFilterMenu } from "./FilterMenu-DYp1c6bu-20261202-r79-guide-r87.js";
 import {r as React, j as jsx, R as restaurants, C as cafes, y as useLocationSearch} from "./core-DAZLcMxk-20261202-r83-guide-r87.js";
 import {R as RatingStars} from "./RatingStars-W-Xhp9oB-20261202-r79-guide-r87.js";
 import {P as PageHeading} from "./FilterMenu-DYp1c6bu-20261202-r79-guide-r87.js";
@@ -488,8 +489,13 @@ export default function OfficialReservations() {
       jsx.jsxs("p", {className: "official-bookings__notice", children: ["Alle 30 Orte · Buchung und Bestätigung beim Anbieter. ", jsx.jsx("a", {href: "/events", children: "Eventtickets"})]}),
       jsx.jsxs("div", {className: "official-bookings__filters", children: [
         jsx.jsxs("label", {children: [jsx.jsx("span", {children: "Restaurant oder Café suchen"}), jsx.jsx("input", {type: "search", value: search, onChange: event => setSearch(event.target.value), placeholder: "Name, Stadtteil oder Adresse …"})]}),
-        jsx.jsxs("label", {children: [jsx.jsx("span", {children: "Auswahl"}), jsx.jsxs(HSVSelect, {value: kind, onChange: event => setKind(event.target.value), children: [jsx.jsx("option", {value: "all", children: "Alle Orte"}), jsx.jsx("option", {value: "restaurants", children: "Restaurants"}), jsx.jsx("option", {value: "cafes", children: "Cafés"})]})]}),
-        jsx.jsxs("label", {children: [jsx.jsx("span", {children: "Buchungsweg"}), jsx.jsx(HSVSelect, {value: channel, onChange: event => setChannel(event.target.value), children: bookingChannels.map(option => jsx.jsx("option", {value: option.value, children: `${option.label} (${channelCounts[option.value]})`}, option.value))})]})
+        jsx.jsx(IconFilterMenu, {label: "Auswahl", options: ["Alle", "Restaurants", "Cafés"],
+          selected: [kind === "all" ? "Alle" : kind === "restaurants" ? "Restaurants" : "Cafés"],
+          onChange: values => setKind(values[0] === "Restaurants" ? "restaurants" : values[0] === "Cafés" ? "cafes" : "all")}),
+        jsx.jsx(IconFilterMenu, {label: "Buchungsweg",
+          options: bookingChannels.map(option => option.value === "all" ? "Alle" : `${option.label} (${channelCounts[option.value]})`),
+          selected: [channel === "all" ? "Alle" : `${bookingChannels.find(option => option.value === channel)?.label} (${channelCounts[channel]})`],
+          onChange: values => setChannel(bookingChannels.find(option => values[0] === `${option.label} (${channelCounts[option.value]})`)?.value || "all")})
       ]}),
       jsx.jsx("p", {className: "official-bookings__count", "aria-live": "polite", "aria-atomic": "true", children: `${items.length} ${items.length === 1 ? "Ort" : "Orte"} · Links öffnen extern · keine Buchung im Guide`}),
       jsx.jsx('p', {className: 'official-bookings__ranking', children: 'Die 6 bestbewerteten Orte dieser Auswahl · gespeicherte Guide-Bewertungen, keine Live-Rangliste.'}),
