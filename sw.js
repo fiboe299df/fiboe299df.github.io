@@ -1,7 +1,7 @@
 const CACHE_PREFIX = "hsv-player-guide-intern-";
-const SHELL_CACHE = `${CACHE_PREFIX}v80-shell`;
-const IMAGE_CACHE = `${CACHE_PREFIX}v80-images`;
-const DATA_CACHE = `${CACHE_PREFIX}v80-data`;
+const SHELL_CACHE = `${CACHE_PREFIX}v81-shell`;
+const IMAGE_CACHE = `${CACHE_PREFIX}v81-images`;
+const DATA_CACHE = `${CACHE_PREFIX}v81-data`;
 const ACTIVE_CACHES = [SHELL_CACHE, IMAGE_CACHE, DATA_CACHE];
 const APP_SHELL = [
   "/", "/restaurants/", "/cafes/", "/events/", "/reservieren/", "/karte/",
@@ -91,7 +91,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith((async () => {
       const cached = await caches.match(request);
       if (cached) return cached;
-      const response = await fetch(request);
+      const response = await fetch(request, { cache: "reload" });
       if (response.ok) event.waitUntil(store(cacheName, request, response.clone()));
       return response;
     })());
