@@ -1,4 +1,24 @@
 /* r51: local booking wishes; all new selectors are scoped to this form family. */
+html body .official-bookings__providers {
+  min-width: 0;
+  margin: 12px 0 16px;
+  color: var(--text, #172b40);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+html body .official-bookings__providers > summary {
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+html body .official-bookings__providers > summary:focus-visible {
+  outline: 3px solid var(--focus-ring, #005aaa);
+  outline-offset: 3px;
+}
+html body .official-bookings__providers ul { padding-inline-start: 20px; }
+html body .official-bookings__providers li { margin-block: 8px; }
 .hsv-reservation-form {
   min-width: 0;
   margin: 20px 0 28px;

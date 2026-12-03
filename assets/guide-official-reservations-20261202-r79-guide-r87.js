@@ -5,12 +5,12 @@ import {R as RatingStars} from "./RatingStars-W-Xhp9oB-20261202-r79-guide-r87.js
 import {P as PageHeading} from "./FilterMenu-DYp1c6bu-20261202-r79-guide-r87.js";
 import {officialBookings, officialMenus} from "./guide-official-data-20261201-r65-guide-r87.js";
 import {menuIndex} from "./guide-menu-index-20261201-r65-guide-r87.js";
-import {todayBerlin, validateBookingSelection, getBookingMethods, prepareBooking} from "./guide-booking-adapters-20261201-r65-guide-r87.js";
+import {todayBerlin, validateBookingSelection, getBookingMethods, prepareBooking, getBookingCapability, BOOKING_PROVIDERS} from "./guide-booking-adapters-20261201-r65-guide-r87.js";
 
 const places = [...restaurants, ...cafes];
 const bookingChannels = [
   {value: "all", label: "Alle"},
-  {value: "opentable", label: "OpenTable"},
+  ...BOOKING_PROVIDERS.map(provider => ({value: provider.key, label: provider.label})),
   {value: "business", label: "Betriebsformular"},
   {value: "contact", label: "Website & Kontakt"}
 ];
@@ -18,8 +18,10 @@ const fieldOrder = ["placeId", "date", "time", "guests"];
 const fieldIds = Object.fromEntries(fieldOrder.map(key => [key, `hsv-reservation-${key}`]));
 
 function bookingChannel(place) {
+  const capability = getBookingCapability(place);
+  if (capability.providerKey) return capability.providerKey;
   const booking = officialBookings[place.id];
-  return booking?.provider === "OpenTable" ? "opentable" : booking ? "business" : "contact";
+  return booking ? "business" : "contact";
 }
 
 function ExternalLink({href, children, primary = false}) {
@@ -56,6 +58,7 @@ function bookingAction(booking) {
   if (booking.method === 'opentable') return 'Weiter zu OpenTable';
   if (booking.href?.startsWith('tel:')) return 'Betrieb anrufen';
   if (booking.href?.startsWith('mailto:')) return 'E-Mail an den Betrieb';
+  if (booking.providerKey) return `Weiter zu ${booking.provider}`;
   return 'Zur Restaurantwebsite';
 }
 
@@ -130,7 +133,7 @@ function PlacePicker({value, onChange, error}) {
 
 function OfficialBookingCard({place, selected, onSelect}) {
   const booking = officialBookings[place.id];
-  const isOpenTable = booking?.provider === "OpenTable";
+  const capability = getBookingCapability(place);
   const routeLabel = bookingChannels.find(option => option.value === bookingChannel(place)).label;
   const menu = (officialMenus[place.id] || menuIndex[place.id])?.links?.[0];
   const phone = place.phone ? `tel:${place.phone.replace(/\s+/g, "")}` : null;
@@ -147,16 +150,21 @@ function OfficialBookingCard({place, selected, onSelect}) {
       ]})
     ]}),
     place.rating ? jsx.jsx(RatingStars, {...place.rating, size: 14}) : jsx.jsx('p', {className: 'official-booking-card__muted', children: 'Bewertung nicht hinterlegt'}),
-    jsx.jsx('p', {className: 'official-bookings__route', children: routeLabel}),
+    jsx.jsx('p', {className: 'official-bookings__route', children: `${routeLabel}${capability.providerKey ? ' · Anbieter erkannt' : ''}`}),
+    jsx.jsx('p', {className: 'official-bookings__availability', children: capability.providerKey
+      ? 'Tischverfügbarkeit nur extern · keine Live-API verbunden'
+      : 'Tischverfügbarkeit unbekannt · kein Anbieter sicher erkannt'}),
     jsx.jsxs('div', {className: 'official-booking-card__actions', children: [
-      booking ? jsx.jsx(ExternalLink, {href: booking.url, primary: true, children: isOpenTable ? 'OpenTable ↗' : 'Reservieren ↗'}) : place.website ? jsx.jsx(ExternalLink, {href: place.website, primary: true, children: 'Website ↗'}) : phone ? jsx.jsx(ExternalLink, {href: phone, primary: true, children: 'Anrufen'}) : null,
+      booking ? jsx.jsx(ExternalLink, {href: booking.url, primary: true, children: capability.providerKey ? `${capability.providerLabel} beim Betrieb öffnen ↗` : 'Reservieren ↗'}) : place.website ? jsx.jsx(ExternalLink, {href: place.website, primary: true, children: capability.providerKey ? `${capability.providerLabel} öffnen ↗` : 'Website ↗'}) : phone ? jsx.jsx(ExternalLink, {href: phone, primary: true, children: 'Anrufen'}) : null,
       jsx.jsx('button', {type: 'button', className: 'hsv-reservation-form__button hsv-reservation-form__button--secondary hsv-reservation-form__card-select', onClick: () => onSelect(place.id), children: 'Auswählen'})
     ]}),
     jsx.jsxs('details', {className: 'official-booking-card__details', children: [
       jsx.jsx('summary', {children: 'Kontakt & Details'}),
       jsx.jsx('p', {className: 'official-booking-card__address', children: place.address}),
       jsx.jsx('p', {className: 'official-booking-card__note', children: booking?.note || (booking ? `Offizieller Buchungsweg über ${booking.provider}.` : 'Reservierungsmöglichkeiten bitte auf der Betriebswebsite oder direkt beim Betrieb prüfen.')}),
-      isOpenTable && jsx.jsx('small', {className: 'official-bookings__availability', children: 'Verfügbarkeit und Buchungsbestätigung erhältst du bei OpenTable. Kein Live-Inventar im Guide.'}),
+      jsx.jsx('p', {className: 'official-bookings__availability', children: capability.notice}),
+      capability.sourceUrl && jsx.jsx(ExternalLink, {href: capability.sourceUrl,
+        children: capability.checkedAt ? `Anbieterbeleg · geprüft ${capability.checkedAt} ↗` : 'Anbieterbeleg ansehen ↗'}),
       jsx.jsxs('div', {className: 'official-booking-card__actions', children: [
         menu && jsx.jsx(ExternalLink, {href: menu.url, children: 'Karte & Preise ↗'}),
         phone && jsx.jsx(ExternalLink, {href: phone, children: 'Anrufen'}),
@@ -270,6 +278,7 @@ function PreparedBooking({snapshot}) {
 function ReservationForm({formRef, selection, method, errors, formError, snapshot, revision, step, onChange, onMethodChange, onStepChange, onEdit, onSubmit}) {
   const place = places.find(item => item.id === selection.placeId) || null;
   const methods = getBookingMethods(place);
+  const capability = getBookingCapability(place);
   const [now, setNow] = React.useState(() => new Date());
   React.useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 15000);
@@ -295,6 +304,8 @@ function ReservationForm({formRef, selection, method, errors, formError, snapsho
     ]}),
     jsx.jsx('h2', {id: 'hsv-reservation-title', children: 'Dein Wunschtermin'}),
     jsx.jsx('p', {className: 'hsv-reservation-form__intro', children: 'Ort und Wünsche wählen. Reservieren kannst du anschließend direkt beim Anbieter.'}),
+    place && jsx.jsx('p', {className: 'hsv-reservation-form__notice', role: 'status',
+      children: `${capability.providerKey ? `Erkannter Anbieter: ${capability.providerLabel}. ` : ''}${capability.notice}${capability.groupWidget ? ' Das Original-Gruppenwidget kann mehrere Betriebe enthalten.' : ''}`}),
     jsx.jsx('div', {className: 'booking-live-summary', 'aria-label': 'Deine Auswahl bearbeiten', children: [
       ['placeId', 'Ort', place?.name || 'Noch auswählen'],
       ['date', 'Datum', selection.date ? selection.date.split('-').reverse().join('.') : 'Noch auswählen'],
@@ -470,7 +481,8 @@ export default function OfficialReservations() {
     counts.all++;
     counts[bookingChannel(place)]++;
     return counts;
-  }, {all: 0, opentable: 0, business: 0, contact: 0});
+  }, Object.fromEntries(bookingChannels.map(option => [option.value, 0])));
+  const channelOptions = bookingChannels.filter(option => option.value === 'all' || option.value === channel || channelCounts[option.value] > 0);
   const items = rankBookingPlaces(matchingPlaces.filter(place => channel === "all" || bookingChannel(place) === channel));
   const renderCard = place => jsx.jsx(OfficialBookingCard, {
     place, selected: place.id === selection.placeId, onSelect: selectPlace
@@ -487,13 +499,21 @@ export default function OfficialReservations() {
     }),
     jsx.jsxs("section", {className: "official-bookings", "aria-label": "Offizielle Buchungs- und Kontaktlinks", children: [
       jsx.jsxs("p", {className: "official-bookings__notice", children: ["Alle 30 Orte · Buchung und Bestätigung beim Anbieter. ", jsx.jsx("a", {href: "/events", children: "Eventtickets"})]}),
+      jsx.jsxs('details', {className: 'official-bookings__providers', children: [
+        jsx.jsx('summary', {children: 'Buchungsanbieter & Verbindungsstatus'}),
+        jsx.jsx('p', {children: 'Kostenlose Erkennung vorhandener Links und dokumentierter Widgets, keine Live-Tisch-API. Gebühren oder Kontingente des Anbieters sind davon unabhängig. Neue Anbieter werden nicht allein durch ihre Erkennung freigeschaltet.'}),
+        jsx.jsx('ul', {children: BOOKING_PROVIDERS.map(provider => {
+          const count = places.filter(place => getBookingCapability(place).providerKey === provider.key).length;
+          return jsx.jsx('li', {children: `${provider.label}: ${count ? `${count} Ort${count === 1 ? '' : 'e'} erkannt` : 'kein belegter Link im Guide'} · keine Live-API verbunden`}, provider.key);
+        })})
+      ]}),
       jsx.jsxs("div", {className: "official-bookings__filters", children: [
         jsx.jsxs("label", {children: [jsx.jsx("span", {children: "Restaurant oder Café suchen"}), jsx.jsx("input", {type: "search", value: search, onChange: event => setSearch(event.target.value), placeholder: "Name, Stadtteil oder Adresse …"})]}),
         jsx.jsx(IconFilterMenu, {label: "Auswahl", options: ["Alle", "Restaurants", "Cafés"],
           selected: [kind === "all" ? "Alle" : kind === "restaurants" ? "Restaurants" : "Cafés"],
           onChange: values => setKind(values[0] === "Restaurants" ? "restaurants" : values[0] === "Cafés" ? "cafes" : "all")}),
         jsx.jsx(IconFilterMenu, {label: "Buchungsweg",
-          options: bookingChannels.map(option => option.value === "all" ? "Alle" : `${option.label} (${channelCounts[option.value]})`),
+          options: channelOptions.map(option => option.value === "all" ? "Alle" : `${option.label} (${channelCounts[option.value]})`),
           selected: [channel === "all" ? "Alle" : `${bookingChannels.find(option => option.value === channel)?.label} (${channelCounts[channel]})`],
           onChange: values => setChannel(bookingChannels.find(option => values[0] === `${option.label} (${channelCounts[option.value]})`)?.value || "all")})
       ]}),

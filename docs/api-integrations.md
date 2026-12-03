@@ -85,3 +85,36 @@ den Filtern anhand gespeicherter Guide-Sterne absteigend sortiert; bei Gleichsta
 entscheidet die gespeicherte Bewertungsanzahl, danach der Name. Das ist keine
 anbieterübergreifend verifizierte Live-Rangliste. Alle weiteren Treffer bleiben
 im aufklappbaren Bereich erreichbar.
+
+## Anbieter-Erkennung für Tischbuchungen
+
+Die Erkennung ist eine lokale, kostenfreie Auswertung bereits hinterlegter URLs
+und redaktionell belegter Widget-Einbindungen, **keine neue API-Anbindung**.
+Unterstützte Hostnamen: OpenTable, Zenchef/Formitable, resmio, Quandoo, TheFork,
+ResDiary, DISH, aleno und Shore. Geprüft werden HTTPS-Hostnamen mit exakter
+Domain-/Subdomain-Grenze; ein Anbietername in Suchparametern oder auf einer
+fremden Domain zählt nicht als Treffer. Es gibt keine automatische
+Website-Durchsuchung im Besucherbrowser und keine Abfragen privater Endpunkte.
+
+Öffentliche Betriebsseiten wurden am 03.12.2026 abgerufen:
+
+- Anleger 1870: OpenTable-Widgetloader, rid 96129.
+- HENNY'S: OpenTable-Widgetloader, rid 12732.
+- Haerlin: OpenTable-Widgetloader, rid 320520.
+- The Table: OpenTable-Canvas-Widget, rid 287577.
+- 100/200: Zenchef-SDK; die bisher belegte Gruppenwidget-Konfiguration bleibt
+  unverändert. Kein exklusiver Tischbestand für 100/200 wird behauptet.
+- Echtasien, Fischereihafenrestaurant und Landhaus Scherrer: bei der Prüfung
+  keine zusätzliche der unterstützten Anbieter-Einbindungen belegt.
+
+Die Quellen sind in `officialBookings.providerEvidence` dokumentiert. Für neu
+erkannte Widgets werden keine neuen Buchungs-URLs, eingebetteten Formulare oder
+Wunschparameter konstruiert; der Weg führt weiterhin zur offiziellen
+Betriebsseite. Nur die bereits exakt geprüften drei OpenTable-Links unterstützen
+weiterhin die bisherige Parameterübergabe.
+
+Der Buchungswegfilter bietet erkannte Anbieter mit tatsächlichen Treffern an.
+Die Statusübersicht zeigt auch nicht belegte Anbieter ausdrücklich als solche.
+`apiConnected` bleibt `false`, Tischverfügbarkeit `unknown`.
+Für eine echte Bestands-/Reservierungs-API ist weiterhin eine dokumentierte
+Anbieterfreigabe mit passenden Restaurant-IDs und geklärten Kosten erforderlich.

@@ -23,17 +23,21 @@ export const officialBookings = {
   "cornelia-poletto": { provider: "OpenTable", url: "https://www.opentable.de/cornelia-poletto" },
   matsumi: { provider: "OpenTable", url: "https://www.opentable.de/booking/restref/availability?lang=de-DE&restRef=264438" },
   "la-maison-avignon": { provider: "OpenTable", url: "https://www.opentable.com/r/la-maison-d-avignon-hamburg" },
-  "anleger-1870": { provider: "Restaurant", url: "https://anleger1870.com/reservieren/" },
+  "anleger-1870": { provider: "Restaurant", url: "https://anleger1870.com/reservieren/",
+    providerEvidence: {providerKey: "opentable", sourceUrl: "https://anleger1870.com/reservieren/", checkedAt: "2026-12-03", note: "Öffentlich eingebundener OpenTable-Widgetloader, rid 96129. Keine Verfügbarkeitsabfrage."} },
   echtasien: { provider: "Restaurant", url: "https://www.echtasien.de/reservieren" },
   fischereihafen: { provider: "Restaurant", url: "https://www.fischereihafenrestaurant.de/tischreservierung" },
-  hennys: { provider: "Restaurant", url: "https://hennys-hamburg.de/reservieren/" },
+  hennys: { provider: "Restaurant", url: "https://hennys-hamburg.de/reservieren/",
+    providerEvidence: {providerKey: "opentable", sourceUrl: "https://hennys-hamburg.de/reservieren/", checkedAt: "2026-12-03", note: "Öffentlich eingebundener OpenTable-Widgetloader, rid 12732. Keine Verfügbarkeitsabfrage."} },
   "100200-kitchen": {
     provider: "Restaurant / Zenchef", url: "https://www.100200.kitchen/reservieren",
     note: "Saison und Termin beim Restaurant auswählen. Laut Betrieb wird das Menü im Voraus bezahlt; es gelten die dortigen Konditionen."
   },
-  haerlin: { provider: "Restaurant", url: "https://restaurant-haerlin.de/de/tisch-reservieren.html" },
+  haerlin: { provider: "Restaurant", url: "https://restaurant-haerlin.de/de/tisch-reservieren.html",
+    providerEvidence: {providerKey: "opentable", sourceUrl: "https://restaurant-haerlin.de/de/tisch-reservieren.html", checkedAt: "2026-12-03", note: "Öffentlich eingebundener OpenTable-Widgetloader, rid 320520. Keine Verfügbarkeitsabfrage."} },
   "landhaus-scherrer": { provider: "Restaurant", url: "https://landhausscherrer.de/kontakt/tisch-reservieren/" },
-  "the-table": { provider: "Restaurant", url: "https://the-table-hamburg.de/reservierungen/" },
+  "the-table": { provider: "Restaurant", url: "https://the-table-hamburg.de/reservierungen/",
+    providerEvidence: {providerKey: "opentable", sourceUrl: "https://the-table-hamburg.de/reservierungen/", checkedAt: "2026-12-03", note: "Öffentlich eingebundenes OpenTable-Canvas-Widget, rid 287577. Keine Verfügbarkeitsabfrage."} },
   piment: { provider: "Restaurant", url: "https://restaurant-piment.de/?page_id=16" }
 };
 

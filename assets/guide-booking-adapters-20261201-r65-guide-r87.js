@@ -104,6 +104,54 @@ function hasOpenTable(place) {
   return booking?.provider === 'OpenTable' && booking.url === OPEN_TABLE_TARGETS[place.id];
 }
 
+// Public-link recognition only. These hostnames do not grant inventory/API access.
+export const BOOKING_PROVIDERS = Object.freeze([
+  {key: 'opentable', label: 'OpenTable', domains: ['opentable.de', 'opentable.com']},
+  {key: 'zenchef', label: 'Zenchef', domains: ['zenchef.com', 'formitable.com']},
+  {key: 'resmio', label: 'resmio', domains: ['resmio.com']},
+  {key: 'quandoo', label: 'Quandoo', domains: ['quandoo.de', 'quandoo.com']},
+  {key: 'thefork', label: 'TheFork', domains: ['thefork.de', 'thefork.com']},
+  {key: 'resdiary', label: 'ResDiary', domains: ['resdiary.com']},
+  {key: 'dish', label: 'DISH', domains: ['dish.co']},
+  {key: 'aleno', label: 'aleno', domains: ['aleno.me']},
+  {key: 'shore', label: 'Shore', domains: ['shore.com']}
+]);
+
+export function detectBookingProviderUrl(value) {
+  const safe = externalUrl(value);
+  if (!safe) return null;
+  const url = new URL(safe);
+  if (url.protocol !== 'https:' || url.port) return null;
+  return BOOKING_PROVIDERS.find(provider =>
+    provider.domains.some(domain => url.hostname === domain || url.hostname.endsWith(`.${domain}`))) || null;
+}
+
+export function getBookingCapability(place) {
+  const target = officialTarget(place);
+  const booking = place ? officialBookings[place.id] : null;
+  const widget = verifiedWidget(place);
+  const linked = detectBookingProviderUrl(target?.href);
+  // Evidence is curated from the exact official page, not a guess from the venue name.
+  const evidence = booking?.providerEvidence?.sourceUrl === booking?.url ? booking?.providerEvidence : null;
+  const published = BOOKING_PROVIDERS.find(provider => provider.key === evidence?.providerKey);
+  const provider = linked || (widget ? BOOKING_PROVIDERS.find(item => item.key === 'zenchef') : published) || null;
+  return {
+    providerKey: provider?.key || null,
+    providerLabel: provider?.label || (target?.contact ? 'Direkter Kontakt' : booking ? 'Betriebsformular' : 'Betriebswebsite'),
+    href: target?.href || null,
+    sourceUrl: widget?.sourceUrl || externalUrl(evidence?.sourceUrl) || (booking ? externalUrl(booking.url) : null),
+    evidence: linked ? 'provider-link' : widget ? 'verified-group-widget' : published ? 'published-widget' : 'not-detected',
+    checkedAt: evidence?.checkedAt || null,
+    groupWidget: !!widget,
+    prefillSupported: hasOpenTable(place),
+    apiConnected: false,
+    availability: 'unknown',
+    notice: provider
+      ? `${provider.label} erkannt. Freie Tische, Preise und Bestätigung ausschließlich beim Anbieter prüfen. Keine Live-API im Guide verbunden.`
+      : 'Kein Buchungsanbieter sicher erkannt. Betriebswebsite oder Kontakt nutzen; freie Tische sind unbekannt.'
+  };
+}
+
 export function getBookingMethods(place) {
   const target = officialTarget(place);
   const widget = verifiedWidget(place);
@@ -139,6 +187,7 @@ export function prepareBooking(place, input, requestedMethod = 'auto') {
   const method = getBookingMethods(place).find(item => item.key === requestedMethod);
   if (!method || !method.enabled) return { ok: false, error: method?.reason || 'Dieser Buchungsweg ist nicht verfügbar.' };
   const selection = checked.selection;
+  const capability = getBookingCapability(place);
   const widget = verifiedWidget(place);
   const chosen = requestedMethod === 'auto'
     ? hasOpenTable(place) ? 'opentable' : widget ? 'widget' : 'official'
@@ -149,20 +198,22 @@ export function prepareBooking(place, input, requestedMethod = 'auto') {
     url.searchParams.set('dateTime', `${selection.date}T${selection.time}:00`);
     url.searchParams.set('covers', String(selection.guests));
     return {
-      ok: true, method: chosen, provider: 'OpenTable', href: url.toString(), prefilled: true, widget: null, summary,
+      ok: true, method: chosen, provider: 'OpenTable', providerKey: 'opentable', apiConnected: false,
+      href: url.toString(), prefilled: true, widget: null, summary,
       notice: 'Datum, Wunschzeit und Personenzahl werden als Linkparameter an OpenTable übergeben. Bitte die Auswahl dort prüfen; erst der Anbieter zeigt tatsächliche Verfügbarkeit und bestätigt eine Buchung.'
     };
   }
   if (chosen === 'widget') {
     return {
-      ok: true, method: chosen, provider: 'Zenchef · Original-Gruppenwidget', href: widget.sourceUrl,
+      ok: true, method: chosen, provider: 'Zenchef · Original-Gruppenwidget', providerKey: 'zenchef', apiConnected: false, href: widget.sourceUrl,
       prefilled: false, widget: { ...widget }, summary,
       notice: 'Dieses Gruppenwidget ist auf der offiziellen 100/200-Website veröffentlicht und kann mehrere Betriebe enthalten. Betrieb, Datum, Wunschzeit und Personenzahl müssen dort nochmals ausgewählt werden; die Guide-Auswahl wird nicht automatisch übertragen. Eine Reservierung erfolgt ausschließlich im Originalformular.'
     };
   }
   const target = officialTarget(place);
   return {
-    ok: true, method: 'official', provider: target.provider, href: target.href,
+    ok: true, method: 'official', provider: capability.providerKey ? capability.providerLabel : target.provider,
+    providerKey: capability.providerKey, apiConnected: false, href: target.href,
     prefilled: false, widget: null, summary,
     notice: target.contact
       ? 'Bitte den Betrieb direkt kontaktieren und die kopierte Wunschauswahl nennen. Der Guide versendet keine Anfrage; eine Bestätigung erhältst du ausschließlich vom Betrieb.'
