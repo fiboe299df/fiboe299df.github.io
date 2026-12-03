@@ -1,7 +1,7 @@
 const CACHE_PREFIX = "hsv-player-guide-intern-";
-const SHELL_CACHE = `${CACHE_PREFIX}v82-shell`;
-const IMAGE_CACHE = `${CACHE_PREFIX}v82-images`;
-const DATA_CACHE = `${CACHE_PREFIX}v82-data`;
+const SHELL_CACHE = `${CACHE_PREFIX}v83-shell`;
+const IMAGE_CACHE = `${CACHE_PREFIX}v83-images`;
+const DATA_CACHE = `${CACHE_PREFIX}v83-data`;
 const ACTIVE_CACHES = [SHELL_CACHE, IMAGE_CACHE, DATA_CACHE];
 const APP_SHELL = [
   "/", "/restaurants/", "/cafes/", "/events/", "/reservieren/", "/karte/",
@@ -25,7 +25,11 @@ async function store(cacheName, request, response) {
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    await cache.addAll(APP_SHELL);
+    await Promise.all(APP_SHELL.map(async (path) => {
+      const response = await fetch(path, { cache: "reload" });
+      if (!response.ok) throw new Error(`App-Shell konnte nicht geladen werden: ${path}`);
+      await cache.put(path, response);
+    }));
     try {
       const response = await fetch("/", { cache: "no-store" });
       if (response.ok) {
@@ -62,7 +66,7 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request);
+        const response = await fetch(request, { cache: "reload" });
         if (response.ok) event.waitUntil(store(SHELL_CACHE, path, response.clone()));
         return response;
       } catch {
