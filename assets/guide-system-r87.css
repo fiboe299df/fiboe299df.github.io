@@ -238,6 +238,13 @@ html, html[data-theme] {
   display: block;
   max-width: 100%;
 }
+/* Events sit directly on the site background, without an enclosing panel. */
+html body .hsev-page[data-event-theme] {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
 .hsev-page > .hsev-categories { display: block; margin-block: var(--guide-space-3); }
 .hsev-category-details > summary {
   display: flex;

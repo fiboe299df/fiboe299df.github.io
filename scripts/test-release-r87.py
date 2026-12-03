@@ -19,9 +19,9 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v72", "Manifest service worker")
+check(manifest["serviceWorker"] == "v73", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v72-shell" in sw and "v72-data" in sw, "Cache invalidation")
+check("v73-shell" in sw and "v73-data" in sw, "Cache invalidation")
 icon_motion = (ASSETS / "guide-icons-r101.css").read_text()
 check("rotate(" not in icon_motion, "Home and topic icons stay straight during interaction")
 for route in ('"/restaurants/"', '"/cafes/"', '"/events/"', '"/reservieren/"', '"/karte/"'):
@@ -89,6 +89,11 @@ check('Q?"Offline · Basiskarte nicht verfügbar, Ortsliste bleibt nutzbar"' in 
 detail = (ASSETS / next(name for name in modules if name.startswith("PlaceDetail-"))).read_text()
 check("Nach unten wischen für weitere Infos" in detail, "Menu label")
 css = (ASSETS / "guide-system-r87.css").read_text()
+event_container = re.search(r"html body \.hsev-page\[data-event-theme\]\s*\{([^}]+)\}", css)
+check(event_container is not None, "Scoped transparent event container")
+for declaration in ("background: transparent !important", "border: 0 !important",
+                    "border-radius: 0 !important", "box-shadow: none !important"):
+    check(declaration in event_container[1], f"Unboxed events: {declaration}")
 for contract in (".hsev-mode-button > span { display: none; }",
                  "grid-template-columns: minmax(0, 1fr);", "flex: 0 0 56px;"):
     check(contract in css, f"Mobile events: {contract}")
