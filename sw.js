@@ -1,7 +1,7 @@
 const CACHE_PREFIX = "hsv-player-guide-intern-";
-const SHELL_CACHE = `${CACHE_PREFIX}v87-shell`;
-const IMAGE_CACHE = `${CACHE_PREFIX}v87-images`;
-const DATA_CACHE = `${CACHE_PREFIX}v87-data`;
+const SHELL_CACHE = `${CACHE_PREFIX}v88-shell`;
+const IMAGE_CACHE = `${CACHE_PREFIX}v88-images`;
+const DATA_CACHE = `${CACHE_PREFIX}v88-data`;
 const ACTIVE_CACHES = [SHELL_CACHE, IMAGE_CACHE, DATA_CACHE];
 const APP_SHELL = [
   "/", "/restaurants/", "/cafes/", "/events/", "/reservieren/", "/karte/",

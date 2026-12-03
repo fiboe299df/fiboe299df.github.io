@@ -114,3 +114,71 @@ html[data-theme="dark"] .filter-rating-stars {
     right: auto !important;
   }
 }
+
+/* Desktop and tablet map zoom controls: compact upper-right burger menu. */
+@media (min-width: 761px) {
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls {
+    inset: 12px 12px auto auto !important;
+    z-index: 30 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 3px !important;
+    width: max-content !important;
+    padding: 4px !important;
+    border: 1px solid var(--map-control-line, #c5d0e0) !important;
+    border-radius: 12px !important;
+    background: var(--map-control-surface, #fff) !important;
+    box-shadow: 0 6px 18px rgba(0, 25, 66, .22) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls .map-engine-menu-toggle {
+    display: flex !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+    background: var(--map-control-hover, #eaf0fa) !important;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls > button:not(.map-engine-menu-toggle) {
+    display: none !important;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls.is-open > button:not(.map-engine-menu-toggle) {
+    display: flex !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-controls button svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-menu-icon {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 12px;
+    border-top: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+  }
+
+  html body .app-frame[data-section="map"] .atlas .map-engine-menu-icon::after {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    width: 100%;
+    border-top: 2px solid currentColor;
+    content: "";
+  }
+}
