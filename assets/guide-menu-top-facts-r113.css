@@ -12,10 +12,26 @@
   }
 
   .menu-dialog-rating-value {
-    font-size: 22px !important;
+    font-size: 30px !important;
     font-weight: 800;
     line-height: 1;
     font-variant-numeric: tabular-nums;
+  }
+
+  .menu-dialog-rating-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .menu-dialog-rating-star {
+    display: inline-block;
+    background-clip: text;
+    -webkit-background-clip: text;
   }
 
   .menu-dialog-fact-hours > span > strong {

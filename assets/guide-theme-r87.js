@@ -55,9 +55,9 @@ export function subscribeGuideTheme(update) {
 export function GuideThemePicker({ react: React, jsx: J }) {
   const ref = React.useRef(null), value = readThemePreference();
   const choices = [
-    ['light', 'Hell', 'Helle Flächen und blaue Akzente', 'M12 3v2m0 14v2M3 12h2m14 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0'],
-    ['dark', 'Dunkel', 'Dunkle Flächen und klare Kontraste', 'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10'],
-    ['system', 'Automatisch', 'Dem Hell-/Dunkelmodus des Geräts folgen', 'M3 4h18v13H3zM8 21h8m-4-4v4']
+    ['light', 'Hell', 'M12 3v2m0 14v2M3 12h2m14 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0'],
+    ['dark', 'Dunkel', 'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10'],
+    ['system', 'Automatisch', 'M3 4h18v13H3zM8 21h8m-4-4v4']
   ];
   return J.jsxs('details', {
     className: 'guide-appearance', ref, onKeyDown: event => {
@@ -73,13 +73,13 @@ export function GuideThemePicker({ react: React, jsx: J }) {
       ] }),
       J.jsxs('fieldset', { children: [
         J.jsx('legend', { className: 'guide-sr-only', children: 'Darstellung auswählen' }),
-        ...choices.map(([key, label, description, path]) => J.jsxs('label', {
+        ...choices.map(([key, label, path]) => J.jsxs('label', {
           className: 'guide-appearance__option', children: [
             J.jsx('svg', { width: 22, height: 22, viewBox: '0 0 24 24',
               fill: 'none', stroke: 'currentColor', strokeWidth: 1.7,
               'aria-hidden': true, children: J.jsx('path', { d: path }) }),
             J.jsxs('span', { children: [
-              J.jsx('strong', { children: label }), J.jsx('small', { children: description })
+              J.jsx('strong', { children: label })
             ] }),
             J.jsx('input', { type: 'radio', name: 'guide-appearance', value: key,
               checked: key === value, onChange: () => {
