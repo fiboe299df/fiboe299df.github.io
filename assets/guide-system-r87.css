@@ -440,11 +440,6 @@ html, html[data-theme] {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
-  html body .hsev-page > .hsev-toolbar > .hsev-filter-details {
-    grid-column: 1;
-    grid-row: 1;
-    width: 100%;
-  }
   html body .hsev-page > .hsev-toolbar .hsev-filter-summary { max-width: 100%; }
   html body .hsev-page > .hsev-toolbar > .hsev-view-switch {
     display: grid;
@@ -503,4 +498,69 @@ html, html[data-theme] {
   }
   html body .hsev-page .hsev-refresh > .hsev-icon { width: 28px; height: 28px; }
   html body .hsev-page .hsev-refresh-label { display: none; }
+}
+
+/* One shared icon row at every viewport; native details retain keyboard behavior. */
+html body .hsev-page .hsev-action-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 100%;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+html body .hsev-page .hsev-action-row :is(.hsev-categories, .hsev-category-details, .hsev-filter-details) {
+  position: static;
+  flex: 0 0 56px;
+  width: 56px;
+  min-width: 0;
+  margin: 0;
+}
+html body .hsev-page .hsev-action-row .hsev-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  min-height: 56px !important;
+  min-width: 56px;
+  padding: 12px;
+  margin: 0;
+  list-style: none;
+  border: 1px solid var(--guide-control-border);
+  border-radius: 14px;
+  color: var(--guide-text);
+  background: var(--guide-card);
+  cursor: pointer;
+}
+html body .hsev-page .hsev-action-icon::-webkit-details-marker { display: none; }
+html body .hsev-page .hsev-action-icon::after { content: none; }
+html body .hsev-page .hsev-action-icon .hsev-icon { width: 26px; height: 26px; }
+html body .hsev-page .hsev-action-icon:focus-visible {
+  outline: 3px solid var(--guide-focus);
+  outline-offset: 3px;
+}
+html body .hsev-page .hsev-action-row :is([aria-pressed="true"], [data-active="true"], details[open] > summary) {
+  color: var(--guide-link);
+  border-color: currentColor;
+  background: var(--guide-page-secondary);
+}
+html body .hsev-page .hsev-action-row :is(.hsev-category-panel, .hsev-filter-panel) {
+  position: absolute;
+  inset: 66px 0 auto;
+  z-index: 30;
+  width: 100%;
+  min-width: 0;
+  max-height: min(65vh, 640px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  border: 1px solid var(--guide-control-border);
+  border-radius: 14px;
+  color: var(--guide-text);
+  background: var(--guide-card);
+  box-shadow: 0 12px 32px #0004;
 }

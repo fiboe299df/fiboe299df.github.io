@@ -78,6 +78,7 @@ function HsevIcon({ name, size = 18, className = '' }) {
     close: 'm6 6 12 12M6 18 18 6',
     heart: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z',
     filter: 'M4 7h16M4 17h16M8 4v6M16 14v6',
+    category: 'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
     list: 'M8 5h12M8 12h12M8 19h12M3 5h.01M3 12h.01M3 19h.01',
     map: 'm9 3-7 3v15l7-3 6 3 7-3V3l-7 3-6-3ZM9 3v15M15 6v15',
     calendar: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
@@ -459,16 +460,20 @@ export default function HsevEventsPage({
                 type: 'button', className: 'hsev-quick-button', 'aria-pressed': filters.quick === key,
                 onClick: () => selectQuick(key), children: label
               }, key))
-          }),
-          hsevJsxs('button', {
-            type: 'button', className: 'hsev-mine-button', 'aria-pressed': filters.mine,
-            onClick: () => updateFilter('mine', !filters.mine), children: [
-              hsevJsx(HsevIcon, { name: 'heart', size: 16 }), 'Meine Events',
-              savedIds.size > 0 && hsevJsx('span', { className: 'hsev-count', children: savedIds.size })
-            ]
           })
         ]
       }),
+      hsevJsxs('div', {
+        className: 'hsev-toolbar', children: [
+        hsevJsxs('div', {
+          className: 'hsev-action-row', role: 'group', 'aria-label': 'Eventfilter',
+          children: [
+          hsevJsx('button', {
+            type: 'button', className: 'hsev-mine-button hsev-action-icon', 'aria-pressed': filters.mine,
+            'aria-label': `Meine Events (${savedIds.size} gespeichert)`, title: 'Meine Events',
+            onClick: () => updateFilter('mine', !filters.mine),
+            children: hsevJsx(HsevIcon, { name: 'heart', size: 26 })
+          }),
       hsevJsx('div', {
         className: 'hsev-categories',
         children: hsevJsxs('details', {
@@ -480,8 +485,12 @@ export default function HsevEventsPage({
             }
           },
           children: [
-            hsevJsx('summary', { children: filters.category
-              ? `Kategorie: ${categoryLabel(filters.category)}` : 'Kategorien auswählen' }),
+            hsevJsx('summary', {
+              className: 'hsev-action-icon', 'data-active': !!filters.category,
+              'aria-label': filters.category ? `Kategorie: ${categoryLabel(filters.category)}` : 'Kategorie auswählen',
+              title: filters.category ? `Kategorie: ${categoryLabel(filters.category)}` : 'Kategorie',
+              children: hsevJsx(HsevIcon, { name: 'category', size: 26 })
+            }),
             hsevJsx('div', {
               className: 'hsev-category-panel', role: 'group', 'aria-label': 'Eventkategorie',
               children: EVENT_CATEGORIES.map(category => hsevJsx('button', {
@@ -494,8 +503,6 @@ export default function HsevEventsPage({
           ]
         })
       }),
-      hsevJsxs('div', {
-        className: 'hsev-toolbar', children: [
           hsevJsxs('details', {
             className: 'hsev-filter-details', ref: filterDetails,
             onKeyDown: event => {
@@ -507,9 +514,10 @@ export default function HsevEventsPage({
             },
             children: [
               hsevJsxs('summary', {
-                className: 'hsev-filter-summary', ref: filterSummary,
-                children: [hsevJsx(HsevIcon, { name: 'filter', size: 17 }), 'Weitere Filter',
-                  activeFilters.length > 0 && hsevJsx('span', { className: 'hsev-count', children: activeFilters.length })]
+                className: 'hsev-filter-summary hsev-action-icon', ref: filterSummary,
+                'aria-label': `Weitere Filter (${activeFilters.length} aktiv)`, title: 'Weitere Filter',
+                'data-active': activeFilters.length > 0,
+                children: [hsevJsx(HsevIcon, { name: 'filter', size: 26 })]
               }),
               hsevJsxs('div', {
                 className: 'hsev-filter-panel', children: [
@@ -604,7 +612,9 @@ export default function HsevEventsPage({
                 ]
               })
             ]
-          }),
+          })
+          ]
+        }),
           hsevJsx('div', {
             className: 'hsev-view-switch', role: 'group', 'aria-label': 'Eventansicht',
             children: [['list', 'Liste', 'list'], ['map', 'Karte', 'map'], ['calendar', 'Kalender', 'calendar']].map(([key, label, icon]) => hsevJsxs('button', {

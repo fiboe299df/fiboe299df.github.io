@@ -38,6 +38,14 @@ assert.ok(css.includes('inset: 12px 12px auto auto !important'));
 assert.ok(css.includes('width: 36px !important'));
 assert.ok(css.includes('width: 56px !important'));
 assert.ok(css.includes('@media (min-width: 700px)'));
+assert.ok(css.includes('grid-area: 1 / 2 !important'), 'Tablet and desktop icons are centered');
+assert.ok(css.includes('width: 96px !important'), 'Tablet and desktop icons are enlarged');
+const events = fs.readFileSync('assets/guide-events-page-20261202-r79-guide-r87.js', 'utf8');
+assert.ok(events.includes("className: 'hsev-action-row'"), 'Event actions share one row');
+for (const label of ['Meine Events', 'Weitere Filter']) {
+  assert.ok(events.includes(`title: '${label}'`), `Icon tooltip: ${label}`);
+}
+assert.ok(events.includes(": 'Kategorie',"), 'Category icon has a descriptive tooltip');
 assert.ok(css.includes('grid-template-columns: repeat(3, minmax(0, 1fr)) !important'));
 assert.ok(/\.home-minimal \.home-area-grid\s*\{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\) !important;/.test(css),
   'Dashboard keeps its four tiles in two columns');
