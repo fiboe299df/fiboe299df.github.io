@@ -20,4 +20,8 @@ for name, size in (("favicon-r93.png", 64), ("pwa-icon-192.png", 192),
 
 assert '"src": "/pwa-icon-192.png"' in Path("manifest.webmanifest").read_text()
 assert '"/favicon-r93.png"' in Path("sw.js").read_text()
+entry = Path("data/release.json")
+import json
+app = Path("assets") / json.loads(entry.read_text())["assets"]["index-DAZLcMxk.js"]
+assert 'vh="/pwa-icon-512.png?v=94"' in app.read_text(), "Website logo shares glass artwork"
 print("Glass favicon: blue gradient, original diamond colors, rounded corners, opaque maskable icon and offline icon passed.")
