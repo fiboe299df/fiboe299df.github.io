@@ -51,6 +51,7 @@ const SOURCE_ORIGIN = "https://hamburgwhl.infomaxnet.de";
 const SOURCE_ENTRY = `${SOURCE_ORIGIN}/veranstaltungsausgabe.html`;
 const SOURCE_LABEL = "Veranstaltungsdatenbank Hamburg & Metropolregion";
 const FRESH_MS = 20 * 60 * 1000;
+const PARTIAL_BACKOFF_MS = 10 * 60 * 1000;
 const TOTAL_MS = 37_000;
 const SOURCE_MS = 29_000;
 const SOURCE_PARALLEL = 3;
@@ -319,14 +320,15 @@ async function readSource(signal: AbortSignal): Promise<SourceResult> {
   }
   const events = [...unique.values()].sort((a, b) => `${a.dateISO} ${a.time}`.localeCompare(`${b.dateISO} ${b.time}`, "de"));
   checkAbort(signal);
-  if (!events.length || !state.lastFetchedAt) {
+  if ((!events.length && !completeDates.length) || !state.lastFetchedAt) {
     throw new SafeError("Aus der begrenzten Quellauswahl konnten keine passenden Hamburg-Veranstaltungen gelesen werden; das ist kein Nachweis, dass keine stattfinden.");
   }
   if (berlinDay() !== today) throw new SafeError("Während des Abrufs hat der Berliner Kalendertag gewechselt. Bitte erneut laden.");
-  if (completeDates.length !== days.length) {
-    throw new SafeError(`Für ${days.length - completeDates.length} von ${days.length} Tagen ist die begrenzte Quellauswahl nicht vollständig geladen.`);
-  }
-  return { events, fetchedAt: state.lastFetchedAt, requestedDates: days, completeDates, error: null };
+  const missingCount = days.length - completeDates.length;
+  const error = missingCount
+    ? `Für ${missingCount} von ${days.length} Tagen ist die begrenzte Quellauswahl nicht vollständig geladen; gespeicherte Daten dieser Tage bleiben erhalten.`
+    : null;
+  return { events, fetchedAt: state.lastFetchedAt, requestedDates: days, completeDates, error };
 }
 
 class Database {
@@ -400,8 +402,11 @@ function needsRefresh(snapshot: Snapshot): boolean {
   const hasCurrentCoverage = Array.isArray(requested) && requested.length === expected.length &&
     expected.every((day, index) => requested[index] === day) && Array.isArray(complete) &&
     expected.every(day => complete.includes(day));
-  return !snapshot.events.length || !Number.isFinite(stamp) || Date.now() - stamp >= FRESH_MS ||
-    !hasCurrentCoverage || !!snapshot.feed?.error;
+  if (!Number.isFinite(stamp)) return true;
+  // Partial snapshots are intentionally served during a short backoff. This
+  // avoids repeating the same expensive source requests on every client poll.
+  if (!hasCurrentCoverage) return Date.now() - stamp >= PARTIAL_BACKOFF_MS;
+  return !snapshot.events.length || Date.now() - stamp >= FRESH_MS || !!snapshot.feed?.error;
 }
 function reply(snapshot: Snapshot, options: { fromCache: boolean; stale?: boolean; error?: string; status?: number }): Response {
   const coverage = coverageFor(snapshot, options.fromCache);
@@ -475,15 +480,22 @@ export async function handleRequest(request: Request): Promise<Response> {
     const sourceBudget = Math.min(SOURCE_MS, TOTAL_MS - (Date.now() - startedAt) - 5_000);
     if (sourceBudget < 1_000) throw new SafeError("Für einen sicheren Quellabruf ist die Antwortzeit überschritten. Bitte erneut laden.");
     const source = await readSource(AbortSignal.any([controller.signal, AbortSignal.timeout(sourceBudget)]));
-    const rows = await storageRows(source.events);
+    const missingDates = source.requestedDates.filter(day => !source.completeDates.includes(day));
+    const retained = snapshot.events.filter(event => missingDates.includes(event.dateISO));
+    const merged = new Map<string, RawEvent>();
+    for (const event of [...retained, ...source.events]) {
+      merged.set(JSON.stringify([event.id, event.dateISO, event.time]), event);
+    }
+    const mergedEvents = [...merged.values()].sort((a, b) => `${a.dateISO} ${a.time}`.localeCompare(`${b.dateISO} ${b.time}`, "de"));
+    const rows = await storageRows(mergedEvents);
     const published = await database.call<Feed>("rpc/hsv_publish_event_refresh", "POST", {
       p_refresh_started_at: lease, p_fetched_at: source.fetchedAt,
       p_coverage: { requestedDates: source.requestedDates, completeDates: source.completeDates,
-        missingDates: source.requestedDates.filter(day => !source.completeDates.includes(day)), sampled: true },
+        missingDates, sampled: true },
       p_events: rows, p_error: source.error,
     });
     lease = null; // Atomically released by the publish RPC.
-    snapshot = { feed: published, events: source.events };
+    snapshot = { feed: published, events: mergedEvents };
     return reply(snapshot, { fromCache: false });
   } catch (error) {
     const message = error instanceof SafeError ? error.message :

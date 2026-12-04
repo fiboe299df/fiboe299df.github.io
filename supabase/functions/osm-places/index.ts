@@ -32,6 +32,9 @@ function place(item: any) {
     longitude: Number.isFinite(longitude) ? longitude : null,
     website: clean(tags.website ?? tags["contact:website"]),
     phone: clean(tags.phone ?? tags["contact:phone"]),
+    opening_hours: clean(tags.opening_hours),
+    opening_hours_checked: clean(tags["check_date:opening_hours"]),
+    cuisine: clean(tags.cuisine),
     fetchedAt: new Date().toISOString(),
   };
 }
@@ -52,8 +55,9 @@ Deno.serve(async (req) => {
     let response: Response | null = null;
     let lastStatus = "unbekannt";
     for (const endpoint of OVERPASS_ENDPOINTS) {
+      const attempt = AbortSignal.any([req.signal, AbortSignal.timeout(12_000)]);
       try {
-        response = await fetch(endpoint, { method: "POST", signal: controller.signal, headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", "User-Agent": "HSV-Spieler-Guide/1.0 (OpenStreetMap data access)" }, body: new URLSearchParams({ data: query }) });
+        response = await fetch(endpoint, { method: "POST", signal: attempt, headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", "User-Agent": "HSV-Spieler-Guide/1.0 (OpenStreetMap data access)" }, body: new URLSearchParams({ data: query }) });
         if (response.ok) break;
         lastStatus = String(response.status);
       } catch (error) {
@@ -68,7 +72,8 @@ Deno.serve(async (req) => {
       seen.add(p.osmId);
       return p.name && p.category;
     }).slice(0, MAX_PLACES);
-    const payload = { source: "OpenStreetMap", attribution: "© OpenStreetMap contributors", license: "ODbL", count: places.length, places, fetchedAt: new Date().toISOString() };
+    const truncated = (Array.isArray(data?.elements) ? data.elements.length : 0) > MAX_PLACES;
+    const payload = { source: "OpenStreetMap", attribution: "© OpenStreetMap contributors", license: "ODbL", count: places.length, truncated, limit: MAX_PLACES, places, fetchedAt: new Date().toISOString() };
     cache = { expires: now + CACHE_MS, payload };
     return Response.json(payload, { headers: { ...CORS, "Cache-Control": "public, max-age=3600" } });
   } catch {

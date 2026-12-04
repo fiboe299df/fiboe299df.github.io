@@ -19,9 +19,9 @@ def check(condition, message):
     checks += 1
 
 
-check(manifest["serviceWorker"] == "v107", "Manifest service worker")
+check(manifest["serviceWorker"] == "v108", "Manifest service worker")
 sw = (ROOT / "sw.js").read_text()
-check("v107-shell" in sw and "v107-data" in sw, "Cache invalidation")
+check("v108-shell" in sw and "v108-data" in sw, "Cache invalidation")
 bar_styles = (ASSETS / "guide-system-r87.css").read_text()
 bar_styles = bar_styles[bar_styles.index("/* Bar icons: user's HSV glass reference"):]
 check("rgba(20, 190, 245, .96)" in bar_styles and "blur(18px)" in bar_styles,
