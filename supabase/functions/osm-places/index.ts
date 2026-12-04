@@ -5,14 +5,20 @@ const CORS = {
   "Access-Control-Allow-Headers": "apikey, authorization, content-type",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
 };
+// Prefer the tested Europe endpoint, which is documented for free use without
+// a key. Keep other documented application endpoints as failover options.
 const OVERPASS_ENDPOINTS = [
-  "https://overpass-api.de/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter",
+  "https://ovp.dresel.systems/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+  "https://maps.vk.com/osm/tools/overpass/api/interpreter",
 ];
 const CACHE_MS = 60 * 60 * 1000;
 const MAX_PLACES = 300;
+const UPSTREAM_TIMEOUT_MS = 15_000;
 let cache: { expires: number; payload: unknown } | null = null;
 const requests = new Map<string, number>();
+
+type OverpassData = { elements: any[] };
 
 function clean(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value.trim() : null;
@@ -39,6 +45,38 @@ function place(item: any) {
   };
 }
 
+async function queryOverpass(endpoint: string, query: string, requestSignal: AbortSignal): Promise<OverpassData> {
+  const url = new URL(endpoint);
+  url.searchParams.set("data", query);
+  const response = await fetch(url, {
+    method: "GET",
+    signal: AbortSignal.any([requestSignal, AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)]),
+    headers: {
+      Accept: "application/json",
+      "User-Agent": "HSV-Spieler-Guide/1.0 (+https://hsv-guide.github.io/) OSM data access",
+    },
+  });
+  if (!response.ok) {
+    await response.body?.cancel();
+    throw new Error(`HTTP ${response.status}`);
+  }
+  const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
+  if (!contentType.includes("json")) {
+    await response.body?.cancel();
+    throw new Error("Nicht-JSON-Antwort");
+  }
+  let data: unknown;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("Ungültige JSON-Antwort");
+  }
+  if (!data || typeof data !== "object" || !Array.isArray((data as OverpassData).elements)) {
+    throw new Error("Overpass-Antwort ohne Elementliste");
+  }
+  return data as OverpassData;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "GET") return Response.json({ source: "OpenStreetMap", places: [], error: "Nur GET ist erlaubt." }, { status: 405, headers: CORS });
@@ -48,35 +86,34 @@ Deno.serve(async (req) => {
   requests.set(ip, now);
   if (cache && cache.expires > now) return Response.json(cache.payload, { headers: { ...CORS, "Cache-Control": "public, max-age=3600", "X-Data-Source": "OpenStreetMap/Overpass-cache" } });
 
-  const query = `[out:json][timeout:25]; area["name"="Hamburg"]["admin_level"="4"]->.hamburg; ( node["amenity"~"restaurant|cafe"](area.hamburg); way["amenity"~"restaurant|cafe"](area.hamburg); relation["amenity"~"restaurant|cafe"](area.hamburg); ); out center tags;`;
+  const query = `[out:json][timeout:15]; area["name"="Hamburg"]["admin_level"="4"]->.hamburg; nwr["amenity"~"^(restaurant|cafe)$"]["name"](area.hamburg); out center tags qt 350;`;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12_000);
+  const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS * OVERPASS_ENDPOINTS.length + 1_000);
   try {
-    let response: Response | null = null;
-    let lastStatus = "unbekannt";
+    let data: OverpassData | null = null;
+    let lastFailure = "Upstream nicht erreichbar";
     for (const endpoint of OVERPASS_ENDPOINTS) {
-      const attempt = AbortSignal.any([req.signal, AbortSignal.timeout(12_000)]);
       try {
-        response = await fetch(endpoint, { method: "POST", signal: attempt, headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", "User-Agent": "HSV-Spieler-Guide/1.0 (OpenStreetMap data access)" }, body: new URLSearchParams({ data: query }) });
-        if (response.ok) break;
-        lastStatus = String(response.status);
+        data = await queryOverpass(endpoint, query, AbortSignal.any([req.signal, controller.signal]));
+        break;
       } catch (error) {
-        lastStatus = error instanceof DOMException && error.name === "AbortError" ? "Timeout" : "Netzwerkfehler";
+        lastFailure = error instanceof Error ? error.message : "Unbekannter Upstream-Fehler";
       }
     }
-    if (!response?.ok) return Response.json({ source: "OpenStreetMap", places: [], error: `Overpass-Fehler: ${lastStatus}`, fetchedAt: new Date().toISOString() }, { status: 502, headers: CORS });
-    const data = await response.json();
+    if (!data) {
+      return Response.json({ source: "OpenStreetMap", places: [], error: `OpenStreetMap ist vorübergehend nicht erreichbar (${lastFailure}); vorhandene lokale Guide-Daten bleiben verfügbar.`, fetchedAt: new Date().toISOString() }, { status: 502, headers: { ...CORS, "Cache-Control": "no-store" } });
+    }
     const seen = new Set<string>();
-    const places = (Array.isArray(data?.elements) ? data.elements : []).map(place).filter((p: any) => {
+    const places = data.elements.map(place).filter((p: any) => {
       if (!p.osmId || seen.has(p.osmId)) return false;
       seen.add(p.osmId);
       return p.name && p.category;
     }).slice(0, MAX_PLACES);
-    const truncated = (Array.isArray(data?.elements) ? data.elements.length : 0) > MAX_PLACES;
+    const truncated = data.elements.length > MAX_PLACES;
     const payload = { source: "OpenStreetMap", attribution: "© OpenStreetMap contributors", license: "ODbL", count: places.length, truncated, limit: MAX_PLACES, places, fetchedAt: new Date().toISOString() };
     cache = { expires: now + CACHE_MS, payload };
     return Response.json(payload, { headers: { ...CORS, "Cache-Control": "public, max-age=3600" } });
   } catch {
-    return Response.json({ source: "OpenStreetMap", places: [], error: "Overpass-Abfrage fehlgeschlagen; vorhandene redaktionelle Daten bleiben unverändert.", fetchedAt: new Date().toISOString() }, { status: 502, headers: CORS });
+    return Response.json({ source: "OpenStreetMap", places: [], error: "Overpass-Abfrage fehlgeschlagen; vorhandene lokale Guide-Daten bleiben verfügbar.", fetchedAt: new Date().toISOString() }, { status: 502, headers: { ...CORS, "Cache-Control": "no-store" } });
   } finally { clearTimeout(timer); }
 });
